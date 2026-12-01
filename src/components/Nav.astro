@@ -41,10 +41,8 @@ const currentPath = Astro.url.pathname;
 </nav>
 
 <style>
+  /* 貼在頂端的是 BaseLayout 的 .site-header（跑馬燈＋導覽列一組），導覽列自己不設 sticky */
   .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
     display: flex;
     align-items: center;
     justify-content: space-between;

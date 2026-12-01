@@ -237,12 +237,12 @@
     比正常播放（5 秒）稍快，捲的時候手會明顯「跟著你的手指」。
     [需確認] 想更慢、更有「伸過來」的份量就加大這個值。
 
-    --nav-height：預設 0，由 ScrollVideo 的 script 量到 <nav> 的實際高度後覆寫。
-    sticky 的舞台要貼在 nav 正下方，而 nav 的高度來自字級與內距，沒有單一 token
-    可以引用；用 JS 量而不是 calc 拼湊，nav 改版時這裡不會悄悄錯位。
+    --header-height：預設 0，由 BaseLayout 的 script 量到頂端那組（跑馬燈＋導覽列）的
+    實際高度後覆寫。sticky 的舞台要貼在它正下方、章節跳轉要停在它下方，而它的高度來自
+    字級與內距，沒有單一 token 可以引用；用 JS 量而不是 calc 拼湊，改版時不會悄悄錯位。
   */
   --scrub-distance: 1200px;
-  --nav-height: 0px;
+  --header-height: 0px;
 
   /* 圓角 */
   --radius: 16px;

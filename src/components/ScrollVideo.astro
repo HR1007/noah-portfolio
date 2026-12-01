@@ -99,17 +99,7 @@ const { src, ratio, poster, fps = 24 } = Astro.props;
 <script>
   const tracks = document.querySelectorAll<HTMLElement>('[data-scrub-track][data-scrub-active]');
 
-  /*
-    舞台要貼在 nav 正下方。nav 的高度來自字級與內距，沒有 token 可引用，量實際值最準；
-    掛 ResizeObserver 是因為視窗變窄時 nav 可能折行變高。只在頁面真的有舞台時才量。
-  */
-  const nav = document.querySelector('nav');
-  if (nav && tracks.length > 0) {
-    const publish = () =>
-      document.documentElement.style.setProperty('--nav-height', `${nav.offsetHeight}px`);
-    publish();
-    new ResizeObserver(publish).observe(nav);
-  }
+  // 舞台要貼在頂端那組（跑馬燈＋導覽列）正下方，那組的高度由 BaseLayout 量好寫進 --header-height
 
   for (const track of tracks) {
     const stage = track.querySelector<HTMLElement>('[data-scrub-stage]');
@@ -224,7 +214,7 @@ const { src, ratio, poster, fps = 24 } = Astro.props;
   }
 
   /*
-    捲動舞台版面：軌道用 ::after 撐出捲動距離；舞台 sticky 貼在 nav 下方、撐滿以下視窗；
+    捲動舞台版面：軌道用 ::after 撐出捲動距離；舞台 sticky 貼在頂端那組（跑馬燈＋導覽列）下方、撐滿以下視窗；
     影片滿版鋪在舞台裡、裁成 cover——訪客捲動時看到的一直是撐滿螢幕的畫面，不留白邊。
   */
   .scroll-video[data-scrub-active]::after {
@@ -235,8 +225,8 @@ const { src, ratio, poster, fps = 24 } = Astro.props;
 
   .scroll-video[data-scrub-active] .scroll-video__stage {
     position: sticky;
-    top: var(--nav-height);
-    height: calc(100svh - var(--nav-height));
+    top: var(--header-height);
+    height: calc(100svh - var(--header-height));
     overflow: hidden;
   }
 

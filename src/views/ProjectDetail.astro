@@ -139,10 +139,6 @@ const { Content } = await render(project);
 </BaseLayout>
 
 <style>
-  /*
-    章節錨點。scroll-margin-top 是必要的——導覽列是 sticky 的，
-    不留這段空白，跳過去之後段落標題會被導覽列蓋住。
-  */
   .project-back {
     max-width: var(--content-width);
     margin: 0 auto;
@@ -152,10 +148,6 @@ const { Content } = await render(project);
       但那讓返回鍵自己站得很奇怪，24px 的呼吸空間值得。
     */
     padding: var(--sp-3) var(--content-gutter);
-  }
-
-  .project-anchor {
-    scroll-margin-top: var(--sp-7);
   }
 
   .project-hero,

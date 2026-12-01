@@ -42,14 +42,12 @@ const avatarImage = getHomeImage('avatar');
   /*
     寬度與上下留白沿用首頁段落的那一組（--content-width、--sp-7），
     搬出首頁之後要自己帶著，不然在其他頁面會貼齊螢幕邊緣。
-    scroll-margin-top 是 sticky 導覽列的高度，跳過來時標題才不會被蓋住。
   */
   .connect {
     max-width: var(--content-width);
     margin: 0 auto;
     padding: var(--sp-7) var(--content-gutter);
     text-align: center;
-    scroll-margin-top: var(--sp-7);
   }
 
   /*

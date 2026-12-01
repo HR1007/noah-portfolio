@@ -70,8 +70,32 @@ const alternateURL = new URL(swapLocalePath(Astro.url.pathname, otherLocale), As
     <SectionReveal />
   </head>
   <body>
-    <Marquee />
-    <Nav />
+    {/*
+      跑馬燈在上、導覽列在下，兩個包成一組一起貼在頂端，捲動時都留在畫面上。
+      sticky 設在這一層、不各自設：分開的話導覽列得先知道跑馬燈多高，才貼得在它正下方。
+    */}
+    <div class="site-header" data-site-header>
+      <Marquee />
+      <Nav />
+    </div>
+    <script is:inline>
+      /*
+        量這組頂端區塊的實際高度，寫進 --header-height。高度來自字級與內距，窄螢幕時導覽列
+        還會折行，沒有單一 token 可以引用，量實際值最準；ResizeObserver 是因為視窗寬度和
+        字型載入都會讓它變高變矮。用到的地方：html 的 scroll-padding-top（章節跳轉停在
+        這組下方）、首頁伸手影片的舞台（貼在這組正下方）。
+        inline 且緊接在這組後面，是為了頁面解析到這裡就先量好——網址帶 #錨點直接開啟時，
+        瀏覽器捲過去之前高度就已經有了。
+      */
+      (() => {
+        const header = document.querySelector('[data-site-header]');
+        if (!header) return;
+        const publish = () =>
+          document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+        publish();
+        new ResizeObserver(publish).observe(header);
+      })();
+    </script>
     <main>
       <slot />
       {/* 每一頁內容的最後都放「與我聯繫」，看完任何一頁都找得到聯絡方式（見 Connect.astro） */}
@@ -81,3 +105,20 @@ const alternateURL = new URL(swapLocalePath(Astro.url.pathname, otherLocale), As
     <ImageViewer />
   </body>
 </html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  /*
+    章節跳轉（側邊導覽、網址帶 #錨點）停在頂端那組下方，標題才不會被蓋住。
+    原本是各段落自己設 scroll-margin-top，頂端那組變高之後每個都要跟著改；
+    集中在這裡用量到的高度，以後導覽列改版也不用再動各段落。
+  */
+  :global(html) {
+    scroll-padding-top: var(--header-height);
+  }
+</style>
