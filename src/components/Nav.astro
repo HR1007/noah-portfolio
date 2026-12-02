@@ -63,21 +63,12 @@ const currentPath = Astro.url.pathname;
 
   /*
     導覽列右側分兩組：連結一組、工具（時間天氣／語言／主題）一組。
-
-    原本全部平鋪、gap 一律 --sp-3，數值上是一致的，但看起來不是——EN 膠囊與
-    主題鈕自己有內距與外框，文字離自己的邊界還有 16px，所以「連結到連結」是
-    24px、「圖示到 EN 的字」卻變成 40px。同一個 gap 讀起來寬窄不一。
-
-    改成各組內部維持一致的節奏、組與組之間才拉開，間距就變成有意義的分隔，
-    而不是一串看起來忽寬忽窄的空白。
   */
   .nav__right {
     display: flex;
     align-items: center;
     gap: var(--sp-5);
     /*
-      兩組都不換行。先前沒鎖，視窗一窄「中文」與主題鈕就會被擠到第二行，
-      跟上一行的時間天氣對不齊，導覽列看起來是散的。
       空間不夠時讓連結那一組先縮（min-width: 0 才縮得動），工具組維持完整。
     */
     flex-wrap: nowrap;
@@ -141,9 +132,6 @@ const currentPath = Astro.url.pathname;
 
   /*
     當前頁面：底線用同一條 ::after，直接展開，不用 text-decoration。
-
-    先前兩者並存——text-decoration 畫一條、::after 在 hover 時再畫一條，
-    滑過當前頁面就會看到兩條位置略微不同的線。同一件事只該有一個機制。
   */
   .nav__link[aria-current='page'] {
     font-weight: var(--font-weight-medium);
@@ -169,7 +157,6 @@ const currentPath = Astro.url.pathname;
       flex-wrap: wrap;
     }
 
-    /* 手機上導覽列很窄，兩組之間不需要那麼大的分隔 */
     .nav__right {
       gap: var(--sp-3);
     }
