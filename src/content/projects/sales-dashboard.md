@@ -309,14 +309,17 @@ sections:
         The original logo was a bullseye: it suggested aiming without saying at
         what. I explored four directions that all kept the orange rounded square
         with a screen inside it, and chose B, a rising line on the screen that
-        ends in a red dot. The screen stands for the war room, the line for the
-        trend, and the dot for the anomaly the insight card flags. The orange
-        matches the interface accent, and below 20px the strokes thicken so the
-        mark stays legible in the sidebar and in a browser tab.
+        ends in a red dot. When I refined it, the screen's frame and stand
+        blurred together at small sizes, so I removed them and let the orange
+        square itself be the war-room screen, with three faint grid lines. The
+        line stands for the trend, and the dot for the anomaly the insight card
+        flags. The orange matches the interface accent, and below 20px the mark
+        switches to a line-only version with thicker strokes, so it stays
+        legible in the sidebar and in a browser tab.
       zh: >-
         原本的標誌是靶心，只表達了「瞄準」，沒有說明瞄準什麼。我試了四個方向，都保留橘色圓角方塊，並在裡面放一台螢幕，最後選了
-        B：螢幕裡一條上升的折線，終點是一個紅點。螢幕代表戰情室，折線代表趨勢，紅點代表洞察卡提醒你注意的異常。底座的橘色和介面強調色相同；縮到
-        20px 以下時線條會自動加粗，在側欄和瀏覽器分頁上也能辨認。
+        B：螢幕裡一條上升的折線，終點是一個紅點。之後精修時，螢幕外框和底座縮小後會糊成一團，於是我把它們拿掉，讓整個橘色方塊直接當成戰情室的螢幕，只留三條淡淡的格線。折線代表趨勢，紅點代表洞察卡提醒你注意的異常。方塊的橘色和介面強調色相同；縮到
+        20px 以下時會換成只有折線的版本，線條更粗，在側欄和瀏覽器分頁上也能辨認。
     ratio: 101/36
     alt:
       en: >-
