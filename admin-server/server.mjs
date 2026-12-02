@@ -367,7 +367,7 @@ app.post(
       summary: { en: '[需確認] 案例摘要，待補' },
       ctaLabel: { en: 'More Details' },
       tags: [],
-      hero: { ctaLabel: { en: 'Try it out' }, ctaHref: '#' },
+      hero: { subtitle: { en: '[需確認] 一句話副標，待補' }, ctaLabel: { en: 'Try it out' }, ctaHref: '#' },
       sections,
     };
 
