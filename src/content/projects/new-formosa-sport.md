@@ -13,6 +13,9 @@ summary:
     pages look good, and the staff can maintain it after I leave.
   zh: 替台南一家老字號運動用品店做的網站、設計系統和詢價管道。目標是讓資訊好找、畫面好看，我離開後店裡的人也能自己維護。
 hero:
+  subtitle:
+    en: A website a long-established Tainan sporting goods shop can maintain on its own
+    zh: 替台南老字號運動用品店做的網站，店裡自己就能維護
   ctaLabel:
     en: Try it out
     zh: 實際試試

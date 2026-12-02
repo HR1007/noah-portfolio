@@ -13,6 +13,9 @@ summary:
     and no longer depends on one coordinator's memory.
   zh: 我的碩士論文：重新設計一套 AR + OSCE 考評平台背後的資訊系統，讓考試的安排直接呈現在介面上，不必靠承辦人一個人記。
 hero:
+  subtitle:
+    en: "My master's thesis: exam structure that no longer depends on one coordinator's memory"
+    zh: 碩士論文：讓考試的安排不必靠承辦人一個人記
   ctaLabel:
     en: Try it out
     zh: 實際試試

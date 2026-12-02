@@ -15,6 +15,9 @@ summary:
     在 THWS 符茲堡交換時想到的點子。Talk German
     想把課堂上的學術資料和日常說出口的德文連起來，背後用資訊管理的邏輯整理內容，介面則盡量簡單。
 hero:
+  subtitle:
+    en: A language-learning app linking the German in lectures with the German people speak every day
+    zh: 把課堂上的學術德文和日常口語連起來的語言學習 App
   ctaLabel:
     en: Try it out
     zh: 實際試試

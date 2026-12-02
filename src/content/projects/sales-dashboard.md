@@ -13,6 +13,9 @@ summary:
     only one part of that.
   zh: 把實習時做的銷售儀表板重新設計成一套系統。這個案子在意的是怎麼讓人從發現問題，一路走到把任務指派出去，而圖表只是其中一段。
 hero:
+  subtitle:
+    en: A B2B sales dashboard that goes from spotting a problem to assigning the follow-up
+    zh: 從發現問題到指派任務的 B2B 銷售戰情室
   ctaLabel:
     en: Try it out
     zh: 實際試試

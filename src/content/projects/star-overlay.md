@@ -12,6 +12,9 @@ summary:
     project is the design language built for it.
   zh: Star Overlay 是一個把照片變成左右對照構圖的編輯工具，這個專案是為它建立的整套設計語言。
 hero:
+  subtitle:
+    en: A phone editor that turns a photo into a split composition
+    zh: 為手機影像編輯器建立的整套設計語言
   ctaLabel:
     en: Try it out
     zh: 實際試試

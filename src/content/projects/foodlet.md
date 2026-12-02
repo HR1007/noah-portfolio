@@ -12,6 +12,9 @@ summary:
     one flow, redesigning the moment of paying at Taiwan's restaurants.
   zh: Foodlet 把行動支付、Web3 回饋和數位收藏放進同一條動線，重新設計台灣餐廳結帳的那一刻。
 hero:
+  subtitle:
+    en: Mobile payment, Web3 rewards and digital collectibles in one restaurant checkout flow
+    zh: 把行動支付、Web3 回饋和數位收藏放進同一條結帳動線
   ctaLabel:
     en: Try it out
     zh: 實際試試
