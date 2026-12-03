@@ -1,0 +1,622 @@
+<!doctype html>
+<!--
+  「Figma 功能介紹」三篇文章的示範台：一個長得像 Figma 編輯器的網頁，在這裡把每篇的四個步驟
+  實際做一遍，用來截每一步的畫面、也給 npm run demo:record 錄示範影片。
+
+  為什麼不直接在 Figma 裡做：Figma 的 3D transform 只能用官方外掛設定（我們的自動化工具設不了），
+  而且作品集的 Figma 檔是多人同時在改的，自動化操作會被別人的復原或編輯蓋掉。
+  這裡的 3D 用 CSS 3D transform 做，效果與 Figma 的設定一一對應（見文章裡的 CSS 對照）。
+
+  這是示意介面，不是 Figma 截圖：不放 Figma 的商標，右上角固定標「示意介面」。
+
+  網址參數：
+    ?demo=3d | components | autolayout   哪一篇
+    &step=0–4                             直接停在做完第幾步的狀態（截圖用；0 是起始畫面）
+  錄影時由 scripts/demos/figma-*.mjs 一步一步點；組合鍵（⌥⌘K、⇧A）錄影工具按不了，
+  改呼叫 window.sim.press()，畫面上方會浮出按鍵提示，跟真的按下去一樣。
+
+  舞台內容的尺寸與位置照 Figma「部落格文章- Figma 功能 介紹」頁的起始畫面（1280×800 深色舞台）。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figma 功能示範台（示意介面）</title>
+<style>
+  :root {
+    --ui: #ffffff;
+    --ui-line: #e6e6e6;
+    --ui-hover: #f5f5f5;
+    --canvas: #efefef;
+    --ink: #1e1e1e;
+    --ink-2: #5c5c5c;
+    --ink-3: #9a9a9a;
+    --select: #0d99ff;
+    --select-bg: #e5f4ff;
+    --comp: #9747ff;
+    --comp-bg: #f2ebff;
+    --field: #f5f5f5;
+    --stage: #18181a;
+    --hud: rgba(30, 30, 30, 0.92);
+    --font: Inter, "SF Pro Text", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 12px/1.4 var(--font); color: var(--ink); background: var(--canvas); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  .ic { width: 16px; height: 16px; flex: none; }
+
+  .app { display: grid; grid-template-rows: 48px 1fr; grid-template-columns: 248px 1fr 272px; height: 100vh; }
+
+  /* ---------- 上方工具列 ---------- */
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; padding: 0 12px; background: #2c2c2c; color: #fff; }
+  .tool { display: grid; place-items: center; width: 36px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #fff; opacity: 0.85; }
+  .tool svg { width: 18px; height: 18px; }
+  .tool.on { background: var(--select); opacity: 1; }
+  .tool[disabled] { opacity: 0.3; }
+  .top .sep { width: 1px; height: 20px; margin: 0 6px; background: rgba(255,255,255,0.15); }
+  .top .file { flex: 1; text-align: center; font-weight: 500; opacity: 0.9; }
+  .top .file span { opacity: 0.55; font-weight: 400; }
+  .badge { padding: 3px 8px; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; font-size: 11px; opacity: 0.8; }
+  .zoom { margin-left: 10px; opacity: 0.8; }
+
+  /* ---------- 左邊圖層 ---------- */
+  .panel { background: var(--ui); overflow: hidden; }
+  .left { border-right: 1px solid var(--ui-line); }
+  .right { border-left: 1px solid var(--ui-line); overflow-y: auto; }
+  .tabs { display: flex; gap: 16px; height: 40px; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--ui-line); font-weight: 600; }
+  .tabs span:not(:first-child) { color: var(--ink-3); font-weight: 500; }
+  .layers { padding: 8px 0; }
+  .layer { display: flex; align-items: center; gap: 6px; height: 32px; padding-right: 12px; cursor: default; white-space: nowrap; }
+  .layer:hover { background: var(--ui-hover); }
+  .layer.sel { background: var(--select-bg); }
+  .layer.sel.comp, .layer.sel.inst { background: var(--comp-bg); }
+  .layer .ic { width: 16px; height: 16px; flex: none; color: var(--ink-2); }
+  .layer.comp .ic, .layer.inst .ic, .layer.comp .nm, .layer.inst .nm { color: var(--comp); }
+  .layer .nm { overflow: hidden; text-overflow: ellipsis; }
+  .layer .tag { margin-left: auto; padding: 1px 6px; border-radius: 4px; background: var(--comp-bg); color: var(--comp); font-size: 10px; }
+
+  /* ---------- 右邊屬性 ---------- */
+  .sec { padding: 14px 16px; border-bottom: 1px solid var(--ui-line); }
+  .sec h3 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; font-size: 12px; font-weight: 600; }
+  .sec h3:last-child { margin-bottom: 0; }
+  .sec .hint { margin: 8px 0 0; color: var(--ink-3); font-size: 11px; }
+  .who { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .who .ic { width: 16px; height: 16px; }
+  .who.comp { color: var(--comp); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .row.one { grid-template-columns: 1fr; }
+  .fld { display: flex; align-items: center; height: 32px; padding: 0 8px; gap: 6px; border: 1px solid transparent; border-radius: 6px; background: var(--field); }
+  .fld:focus-within { border-color: var(--select); background: #fff; }
+  .fld b { color: var(--ink-3); font-weight: 500; min-width: 14px; white-space: nowrap; }
+  .fld input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--ink); }
+  .fld .unit { color: var(--ink-3); }
+  .sel-btn { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; background: var(--field); }
+  .plus { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 4px; background: transparent; font-size: 18px; line-height: 1; color: var(--ink-2); }
+  .plus:hover { background: var(--ui-hover); }
+  .menu { margin-top: 6px; padding: 6px; border-radius: 8px; background: #1e1e1e; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .menu div { padding: 7px 10px; border-radius: 4px; }
+  .menu div:hover, .menu div.hot { background: var(--select); }
+  .effect { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 6px; background: var(--field); font-weight: 500; }
+  .effect svg { width: 16px; height: 16px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .sw { position: relative; width: 28px; height: 16px; border: 0; border-radius: 8px; background: #d9d9d9; padding: 0; }
+  .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+  .sw.on { background: var(--select); }
+  .sw.on::after { transform: translateX(12px); }
+  .swatch { width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.1); }
+  .seg { display: flex; padding: 2px; border-radius: 6px; background: var(--field); }
+  .seg button { flex: 1; height: 28px; border: 0; border-radius: 4px; background: transparent; color: var(--ink-2); }
+  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+  .seg svg { width: 16px; height: 16px; vertical-align: middle; }
+  .dd { position: relative; }
+  .dd .opts { margin-top: 4px; padding: 4px; border-radius: 8px; background: #1e1e1e; color: #fff; }
+  .dd .opts div { padding: 6px 10px; border-radius: 4px; }
+  .dd .opts div:hover { background: var(--select); }
+  .muted { color: var(--ink-3); }
+
+  /* ---------- 畫布 ---------- */
+  .canvas { position: relative; overflow: hidden; background: var(--canvas); }
+  .board { position: absolute; transform-origin: 0 0; }
+  .frame-name { position: absolute; transform-origin: 0 0; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+  .stage { position: relative; width: 1280px; height: 800px; border-radius: 32px; background: var(--stage); overflow: hidden; }
+  .sel-box { position: absolute; pointer-events: none; border: 2px solid var(--select); display: none; }
+  .sel-box.comp { border-color: var(--comp); }
+  .sel-box i { position: absolute; width: 8px; height: 8px; border: 1px solid var(--select); background: #fff; }
+  .sel-box.comp i { border-color: var(--comp); }
+  .sel-size { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); padding: 2px 6px; border-radius: 4px; background: var(--select); color: #fff; font-size: 11px; white-space: nowrap; }
+  .sel-box.comp .sel-size { background: var(--comp); }
+  .hud { position: absolute; top: 24px; left: 50%; transform: translate(-50%, -8px); display: flex; gap: 6px; align-items: center; padding: 10px 16px; border-radius: 12px; background: var(--hud); color: #fff; font-size: 20px; font-weight: 600; opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+  .hud.show { opacity: 1; transform: translate(-50%, 0); }
+  .hud kbd { min-width: 34px; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,0.14); font: inherit; text-align: center; }
+  .hud span { font-size: 15px; font-weight: 500; opacity: 0.85; margin-left: 4px; }
+
+  /* ---------- 舞台內容：3D ---------- */
+  .persp { position: absolute; inset: 0; transition: perspective 0.6s ease; }
+  .scene { position: absolute; left: 176px; top: 216px; width: 928px; height: 368px; transform-origin: 50% 50%; transition: transform 0.6s ease; }
+  .card3d { position: absolute; top: 0; width: 288px; height: 368px; border-radius: 24px; padding: 32px; color: #fff; transition: transform 0.6s ease; }
+  .card3d .dot { width: 80px; height: 80px; border-radius: 50%; background: #fff; }
+  .card3d .bar { height: 16px; margin-top: 32px; border-radius: 8px; background: rgba(255,255,255,0.75); }
+  .card3d .bar + .bar { width: 60%; margin-top: 16px; background: rgba(255,255,255,0.5); }
+  .card3d .num { margin-top: 24px; font-size: 96px; font-weight: 800; line-height: 1; }
+
+  /* ---------- 舞台內容：元件 ---------- */
+  .btn { position: absolute; display: grid; place-items: center; width: 192px; height: 72px; border-radius: 36px; color: #fff; font-size: 24px; font-weight: 700; transition: background 0.35s, left 0.3s, top 0.3s; white-space: nowrap; }
+  .btn .txt { outline: none; }
+  .btn .txt[contenteditable="true"] { box-shadow: 0 0 0 2px var(--select); border-radius: 4px; }
+
+  /* ---------- 舞台內容：自動版面 ---------- */
+  .card { position: absolute; left: 432px; top: 240px; width: 416px; height: 328px; border-radius: 32px; background: #fff; color: #333; }
+  .card > * { position: absolute; }
+  .card.al { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; height: auto; }
+  .card.al > * { position: static; }
+  .card.hug { width: max-content; }
+  .avatar { left: 40px; top: 40px; width: 80px; height: 80px; border-radius: 50%; background: #ff7a5c; }
+  .name { left: 40px; top: 132px; font-size: 28px; font-weight: 700; line-height: 40px; outline: none; }
+  .name[contenteditable="true"] { box-shadow: 0 0 0 2px var(--select); border-radius: 4px; }
+  .role { left: 40px; top: 180px; font-size: 20px; line-height: 32px; color: #737373; }
+  .chip { padding: 8px 16px; border-radius: 20px; background: #f2f2f2; font-size: 16px; line-height: 24px; white-space: nowrap; }
+  .chips { display: contents; }
+  .chips > .chip { position: absolute; top: 248px; }
+  .chips.al { display: flex; gap: 8px; position: absolute; left: 40px; top: 248px; }
+  .card.al .chips.al { position: static; }
+  .chips.al > .chip { position: static; }
+  .chips.fill { align-self: stretch; }
+  .chips.wrap { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="tool" title="移動"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 4l12 7-5.5 1.5L10 18z"/></svg></button>
+    <button class="tool" title="框"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 4v16M16 4v16M4 8h16M4 16h16"/></svg></button>
+    <button class="tool" title="形狀"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+    <button class="tool" title="文字"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6h12M12 6v13"/></svg></button>
+    <span class="sep"></span>
+    <button class="tool" id="tb-component" title="建立元件（⌥⌘K）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3z"/></svg></button>
+    <div class="file" id="file"></div>
+    <span class="badge">示意介面</span>
+    <span class="zoom" id="zoom"></span>
+  </header>
+
+  <aside class="panel left">
+    <div class="tabs"><span>圖層</span><span>素材</span></div>
+    <div class="layers" id="layers"></div>
+  </aside>
+
+  <main class="canvas" id="canvas">
+    <div class="frame-name" id="frame-name">示範舞台</div>
+    <div class="board" id="board"><div class="stage" id="stage"></div></div>
+    <div class="sel-box" id="sel-box"><i style="left:-5px;top:-5px"></i><i style="right:-5px;top:-5px"></i><i style="left:-5px;bottom:-5px"></i><i style="right:-5px;bottom:-5px"></i><span class="sel-size" id="sel-size"></span></div>
+    <div class="hud" id="hud"></div>
+  </main>
+
+  <aside class="panel right">
+    <div class="tabs"><span>設計</span><span>原型</span></div>
+    <div id="props"></div>
+  </aside>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const params = new URLSearchParams(location.search);
+const DEMO = params.get('demo') || '3d';
+
+// ---------- 圖示 ----------
+const ICON = {
+  frame: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5.5 2.5v11M10.5 2.5v11M2.5 5.5h11M2.5 10.5h11"/></svg>',
+  text: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M3.5 4h9M8 4v9"/></svg>',
+  rect: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>',
+  ellipse: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="5"/></svg>',
+  comp: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 1.8l2 2-2 2-2-2zM8 10.2l2 2-2 2-2-2zM3.8 6l2 2-2 2-2-2zM12.2 6l2 2-2 2-2-2z"/></svg>',
+  inst: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 2.5L13.5 8 8 13.5 2.5 8z"/></svg>',
+  alv: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="2.5" width="10" height="4" rx="1"/><rect x="3" y="9.5" width="10" height="4" rx="1"/></svg>',
+  alh: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="3" width="4" height="10" rx="1"/><rect x="9.5" y="3" width="4" height="10" rx="1"/></svg>',
+  cube: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 1.8l5.5 3v6.4L8 14.2l-5.5-3V4.8zM2.5 4.8L8 8l5.5-3.2M8 8v6.2"/></svg>',
+  down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 3v10M4.5 9.5L8 13l3.5-3.5"/></svg>',
+  right: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5"/></svg>',
+  wrap: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h9a2.5 2.5 0 0 1 0 5h-6M7.5 7l-2 2 2 2M2.5 13h4"/></svg>',
+};
+
+// ---------- 共用：選取、按鍵提示、欄位 ----------
+let selected = [];
+let hudTimer;
+function hud(keys, label = '') {
+  const el = $('#hud');
+  el.innerHTML = keys.map((k) => `<kbd>${k}</kbd>`).join('') + (label ? `<span>${label}</span>` : '');
+  el.classList.add('show');
+  clearTimeout(hudTimer);
+  hudTimer = setTimeout(() => el.classList.remove('show'), 1600);
+}
+function field(id, label, value, unit = '') {
+  return `<label class="fld"><b>${label}</b><input id="${id}" value="${value}" inputmode="numeric" spellcheck="false">${unit ? `<span class="unit">${unit}</span>` : ''}</label>`;
+}
+// 欄位：點下去全選，打字當下就套用（跟 Figma 一樣即時看到結果）
+function bindNum(id, onValue) {
+  const el = $('#' + id);
+  if (!el) return;
+  el.addEventListener('focus', () => setTimeout(() => el.select(), 0));
+  el.addEventListener('input', () => { const n = parseFloat(el.value); if (!Number.isNaN(n) || el.value === '-' || el.value === '') onValue(Number.isNaN(n) ? 0 : n); });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter') el.blur(); });
+}
+
+// ---------- 畫布：舞台縮放、選取框 ----------
+let scale = 1;
+function layout() {
+  const c = $('#canvas').getBoundingClientRect();
+  scale = Math.min((c.width - 96) / 1280, (c.height - 120) / 800);
+  const left = (c.width - 1280 * scale) / 2, top = (c.height - 800 * scale) / 2 + 12;
+  const b = $('#board');
+  b.style.transform = `scale(${scale})`;
+  b.style.left = left + 'px';
+  b.style.top = top + 'px';
+  const fn = $('#frame-name');
+  fn.style.left = left + 'px';
+  fn.style.top = top - 22 + 'px';
+  $('#zoom').textContent = Math.round(scale * 100) + '%';
+}
+function drawSelection() {
+  const box = $('#sel-box');
+  const els = selected.map((id) => document.querySelector(`[data-id="${id}"]`)).filter(Boolean);
+  if (!els.length) { box.style.display = 'none'; return; }
+  const c = $('#canvas').getBoundingClientRect();
+  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+  // 連子圖層一起量：場景轉進 3D 之後，卡片會超出場景本身的外框
+  for (const el of els.flatMap((e) => [e, ...e.querySelectorAll('[data-id]')])) { const q = el.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }
+  Object.assign(box.style, { display: 'block', left: l - c.left - 1 + 'px', top: t - c.top - 1 + 'px', width: r - l + 2 + 'px', height: b - t + 2 + 'px' });
+  box.classList.toggle('comp', demo.isComp?.(selected[0]) ?? false);
+  const sz = $('#sel-size');
+  sz.style.display = demo.showSize === false || els.length > 1 ? 'none' : '';
+  const el = els[0];
+  sz.textContent = `${Math.round(el.offsetWidth)} × ${Math.round(el.offsetHeight)}`;
+}
+(function loop() { drawSelection(); requestAnimationFrame(loop); })();
+
+function select(ids, { add = false } = {}) {
+  ids = [].concat(ids);
+  selected = add ? [...new Set([...selected, ...ids])] : ids;
+  render();
+}
+function render() {
+  demo.renderStage();
+  const tree = demo.layers();
+  $('#layers').innerHTML = tree.map((n) => {
+    const cls = ['layer', selected.includes(n.id) ? 'sel' : '', n.kind === 'comp' ? 'comp' : '', n.kind === 'inst' ? 'inst' : ''].join(' ');
+    return `<div class="${cls}" data-layer="${n.id}" style="padding-left:${12 + n.depth * 16}px">${ICON[n.icon]}<span class="nm">${n.name}</span>${n.tag ? `<span class="tag">${n.tag}</span>` : ''}</div>`;
+  }).join('');
+  $('#props').innerHTML = demo.props();
+  demo.bindProps?.();
+  $('#tb-component').disabled = !(demo.canComponent?.() ?? false);
+}
+// 點圖層選取；按住 shift（或錄影時 sim.shift 打開）就加選
+$('#layers').addEventListener('click', (e) => {
+  const row = e.target.closest('[data-layer]');
+  if (row) select(row.dataset.layer, { add: e.shiftKey || sim.shift });
+});
+
+// ============================================================
+// 01 3D 變形：三張平面卡片放在「場景」框裡
+// ============================================================
+const D3 = {
+  file: '01 3D 變形',
+  showSize: false,
+  s: { has3d: false, keep3d: false, menu: false, depth: [0, 0, 0], rx: 0, ry: 0, persp: 0 },
+  colors: ['#ff7a5c', '#2ec4b6', '#6c63ff'],
+  mount() {
+    $('#stage').innerHTML = `<div class="persp" id="persp"><div class="scene" id="scene" data-id="scene">${[0, 1, 2]
+      .map((i) => `<div class="card3d" data-id="c${i}" style="left:${i * 320}px;background:${this.colors[i]}"><div class="dot"></div><div class="bar"></div><div class="bar"></div><div class="num">${i + 1}</div></div>`)
+      .join('')}</div></div>`;
+  },
+  renderStage() {
+    const s = this.s;
+    $('#persp').style.perspective = s.persp ? s.persp + 'px' : 'none';
+    const sc = $('#scene');
+    sc.style.transformStyle = s.keep3d ? 'preserve-3d' : 'flat';
+    sc.style.transform = `rotateX(${s.rx}deg) rotateY(${s.ry}deg)`;
+    [0, 1, 2].forEach((i) => { $(`[data-id="c${i}"]`).style.transform = `translateZ(${s.depth[i]}px)`; });
+  },
+  layers() {
+    return [
+      { id: 'stage', name: '示範舞台', icon: 'frame', depth: 0 },
+      { id: 'scene', name: '場景', icon: 'frame', depth: 1, tag: this.s.has3d ? '3D' : '' },
+      ...[0, 1, 2].map((i) => ({ id: 'c' + i, name: `卡片 ${i + 1}`, icon: 'rect', depth: 2 })),
+    ];
+  },
+  props() {
+    const s = this.s, id = selected[0];
+    if (!id) return `<div class="sec"><p class="hint">在圖層面板選一個物件</p></div>`;
+    if (id === 'scene') {
+      return `<div class="sec"><div class="who">${ICON.frame}場景</div><div class="row">${field('f-w', 'W', 928)}${field('f-h', 'H', 368)}</div></div>
+        <div class="sec"><h3>效果<button class="plus" id="effects-add" title="加入效果">+</button></h3>
+        ${s.menu ? `<div class="menu"><div>陰影</div><div>模糊</div><div data-menu="3d" class="hot">3D transform</div></div>` : ''}
+        ${s.has3d ? `<div class="effect">${ICON.cube}3D transform</div>
+          <div class="row">${field('f-rotx', 'X', s.rx, '°')}${field('f-roty', 'Y', s.ry, '°')}</div>
+          <div class="row one">${field('f-persp', '透視', s.persp || '無', s.persp ? 'px' : '')}</div>
+          <div class="toggle"><span>Keep nested layers 3D</span><button class="sw ${s.keep3d ? 'on' : ''}" id="t-keep3d"></button></div>` : ''}
+        </div>`;
+    }
+    if (id.startsWith('c')) {
+      const i = +id[1];
+      return `<div class="sec"><div class="who">${ICON.rect}卡片 ${i + 1}</div><div class="row">${field('f-w', 'W', 288)}${field('f-h', 'H', 368)}</div></div>
+        <div class="sec"><h3>3D transform</h3><div class="row one">${field('f-depth', 'Depth', s.depth[i], 'px')}</div>
+        <p class="hint">${s.keep3d ? '沿 Z 軸前後移動；要等場景轉動才看得出差別。' : '父層「場景」要先開啟 Keep nested layers 3D。'}</p></div>`;
+    }
+    return `<div class="sec"><div class="who">${ICON.frame}示範舞台</div><div class="row">${field('f-w', 'W', 1280)}${field('f-h', 'H', 800)}</div></div>`;
+  },
+  bindProps() {
+    const s = this.s;
+    $('#effects-add')?.addEventListener('click', () => { s.menu = !s.menu; render(); });
+    $('[data-menu="3d"]')?.addEventListener('click', () => { s.menu = false; s.has3d = true; render(); });
+    $('#t-keep3d')?.addEventListener('click', () => { s.keep3d = !s.keep3d; render(); });
+    bindNum('f-rotx', (v) => { s.rx = v; this.renderStage(); });
+    bindNum('f-roty', (v) => { s.ry = v; this.renderStage(); });
+    // 打「1400」的途中會先經過 1、14、140——那麼近的透視會把畫面扭成一團，太小的值先不套用
+    bindNum('f-persp', (v) => { if (v >= 400) { s.persp = v; this.renderStage(); } });
+    bindNum('f-depth', (v) => { s.depth[+selected[0][1]] = v; this.renderStage(); });
+  },
+  // 截圖用：直接套到做完第 n 步的狀態，並選取那一步操作的對象
+  steps: [
+    () => select([]),
+    (s) => { Object.assign(s, { has3d: true, keep3d: true }); select('scene'); },
+    (s) => { s.depth = [160, 0, -160]; select('c0'); },
+    (s) => { Object.assign(s, { rx: 16, ry: -32 }); select('scene'); },
+    (s) => { s.persp = 1400; select('scene'); },
+  ],
+};
+
+// ============================================================
+// 02 元件與實例：舞台上一顆普通按鈕
+// ============================================================
+const COMP = {
+  file: '02 元件與實例',
+  s: { isComp: false, fill: '#ff7a5c', inst: [], override: {}, editing: null },
+  mount() { this.renderStage(); },
+  isComp(id) { return id === 'btn' ? this.s.isComp : id?.startsWith('i'); },
+  canComponent() { return selected[0] === 'btn' && !this.s.isComp; },
+  renderStage() {
+    const s = this.s;
+    const html = [`<div class="btn" data-id="btn" style="left:160px;top:360px;background:${s.fill}"><span class="txt">開始使用</span></div>`]
+      .concat(s.inst.map((p, k) => `<div class="btn" data-id="i${k}" style="left:${p.x}px;top:${p.y}px;background:${s.fill}"><span class="txt" ${s.editing === k ? 'contenteditable="true"' : ''}>${s.override[k] ?? '開始使用'}</span></div>`));
+    // 正在編輯文字時不重畫那顆，不然游標會跳掉
+    if (s.editing != null && $(`[data-id="i${s.editing}"]`)) {
+      $('[data-id="btn"]').style.background = s.fill;
+      s.inst.forEach((_, k) => { const el = $(`[data-id="i${k}"]`); if (el) el.style.background = s.fill; });
+      return;
+    }
+    $('#stage').innerHTML = html.join('');
+  },
+  layers() {
+    const s = this.s;
+    return [
+      { id: 'stage', name: '示範舞台', icon: 'frame', depth: 0 },
+      { id: 'btn', name: '按鈕', icon: s.isComp ? 'comp' : 'frame', kind: s.isComp ? 'comp' : '', depth: 1, tag: s.isComp ? '主元件' : '' },
+      ...s.inst.map((_, k) => ({ id: 'i' + k, name: '按鈕', icon: 'inst', kind: 'inst', depth: 1, tag: s.override[k] ? '已覆寫' : '' })),
+    ];
+  },
+  props() {
+    const s = this.s, id = selected[0];
+    if (!id || id === 'stage') return `<div class="sec"><div class="who">${ICON.frame}示範舞台</div><div class="row">${field('f-w', 'W', 1280)}${field('f-h', 'H', 800)}</div></div>`;
+    if (id === 'btn') {
+      return `<div class="sec"><div class="who ${s.isComp ? 'comp' : ''}">${s.isComp ? ICON.comp : ICON.frame}按鈕${s.isComp ? '<span class="muted" style="font-weight:400">　主元件</span>' : ''}</div>
+          <div class="row">${field('f-w', 'W', 192)}${field('f-h', 'H', 72)}</div></div>
+        <div class="sec"><h3>填色</h3><label class="fld"><span class="swatch" style="background:${s.fill}"></span><input id="f-fill" value="${s.fill.slice(1).toUpperCase()}" spellcheck="false"></label>
+          ${s.isComp ? `<p class="hint">改這裡，所有實例一起跟著變。</p>` : `<p class="hint">選取後按 ⌥⌘K 變成元件。</p>`}</div>`;
+    }
+    const k = +id.slice(1);
+    return `<div class="sec"><div class="who comp">${ICON.inst}按鈕<span class="muted" style="font-weight:400">　實例</span></div>
+        <div class="row">${field('f-w', 'W', 192)}${field('f-h', 'H', 72)}</div></div>
+      <div class="sec"><h3>實例</h3><div class="sel-btn">${ICON.comp.replace('class="ic"', 'class="ic" style="color:var(--comp)"')}<span style="flex:1;margin-left:6px">主元件：按鈕</span></div>
+        <p class="hint">${s.override[k] ? `文字已覆寫為「${s.override[k]}」。主元件之後的改動不會蓋掉它。` : '外觀都來自主元件；雙擊文字可以覆寫。'}</p></div>`;
+  },
+  bindProps() {
+    const s = this.s;
+    const f = $('#f-fill');
+    if (f) {
+      f.addEventListener('focus', () => setTimeout(() => f.select(), 0));
+      f.addEventListener('input', () => { const v = f.value.replace(/[^0-9a-f]/gi, ''); if (v.length === 6) { s.fill = '#' + v.toLowerCase(); this.renderStage(); $('.swatch').style.background = s.fill; } });
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter') f.blur(); });
+    }
+  },
+  makeComponent() { this.s.isComp = true; hud(['⌥', '⌘', 'K'], '建立元件'); render(); },
+  addInstance(x, y) { this.s.inst.push({ x, y }); select('i' + (this.s.inst.length - 1)); },
+  // 雙擊實例的文字進入編輯，全選原本的字，直接打就會取代
+  editText(k) {
+    this.s.editing = k;
+    select('i' + k);
+    const t = $(`[data-id="i${k}"] .txt`);
+    t.contentEditable = 'true';
+    t.focus();
+    const r = document.createRange(); r.selectNodeContents(t);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    const done = () => { this.s.override[k] = t.textContent.trim() || '開始使用'; this.s.editing = null; t.removeEventListener('blur', done); render(); };
+    t.addEventListener('blur', done);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); t.blur(); } });
+  },
+  steps: [
+    () => select([]),
+    (s) => { s.isComp = true; select('btn'); },
+    (s) => { s.inst = [{ x: 416, y: 360 }, { x: 672, y: 360 }, { x: 928, y: 360 }]; select(['i0', 'i1', 'i2']); },
+    (s) => { s.fill = '#6c63ff'; select('btn'); },
+    (s) => { s.override = { 1: '立即試用' }; s.fill = '#2ec4b6'; select('i1'); },
+  ],
+};
+// 按住 ⌥ 拖曳主元件 → 放開的地方多一個實例（錄影工具按不住 ⌥，所以錄影時先打開 sim.alt）
+(function dragToInstance() {
+  let drag = null;
+  document.addEventListener('mousedown', (e) => {
+    if (DEMO !== 'components') return;
+    const b = e.target.closest('[data-id]');
+    if (!b) return;
+    const id = b.dataset.id;
+    if (id.startsWith('i') && selected[0] === id) { COMP.editText(+id.slice(1)); e.preventDefault(); return; }
+    if (b.closest('.btn') && !(COMP.s.editing != null)) select(id === 'btn' || id.startsWith('i') ? id : selected);
+    if (id === 'btn' && COMP.s.isComp && (e.altKey || sim.alt)) {
+      const ghost = b.cloneNode(true);
+      ghost.removeAttribute('data-id');
+      ghost.style.opacity = '0.6';
+      $('#stage').append(ghost);
+      drag = { ghost, x0: e.clientX, y0: e.clientY, bx: 160, by: 360 };
+      hud(['⌥'], '拖曳複製');
+    }
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!drag) return;
+    drag.nx = Math.round((drag.bx + (e.clientX - drag.x0) / scale) / 8) * 8;
+    drag.ny = Math.round((drag.by + (e.clientY - drag.y0) / scale) / 8) * 8;
+    drag.ghost.style.left = drag.nx + 'px';
+    drag.ghost.style.top = drag.ny + 'px';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!drag) return;
+    drag.ghost.remove();
+    if (drag.nx != null) COMP.addInstance(drag.nx, drag.ny);
+    drag = null;
+  });
+})();
+
+// ============================================================
+// 03 自動版面：名片裡的元素是手動擺的
+// ============================================================
+const AL = {
+  file: '03 自動版面',
+  s: { row: false, card: false, w: 'fixed', wv: 416, rowW: 'hug', wrap: false, name: '林小美', open: null },
+  mount() { this.renderStage(); },
+  renderStage() {
+    const s = this.s;
+    const chips = ['Figma', '原型', '設計系統'].map((t, i) => `<div class="chip" data-id="t${i}" style="${s.row ? '' : `left:${[40, 136, 224][i]}px`}">${t}</div>`).join('');
+    const editing = $('[data-id="name"]')?.isContentEditable;
+    if (editing) { this.applyCard(); return; }
+    $('#stage').innerHTML = `<div class="card" data-id="card">
+      <div class="avatar" data-id="avatar"></div>
+      <div class="name" data-id="name">${s.name}</div>
+      <div class="role" data-id="role">UI 設計師</div>
+      <div class="chips ${s.row ? 'al' : ''}" data-id="${s.row ? 'row' : ''}">${chips}</div></div>`;
+    this.applyCard();
+  },
+  applyCard() {
+    const s = this.s, c = $('[data-id="card"]'), row = $('.chips');
+    c.classList.toggle('al', s.card);
+    c.classList.toggle('hug', s.card && s.w === 'hug');
+    c.style.width = s.card && s.w === 'hug' ? '' : s.wv + 'px';
+    $('[data-id="name"]').style.maxWidth = s.card && s.w === 'fixed' ? '100%' : '';
+    row.classList.toggle('fill', s.rowW === 'fill');
+    row.classList.toggle('wrap', s.wrap);
+  },
+  layers() {
+    const s = this.s;
+    const chips = [0, 1, 2].map((i) => ({ id: 't' + i, name: `標籤 ${i + 1}`, icon: 'frame', depth: s.row ? 3 : 2 }));
+    return [
+      { id: 'stage', name: '示範舞台', icon: 'frame', depth: 0 },
+      { id: 'card', name: '名片', icon: s.card ? 'alv' : 'frame', depth: 1 },
+      { id: 'avatar', name: '頭像', icon: 'ellipse', depth: 2 },
+      { id: 'name', name: '名字', icon: 'text', depth: 2 },
+      { id: 'role', name: '職稱', icon: 'text', depth: 2 },
+      ...(s.row ? [{ id: 'row', name: '標籤列', icon: 'alh', depth: 2 }] : []),
+      ...chips,
+    ];
+  },
+  sizeDD(id, mode, val, opts) {
+    const s = this.s;
+    const label = { fixed: '固定', hug: 'Hug', fill: 'Fill' }[mode];
+    return `<div class="dd"><div class="sel-btn" id="${id}"><span><b class="muted" style="font-weight:500">W</b>　${mode === 'fixed' ? `<input id="${id}-v" value="${val}" style="width:48px;border:0;background:transparent;font:inherit;outline:0" inputmode="numeric">` : ''}</span><span class="muted">${label} ▾</span></div>
+      ${s.open === id ? `<div class="opts">${opts.map((o) => `<div data-mode="${o}" data-dd="${id}">${{ fixed: '固定寬度', hug: 'Hug contents', fill: 'Fill container' }[o]}</div>`).join('')}</div>` : ''}</div>`;
+  },
+  props() {
+    const s = this.s, id = selected[0];
+    if (!id) return `<div class="sec"><p class="hint">在圖層面板選一個物件</p></div>`;
+    if (selected.length > 1) return `<div class="sec"><div class="who">已選取 ${selected.length} 個圖層</div><p class="hint">按 ⇧A 包成一個自動版面。</p></div>`;
+    if (id === 'card') {
+      return `<div class="sec"><div class="who">${s.card ? ICON.alv : ICON.frame}名片</div><div class="row one">${this.sizeDD('w-card', s.card ? s.w : 'fixed', s.wv, ['fixed', 'hug'])}</div></div>
+        <div class="sec"><h3>自動版面${s.card ? '' : '<button class="plus" id="al-add" title="加入自動版面（⇧A）">+</button>'}</h3>
+        ${s.card ? `<div class="seg"><button class="on">${ICON.down}</button><button>${ICON.right}</button><button>${ICON.wrap}</button></div>
+          <div class="row">${field('f-gap', '間距', 16)}${field('f-pad', '內距', 32)}</div>` : '<p class="hint">元素是手動擺的，間距不一。</p>'}</div>`;
+    }
+    if (id === 'row') {
+      return `<div class="sec"><div class="who">${ICON.alh}標籤列</div><div class="row one">${this.sizeDD('w-row', s.rowW, 254, s.card ? ['hug', 'fill'] : ['hug'])}</div></div>
+        <div class="sec"><h3>自動版面</h3><div class="seg"><button>${ICON.down}</button><button class="${s.wrap ? '' : 'on'}">${ICON.right}</button><button id="al-wrap" class="${s.wrap ? 'on' : ''}" title="Wrap">${ICON.wrap}</button></div>
+          <div class="row">${field('f-gap', '間距', 8)}${field('f-pad', '內距', 0)}</div></div>`;
+    }
+    const n = this.layers().find((l) => l.id === id);
+    return `<div class="sec"><div class="who">${ICON[n.icon]}${n.name}</div></div>`;
+  },
+  bindProps() {
+    const s = this.s;
+    $('#al-add')?.addEventListener('click', () => this.addAutoLayout());
+    $('#al-wrap')?.addEventListener('click', () => { s.wrap = !s.wrap; render(); });
+    document.querySelectorAll('.dd .sel-btn').forEach((b) => b.addEventListener('click', (e) => { if (e.target.tagName === 'INPUT') return; s.open = s.open === b.id ? null : b.id; render(); }));
+    document.querySelectorAll('[data-mode]').forEach((o) => o.addEventListener('click', () => {
+      if (o.dataset.dd === 'w-card') s.w = o.dataset.mode; else s.rowW = o.dataset.mode;
+      if (o.dataset.dd === 'w-card' && s.w === 'fixed') s.wv = Math.round($('[data-id="card"]').offsetWidth);
+      s.open = null; render();
+    }));
+    // 同理：打「280」的途中名片不要先縮成 2px、28px
+    bindNum('w-card-v', (v) => { if (v >= 160) { s.wv = v; this.applyCard(); } });
+  },
+  // ⇧A：選了幾個標籤 → 包成橫向的標籤列；選了名片 → 名片本身改成直向自動版面
+  addAutoLayout() {
+    const s = this.s;
+    hud(['⇧', 'A'], '加入自動版面');
+    if (selected.every((id) => id.startsWith('t'))) { s.row = true; render(); select('row'); return; }
+    if (selected[0] === 'card') { s.card = true; render(); }
+  },
+  // 雙擊名字進入編輯，游標放在最後面，接著打就是加長
+  editName() {
+    select('name');
+    const t = $('[data-id="name"]');
+    t.contentEditable = 'true';
+    t.focus();
+    const r = document.createRange(); r.selectNodeContents(t); r.collapse(false);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    const done = () => { this.s.name = t.textContent.trim(); t.contentEditable = 'false'; t.removeEventListener('blur', done); render(); };
+    t.addEventListener('blur', done);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); t.blur(); } });
+  },
+  steps: [
+    () => select([]),
+    (s) => { s.row = true; select('row'); },
+    (s) => { s.card = true; select('card'); },
+    (s) => { s.w = 'hug'; s.name = '林小美 Lin Hsiao-Mei'; select('card'); },
+    (s) => { s.w = 'fixed'; s.wv = 280; s.rowW = 'fill'; s.wrap = true; select('row'); },
+  ],
+};
+document.addEventListener('mousedown', (e) => {
+  if (DEMO !== 'autolayout') return;
+  const el = e.target.closest('[data-id]');
+  if (!el || !el.closest('#stage')) return;
+  // 擋掉預設動作：不然瀏覽器會在這之後把焦點移走，剛進入編輯的名字就打不進字
+  if (el.dataset.id === 'name' && selected[0] === 'name') { e.preventDefault(); AL.editName(); return; }
+  const id = el.dataset.id || (el.closest('.chips')?.dataset.id) || 'card';
+  select(id, { add: e.shiftKey || sim.shift });
+});
+
+// ---------- 啟動 ----------
+const demo = { '3d': D3, components: COMP, autolayout: AL }[DEMO];
+$('#file').innerHTML = `Figma 功能介紹 <span>/</span> ${demo.file}`;
+demo.mount();
+layout();
+addEventListener('resize', layout);
+const step = Math.max(0, Math.min(4, +(params.get('step') || 0)));
+for (let i = 0; i <= step; i++) demo.steps[i](demo.s);
+render();
+
+// 給錄影腳本用的入口
+window.sim = {
+  shift: false,
+  alt: false,
+  press(combo) {
+    if (combo === 'Alt+Meta+K' && demo === COMP && COMP.canComponent()) COMP.makeComponent();
+    if (combo === 'Shift+A' && demo === AL) AL.addAutoLayout();
+  },
+  // 舞台座標 → 螢幕座標（錄影腳本算拖曳距離用）
+  point(x, y) { const b = $('#stage').getBoundingClientRect(); return { x: b.left + x * scale, y: b.top + y * scale }; },
+};
+// 真的鍵盤也能操作（自己在瀏覽器裡試的時候）
+addEventListener('keydown', (e) => {
+  if (e.target.isContentEditable || e.target.tagName === 'INPUT') return;
+  if (e.altKey && e.metaKey && e.code === 'KeyK') { e.preventDefault(); sim.press('Alt+Meta+K'); }
+  if (e.shiftKey && e.code === 'KeyA') { e.preventDefault(); sim.press('Shift+A'); }
+});
+$('#tb-component').addEventListener('click', () => sim.press('Alt+Meta+K'));
+</script>
+</body>
+</html>
