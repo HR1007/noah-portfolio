@@ -9,6 +9,9 @@
 
   本機 astro dev 沒有 /api、計數服務還沒設定、網路失敗時，數字一律維持隱藏，
   頁面其他部分照常運作。
+
+  把這次瀏覽算進去需要訪客的「統計」同意（Cookie 設定，見 lib/consent.ts）；
+  沒同意時只讀數字、不寫任何東西到瀏覽器。
 */
 interface Props {
   /** 文章頁傳自己的 slug：這一次瀏覽要算進去；列表頁不傳，只讀不寫 */
@@ -21,6 +24,8 @@ const { count } = Astro.props;
 <div data-views-hit={count} hidden></div>
 
 <script>
+  import { hasConsent, onConsent } from '../../lib/consent';
+
   const spans = Array.from(document.querySelectorAll<HTMLElement>('[data-views]'));
   const hit = document.querySelector<HTMLElement>('[data-views-hit]')?.dataset.viewsHit;
 
@@ -41,8 +46,8 @@ const { count } = Astro.props;
     }
   };
 
-  async function load(): Promise<Record<string, number>> {
-    if (hit && !alreadyCounted(hit)) {
+  async function load(count: boolean): Promise<Record<string, number>> {
+    if (count && hit && !alreadyCounted(hit)) {
       const res = await fetch('/api/views', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -71,5 +76,11 @@ const { count } = Astro.props;
     }
   }
 
-  if (spans.length > 0) load().then(show).catch(() => {});
+  if (spans.length > 0) {
+    // 沒有「統計」同意時只讀數字、不算這一次；訪客之後在這一頁按了同意，再補算一次
+    load(hasConsent('statistics')).then(show).catch(() => {});
+    if (hit && !hasConsent('statistics')) {
+      onConsent('statistics', () => load(true).then(show).catch(() => {}));
+    }
+  }
 </script>

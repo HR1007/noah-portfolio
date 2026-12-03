@@ -217,6 +217,34 @@
     "back": "Back to articles",
     "videoPending": "Demo video coming soon"
   },
+  "consent": {
+    "title": "Cookies & browser storage",
+    "body": "This site uses no tracking cookies. It only keeps a little in your browser: your light or dark choice, a short-lived copy of the weather in the nav (from Open-Meteo), and a note for counting article views. You can keep just the essentials.",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Essentials only",
+    "settings": "Settings",
+    "settingsTitle": "Cookie settings",
+    "settingsIntro": "Choose what to turn on. You can change it later from Cookie settings in the footer.",
+    "save": "Save settings",
+    "footerLink": "Cookie settings",
+    "categories": [
+      {
+        "key": "necessary",
+        "title": "Essential",
+        "description": "Remembers your light or dark choice and the choice you make here. Always on."
+      },
+      {
+        "key": "functional",
+        "title": "Functional",
+        "description": "Shows Tainan's current weather in the nav. When on, the site asks Open-Meteo and keeps the result in this tab for 30 minutes."
+      },
+      {
+        "key": "statistics",
+        "title": "Statistics",
+        "description": "Counts your visit in an article's view count. Only how many times each article was viewed is stored, not who viewed it."
+      }
+    ]
+  },
   "projectQuote": {
     "quote": "A great interface is like an 8px grid: invisible to the eye, but felt in every seamless interaction.",
     "name": "Chung Wen Hung",

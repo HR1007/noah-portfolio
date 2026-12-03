@@ -110,6 +110,34 @@ const ICONS = ['clear', 'cloudy', 'overcast', 'fog', 'rain', 'snow', 'thunder'] 
     const box = document.querySelector('[data-nav-weather]');
     if (!box) return;
 
+    /*
+      要先有訪客的「功能」同意才查天氣（Cookie 設定，見 lib/consent.ts）。
+      這段是 inline script 不能 import，直接讀同一個 key、聽同一個事件；
+      同意後馬上開始，撤回時把天氣收起來。
+    */
+    const allowed = (detail) => {
+      if (detail) return detail.functional === true;
+      try {
+        return JSON.parse(localStorage.getItem('consent') || 'null')?.functional === true;
+      } catch {
+        return false;
+      }
+    };
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      load();
+    };
+    window.addEventListener('consentchange', (event) => {
+      if (allowed(event.detail)) start();
+      else box.hidden = true;
+    });
+    if (!allowed()) return;
+    start();
+
+    function load() {
+
     const CACHE_KEY = 'nav-weather';
     const TTL = 30 * 60 * 1000;
 
@@ -168,6 +196,7 @@ const ICONS = ['clear', 'cloudy', 'overcast', 'fog', 'rain', 'snow', 'thunder'] 
       .catch(() => {
         // 抓不到就維持隱藏，只留時間。不顯示錯誤，那不是訪客該處理的事。
       });
+    }
   })();
 </script>
 

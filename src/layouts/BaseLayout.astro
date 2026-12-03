@@ -4,6 +4,7 @@ import Marquee from '../components/Marquee.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Connect from '../components/Connect.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import SectionReveal from '../components/SectionReveal.astro';
 import ImageViewer from '../components/ImageViewer.astro';
 import { otherLocale as getOtherLocale, swapLocalePath, type Locale } from '../lib/i18n';
@@ -103,6 +104,7 @@ const alternateURL = new URL(swapLocalePath(Astro.url.pathname, otherLocale), As
     </main>
     <Footer />
     <ImageViewer />
+    <CookieConsent />
   </body>
 </html>
 

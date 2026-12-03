@@ -217,6 +217,34 @@
     "back": "返回文章列表",
     "videoPending": "示範影片錄製中"
   },
+  "consent": {
+    "title": "Cookie 與瀏覽器儲存",
+    "body": "本站不使用追蹤用的 cookie，只在你的瀏覽器存少量資料：記住深淺色、暫存導覽列的天氣（向 Open-Meteo 查詢），以及計算文章的觀看次數。你可以只開必要的部分。",
+    "acceptAll": "全部接受",
+    "necessaryOnly": "只用必要的",
+    "settings": "設定",
+    "settingsTitle": "Cookie 設定",
+    "settingsIntro": "選擇要開啟的項目，之後可以從頁尾的『Cookie 設定』再改。",
+    "save": "儲存設定",
+    "footerLink": "Cookie 設定",
+    "categories": [
+      {
+        "key": "necessary",
+        "title": "必要",
+        "description": "記住你選的深淺色，以及你在這裡做的選擇。一律開啟。"
+      },
+      {
+        "key": "functional",
+        "title": "功能",
+        "description": "在導覽列顯示台南目前的天氣。開啟時會向 Open-Meteo 查詢，結果在這個分頁暫存 30 分鐘。"
+      },
+      {
+        "key": "statistics",
+        "title": "統計",
+        "description": "把你的瀏覽算進文章的觀看次數。只記錄每篇被看了幾次，不記錄是誰。"
+      }
+    ]
+  },
   "projectQuote": {
     "quote": "一個好介面就如同 8px 網格：雖看不見，但每一次順手的原因都是因為它",
     "name": "Chung Wen Hung",

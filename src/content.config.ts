@@ -572,6 +572,28 @@ const site = defineCollection({
       /* 示範影片還沒放進資料夾時，佔位框上的字 */
       videoPending: z.string(),
     }),
+    /*
+      Cookie 與瀏覽器儲存的同意卡片與設定（見 CookieConsent.astro、lib/consent.ts）。
+      categories 的 key 固定三種，順序就是設定裡的順序；necessary 一律開啟、不能關。
+    */
+    consent: z.object({
+      title: z.string(),
+      body: z.string(),
+      acceptAll: z.string(),
+      necessaryOnly: z.string(),
+      settings: z.string(),
+      settingsTitle: z.string(),
+      settingsIntro: z.string(),
+      save: z.string(),
+      footerLink: z.string(),
+      categories: z.array(
+        z.object({
+          key: z.enum(['necessary', 'functional', 'statistics']),
+          title: z.string(),
+          description: z.string(),
+        })
+      ),
+    }),
     projectQuote: z.object({
       quote: z.string(),
       name: z.string(),

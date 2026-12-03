@@ -5,10 +5,13 @@ import Marquee from './Marquee.astro';
 const locale = Astro.currentLocale ?? 'en';
 const site = await getEntry('site', `main-${locale}`);
 const { copyright } = site!.data.footer;
+const { footerLink } = site!.data.consent;
 ---
 
 <footer class="footer">
   <p class="footer__copyright">{copyright}</p>
+  {/* 打開 Cookie 設定（CookieConsent.astro 用 data-consent-open 接手） */}
+  <button type="button" class="footer__consent" data-consent-open>{footerLink}</button>
 </footer>
 <Marquee />
 
@@ -22,5 +25,23 @@ const { copyright } = site!.data.footer;
   .footer__copyright {
     font-size: var(--font-size-meta);
     color: var(--color-muted);
+  }
+
+  .footer__consent {
+    margin-top: var(--sp-1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer__consent:hover {
+      color: var(--color-ink);
+    }
   }
 </style>

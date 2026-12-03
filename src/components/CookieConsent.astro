@@ -1,0 +1,241 @@
+---
+/*
+  Cookie 與瀏覽器儲存的同意：第一次來的訪客在左下角看到一張小卡，可以「全部接受」
+  「只用必要的」或打開「設定」逐項選；選過之後不再出現，頁尾的「Cookie 設定」可以重開設定。
+  各類別存什麼、誰會看這份選擇，見 lib/consent.ts。
+
+  設定用原生 <dialog>：showModal() 自帶焦點鎖定、Esc 關閉與背景遮罩，不用自己寫。
+  為什麼要寫 JS：選擇要存進瀏覽器、並通知天氣與觀看次數的程式；沒有 JS 時卡片不會出現，
+  天氣與計數也都不會啟動（它們同樣需要 JS 才會執行）。
+*/
+import { getEntry } from 'astro:content';
+
+const locale = Astro.currentLocale ?? 'en';
+const site = await getEntry('site', `main-${locale}`);
+const c = site!.data.consent;
+---
+
+<div class="consent" data-consent hidden role="region" aria-labelledby="consent-title">
+  <p class="consent__title" id="consent-title">{c.title}</p>
+  <p class="consent__body">{c.body}</p>
+  <div class="consent__actions">
+    <button type="button" class="consent__btn consent__btn--primary" data-consent-accept>{c.acceptAll}</button>
+    <button type="button" class="consent__btn" data-consent-reject>{c.necessaryOnly}</button>
+    <button type="button" class="consent__link" data-consent-open>{c.settings}</button>
+  </div>
+</div>
+
+<dialog class="consent-dialog" data-consent-dialog aria-labelledby="consent-dialog-title">
+  <h2 class="consent-dialog__title" id="consent-dialog-title">{c.settingsTitle}</h2>
+  <p class="consent__body">{c.settingsIntro}</p>
+  <ul class="consent-dialog__list">
+    {
+      c.categories.map((category) => (
+        <li>
+          <label class="consent-dialog__row">
+            <span class="consent-dialog__text">
+              <span class="consent-dialog__name">{category.title}</span>
+              <span class="consent-dialog__desc">{category.description}</span>
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              data-category={category.key}
+              checked={category.key === 'necessary'}
+              disabled={category.key === 'necessary'}
+            />
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="consent__actions">
+    <button type="button" class="consent__btn consent__btn--primary" data-consent-accept>{c.acceptAll}</button>
+    <button type="button" class="consent__btn" data-consent-save>{c.save}</button>
+  </div>
+</dialog>
+
+<script>
+  import { readConsent, writeConsent } from '../lib/consent';
+
+  const banner = document.querySelector<HTMLElement>('[data-consent]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-consent-dialog]');
+
+  if (banner && dialog) {
+    const box = (key: string) => dialog.querySelector<HTMLInputElement>(`[data-category="${key}"]`)!;
+    const choose = (functional: boolean, statistics: boolean) => {
+      writeConsent({ functional, statistics });
+      banner.hidden = true;
+      if (dialog.open) dialog.close();
+    };
+
+    if (!readConsent()) banner.hidden = false;
+
+    document.querySelectorAll('[data-consent-accept]').forEach((button) =>
+      button.addEventListener('click', () => choose(true, true)));
+    banner.querySelector('[data-consent-reject]')?.addEventListener('click', () => choose(false, false));
+    dialog.querySelector('[data-consent-save]')?.addEventListener('click', () =>
+      choose(box('functional').checked, box('statistics').checked));
+
+    // 「設定」：卡片上的按鈕和頁尾的連結都用這個屬性，開啟前先把開關對回目前的選擇
+    document.querySelectorAll('[data-consent-open]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const current = readConsent();
+        box('functional').checked = current?.functional ?? false;
+        box('statistics').checked = current?.statistics ?? false;
+        dialog.showModal();
+      }));
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    left: var(--sp-3);
+    bottom: var(--sp-3);
+    z-index: 90;
+    width: min(calc(100% - var(--sp-3) * 2), calc(var(--sp-9) * 2));
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: 0 var(--sp-1) var(--sp-4) color-mix(in srgb, var(--color-bg) 60%, transparent);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent__title {
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-ink);
+  }
+
+  .consent__body {
+    font-size: var(--font-size-meta);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1);
+    margin-top: var(--sp-1);
+  }
+
+  .consent__btn {
+    padding: var(--sp-1) var(--sp-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font: inherit;
+    font-size: var(--font-size-meta);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .consent__btn--primary {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .consent__link {
+    padding: var(--sp-1);
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .consent__btn:hover {
+      border-color: var(--color-ink);
+    }
+
+    .consent__link:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  /*
+    margin: auto 讓 showModal() 開的對話框置中——reset.css 把所有元素的 margin 歸零，
+    連瀏覽器預設替 <dialog> 置中的 margin 也一起拿掉了。
+  */
+  .consent-dialog {
+    margin: auto;
+    max-height: calc(100% - var(--sp-6));
+    overflow-y: auto;
+    width: min(calc(100% - var(--sp-3) * 2), calc(var(--sp-9) * 2.4));
+    padding: var(--sp-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .consent-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  }
+
+  .consent-dialog__title {
+    margin-bottom: var(--sp-1);
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .consent-dialog__list {
+    list-style: none;
+    margin: var(--sp-3) 0 var(--sp-2);
+    padding: 0;
+  }
+
+  .consent-dialog__list li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .consent-dialog__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-2) 0;
+    cursor: pointer;
+  }
+
+  .consent-dialog__text {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--sp-1) / 2);
+  }
+
+  .consent-dialog__name {
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .consent-dialog__desc {
+    font-size: var(--font-size-meta);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .consent-dialog__row input {
+    flex: none;
+    margin-top: calc(var(--sp-1) / 2);
+    accent-color: var(--color-ink);
+  }
+
+  .consent-dialog__row:has(input:disabled) {
+    cursor: default;
+  }
+</style>
