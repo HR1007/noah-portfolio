@@ -42,6 +42,11 @@ export default {
     await d.wait(500);
     await d.click('text:建立任務');
     await d.unfocus();
+    // 產品自己的提示（「已建立任務 #128，已通知…」）在畫面正下方，和字幕卡同一個位置；
+    // 先收起字幕讓它單獨露出，再提早收掉它（原本要 5.2 秒才消失），下一句字幕才不會疊在上面
+    await d.caption(null);
+    await d.wait(1600);
+    await d.eval(`(document.querySelectorAll('#toasts .toast').forEach((t) => t.remove()), true)`);
 
     await d.caption('送出後，就成為跟進任務頁上的一列', 'Once sent, it becomes a row on the follow-ups page');
     await d.click('text:跟進任務');
