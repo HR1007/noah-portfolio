@@ -326,9 +326,11 @@ sections:
     ratio: 101/36
     alt:
       en: >-
-        Logo redesign board — four computer-themed directions, each shown at
-        160, 44 and 30 px and on dark and light headers
-      zh: 標誌重新設計提案——四個電腦主題方向，各自展示 160、44、30 px 三種尺寸與深淺兩種頁首
+        Logo refinement board — proposal B, a monitor with a rising line, next
+        to the refined mark, where the orange square itself is the screen;
+        shown at 160, 44 and 30 px plus a simplified 16 px version, in dark and
+        light headers and browser tabs, with notes on the four changes
+      zh: 標誌精修對照——左邊是提案 B（螢幕＋趨勢折線），中間是精修後讓橘色方塊本身當螢幕的版本，展示 160、44、30 px 和 16 px 簡化版，以及深淺兩種頁首與瀏覽器分頁；右邊列出改了哪四件事
   - type: flow
     uniform: true
     eyebrow:
