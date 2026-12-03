@@ -12,6 +12,7 @@
   網址參數：
     ?demo=3d | components | autolayout   哪一篇
     &step=0–4                             直接停在做完第幾步的狀態（截圖用；0 是起始畫面）
+    &pets=0                               不要像素寵物（預設每點一下就跳出一隻，見 pets.js）
   錄影時由 scripts/demos/figma-*.mjs 一步一步點；組合鍵（⌥⌘K、⇧A）錄影工具按不了，
   改呼叫 window.sim.press()，畫面上方會浮出按鍵提示，跟真的按下去一樣。
 
@@ -197,6 +198,7 @@
   </aside>
 </div>
 
+<script src="pets.js"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -617,6 +619,9 @@ addEventListener('keydown', (e) => {
   if (e.shiftKey && e.code === 'KeyA') { e.preventDefault(); sim.press('Shift+A'); }
 });
 $('#tb-component').addEventListener('click', () => sim.press('Alt+Meta+K'));
+
+// 像素寵物：每支影片的主角跟文章對應（3D → 方方、元件 → 元元、自動版面 → 疊疊）
+if (params.get('pets') !== '0') pets.start({ main: { '3d': 'cubo', components: 'compo', autolayout: 'stacky' }[DEMO] });
 </script>
 </body>
 </html>
