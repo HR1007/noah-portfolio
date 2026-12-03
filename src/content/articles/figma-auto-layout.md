@@ -60,14 +60,14 @@ steps:
       code: 'flex-wrap: wrap'
 video:
   heading:
-    en: Watch it in Figma
-    zh: 在 Figma 裡實際操作
+    en: Walkthrough
+    zh: 操作示意
   caption:
     en: From a hand-placed card to auto layout, then growing and wrapping.
     zh: 從手動擺放的名片到自動版面，再看它變寬和換行。
   alt:
-    en: Screen recording of adding auto layout to a name card in Figma
-    zh: 在 Figma 裡替名片加上自動版面的錄影
+    en: Screen recording of adding auto layout to a name card in a Figma-like mock interface
+    zh: 在仿 Figma 的示意介面裡替名片加上自動版面的錄影
 sections:
   - heading:
       en: Hug and Fill pull against each other

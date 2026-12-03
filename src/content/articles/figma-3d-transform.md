@@ -66,14 +66,14 @@ steps:
       code: 'perspective: …px'
 video:
   heading:
-    en: Watch it in Figma
-    zh: 在 Figma 裡實際操作
+    en: Walkthrough
+    zh: 操作示意
   caption:
     en: From three flat cards, through the four steps above.
     zh: 從三張平面卡片開始，照上面四個步驟操作一遍。
   alt:
-    en: Screen recording of the four steps in Figma
-    zh: 在 Figma 裡操作四個步驟的錄影
+    en: Screen recording of the four steps in a Figma-like mock interface
+    zh: 在仿 Figma 的示意介面裡操作四個步驟的錄影
 sections:
   - heading:
       en: Why Depth shows nothing at first

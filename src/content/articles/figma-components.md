@@ -59,14 +59,14 @@ steps:
         zh: 改其中一個實例的文字。之後再改主元件，這段文字會保留，其他沒改過的屬性照樣跟著更新。
 video:
   heading:
-    en: Watch it in Figma
-    zh: 在 Figma 裡實際操作
+    en: Walkthrough
+    zh: 操作示意
   caption:
     en: From one plain button to a main component with three instances.
     zh: 從一顆普通按鈕，到一個主元件和三個實例。
   alt:
-    en: Screen recording of turning a button into a component in Figma
-    zh: 在 Figma 裡把按鈕變成元件的錄影
+    en: Screen recording of turning a button into a component in a Figma-like mock interface
+    zh: 在仿 Figma 的示意介面裡把按鈕變成元件的錄影
 sections:
   - heading:
       en: What an instance can change
