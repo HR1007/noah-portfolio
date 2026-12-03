@@ -9,8 +9,8 @@ published: 2026-12-03
 order: 1
 featured: true
 imageAlt:
-  en: A giant 3D beside cards set at different depths, with TRANSFORM lying on the floor and a curly-haired character cheering
-  zh: 巨大的 3D 字樣旁是前後錯開的卡片，TRANSFORM 躺在地板上，捲髮角色舉手歡呼
+  en: A giant 3D beside cards set at different depths, with TRANSFORM lying on the floor
+  zh: 巨大的 3D 字樣旁是前後錯開的卡片，TRANSFORM 躺在地板上
 intro:
   - en: >-
       3D transform is a Figma effect that tilts, rotates and arranges text,

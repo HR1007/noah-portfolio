@@ -8,8 +8,8 @@ category:
 published: 2026-12-03
 order: 2
 imageAlt:
-  en: The headline Make it once drawn as a main component with three instances, the last overridden to say use it everywhere, while a character holds up a stamp
-  zh: 標題 Make it once 畫成主元件，下面三個實例，最後一個被覆寫成 use it everywhere，旁邊的角色舉著印章
+  en: The headline Make it once drawn as a main component with three instances, the last overridden to say use it everywhere, next to Figma's Create component menu
+  zh: 標題 Make it once 畫成主元件，下面三個實例，最後一個被覆寫成 use it everywhere，旁邊是 Figma 的 Create component 選單
 intro:
   - en: >-
       A component is a design element you can reuse. The original is the main
