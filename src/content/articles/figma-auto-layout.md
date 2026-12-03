@@ -8,8 +8,8 @@ category:
 published: 2026-12-03
 order: 3
 imageAlt:
-  en: A name card with auto layout; pink stripes mark the padding and gaps, and the tags wrap onto a second line
-  zh: 套用自動版面的名片：粉紅斜線標出內距和間距，標籤換到第二行
+  en: The words Let auto layout handle the spacing set as auto layout items with pink spacing stripes, while a character pulls the frame's edge
+  zh: Let auto layout handle the spacing 每個字都是自動版面裡的項目，粉紅斜線標出間距，角色正拉著框的邊緣
 intro:
   - en: >-
       Auto layout arranges a frame's contents and sizes the frame for you. Set

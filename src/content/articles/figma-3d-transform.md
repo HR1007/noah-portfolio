@@ -9,8 +9,8 @@ published: 2026-12-03
 order: 1
 featured: true
 imageAlt:
-  en: Three flat cards turned into 3D, set at different depths and seen at an angle
-  zh: 三張平面卡片轉成 3D，前後錯開，從斜角看出層次
+  en: A giant 3D beside cards set at different depths, with TRANSFORM lying on the floor and a curly-haired character cheering
+  zh: 巨大的 3D 字樣旁是前後錯開的卡片，TRANSFORM 躺在地板上，捲髮角色舉手歡呼
 intro:
   - en: >-
       3D transform is a Figma effect that tilts, rotates and arranges text,

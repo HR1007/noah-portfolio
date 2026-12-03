@@ -8,8 +8,8 @@ category:
 published: 2026-12-03
 order: 2
 imageAlt:
-  en: A main component on the left linked to three instances on the right; the third instance has its own text
-  zh: 左邊的主元件連到右邊三個實例，第三個實例改了自己的文字
+  en: The headline Make it once drawn as a main component with three instances, the last overridden to say use it everywhere, while a character holds up a stamp
+  zh: 標題 Make it once 畫成主元件，下面三個實例，最後一個被覆寫成 use it everywhere，旁邊的角色舉著印章
 intro:
   - en: >-
       A component is a design element you can reuse. The original is the main
