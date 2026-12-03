@@ -88,6 +88,48 @@ sections:
           uses it, and an override is like a prop passed in. With the design
           file organised this way, design and code line up at handoff.
         zh: 這跟前端的元件是同一個概念：主元件像程式裡定義好的 Button，實例是每一次使用它的地方，覆寫則像傳進去的屬性。設計稿用元件整理好，交付時設計和程式就對得起來。
+playground:
+  kind: components
+  heading:
+    en: Try it yourself
+    zh: 自己動手試試
+  intro:
+    en: >-
+      Change the main component's colour or text and all three instances
+      follow. Give the third instance its own text and it becomes an override:
+      it keeps that text even when the main component's text changes again.
+    zh: 換主元件的顏色或文字，三個實例會一起變。替第三個實例改一段自己的文字，它就成了覆寫：之後主元件再怎麼改文字，它都保留自己的。
+  labels:
+    stage:
+      en: A main component and three instances
+      zh: 一個主元件和三個實例
+    main:
+      en: Main component
+      zh: 主元件
+    instance:
+      en: Instance
+      zh: 實例
+    overridden:
+      en: Overridden
+      zh: 已覆寫
+    buttonText:
+      en: Get started
+      zh: 開始使用
+    fill:
+      en: Main component colour
+      zh: 主元件顏色
+    colors:
+      en: Coral,Teal,Indigo,Yellow
+      zh: 珊瑚橘,青綠,靛藍,黃色
+    mainText:
+      en: Main component text
+      zh: 主元件文字
+    instanceText:
+      en: Third instance text
+      zh: 第三個實例的文字
+    reset:
+      en: Reset
+      zh: 重設
 sources:
   - label:
       en: 'Figma Help Center: Guide to components in Figma'

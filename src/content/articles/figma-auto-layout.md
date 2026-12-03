@@ -100,6 +100,53 @@ sections:
           Figma's own help article describes vertical wrap as flex-direction:
           column with flex-wrap: wrap.
         zh: 'Figma 的自動版面跟 CSS 的 flexbox 很接近：方向是 flex-direction，間距是 gap，內距是 padding，Wrap 是 flex-wrap: wrap。Figma 說明中心也直接用 flex-direction: column 加上 flex-wrap: wrap 來說明直向換行。'
+playground:
+  kind: autoLayout
+  heading:
+    en: Try it yourself
+    zh: 自己動手試試
+  intro:
+    en: >-
+      Switch the width between Hug and Fixed, turn Wrap on and off, change the
+      gap and padding, or type a longer name, and watch the card rearrange.
+      The pink inner band is the padding.
+    zh: 在 Hug 和 Fixed 之間切換寬度、開關 Wrap、調整間距和內距，或把名字打長一點，看名片怎麼重新排列。粉紅色的內框就是內距的範圍。
+  labels:
+    stage:
+      en: A name card with auto layout
+      zh: 套用自動版面的名片
+    widthMode:
+      en: Width
+      zh: 寬度
+    hug: Hug contents
+    fixed: Fixed
+    width:
+      en: Fixed width
+      zh: 固定寬度
+    gap:
+      en: Gap
+      zh: 間距 Gap
+    padding:
+      en: Padding
+      zh: 內距 Padding
+    wrap:
+      en: Wrap (tag row)
+      zh: Wrap（標籤列）
+    nameField:
+      en: Name
+      zh: 名字
+    name:
+      en: Mei Lin
+      zh: 林小美
+    role:
+      en: UI Designer
+      zh: UI 設計師
+    tags:
+      en: Figma,Prototyping,Design systems,Auto layout
+      zh: Figma,原型,設計系統,自動版面
+    reset:
+      en: Reset
+      zh: 重設
 sources:
   - label:
       en: 'Figma Help Center: Guide to auto layout in Figma'

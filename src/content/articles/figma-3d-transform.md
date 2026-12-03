@@ -100,6 +100,33 @@ sections:
           rotateX, rotateY, rotateZ, so writing the CSS in the same order gives
           the same result as the design file.
         zh: 順序也要一致。Figma 的 Plugin API 把順序固定為 translateZ、rotateX、rotateY、rotateZ，CSS 照同樣的順序寫，結果才會跟設計稿一樣。
+playground:
+  kind: transform3d
+  heading:
+    en: Try it yourself
+    zh: 自己動手試試
+  intro:
+    en: >-
+      Drag the sliders and the three cards change live, following the same
+      rules as Figma's 3D transform, with the matching CSS underneath. Turn off
+      Keep nested layers 3D and the Depth disappears.
+    zh: 拖動滑桿，三張卡片會照 Figma 3D transform 的規則即時變化，下面同步顯示對應的 CSS。試著關掉 Keep nested layers 3D，Depth 就看不出來了。
+  labels:
+    stage:
+      en: Three cards in a 3D scene
+      zh: 3D 場景裡的三張卡片
+    keep3d: Keep nested layers 3D
+    depth: Depth
+    rotateX:
+      en: Rotate X
+      zh: X 旋轉
+    rotateY:
+      en: Rotate Y
+      zh: Y 旋轉
+    perspective: Perspective
+    reset:
+      en: Reset
+      zh: 重設
 sources:
   - label:
       en: 'Figma Help Center: Use 3D transform and perspective effects in Figma Design'
