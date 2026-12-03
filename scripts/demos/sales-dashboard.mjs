@@ -58,7 +58,8 @@ export default {
     await d.unfocus();
 
     await d.caption('也能自己組合報表，再一鍵匯出', 'Build your own report, then export it in one click');
-    await d.click('text:＋ 建立報表');
+    // 頂端「建立報表」按鈕（2026-12 起按鈕裡是圖示＋文字，不再有「＋」字元，改用 id 找）
+    await d.click('#new-report');
     await d.wait(3200);
     await d.caption(null);
   },
