@@ -15,6 +15,9 @@ import Placeholder from '../components/Placeholder.astro';
 import DemoVideo from '../components/project/DemoVideo.astro';
 import SourceList from '../components/project/SourceList.astro';
 import ArticleSteps from '../components/blog/ArticleSteps.astro';
+import Transform3dPlayground from '../components/blog/Transform3dPlayground.astro';
+import ComponentsPlayground from '../components/blog/ComponentsPlayground.astro';
+import AutoLayoutPlayground from '../components/blog/AutoLayoutPlayground.astro';
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
 import { getArticleImage, getArticleVideo } from '../lib/media';
@@ -39,6 +42,10 @@ const steps = data.steps.items.map((step) => ({
   code: step.code,
 }));
 const video = getArticleVideo(article.id, 1);
+const playground = data.playground;
+const playLabels: Record<string, string> = playground
+  ? Object.fromEntries(Object.entries(playground.labels).map(([key, value]) => [key, t(value, locale)]))
+  : {};
 ---
 
 <BaseLayout title={`${title} — Noah Wen`} description={intro[0]}>
@@ -72,6 +79,19 @@ const video = getArticleVideo(article.id, 1);
       <h2 class="post__heading">{t(data.steps.heading, locale)}</h2>
       <ArticleSteps items={steps} />
     </section>
+
+    {/* 自己動手試試：讀者在頁面上直接操作這個功能（見 components/blog/*Playground.astro） */}
+    {
+      playground && (
+        <section class="post__section">
+          <h2 class="post__heading">{t(playground.heading, locale)}</h2>
+          <p class="post__paragraph">{t(playground.intro, locale)}</p>
+          {playground.kind === 'transform3d' && <Transform3dPlayground labels={playLabels} />}
+          {playground.kind === 'components' && <ComponentsPlayground labels={playLabels} id={article.id} />}
+          {playground.kind === 'autoLayout' && <AutoLayoutPlayground labels={playLabels} id={article.id} />}
+        </section>
+      )
+    }
 
     <section class="post__section">
       <h2 class="post__heading">{t(data.video.heading, locale)}</h2>

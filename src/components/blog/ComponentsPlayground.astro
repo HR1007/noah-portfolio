@@ -1,0 +1,213 @@
+---
+/*
+  元件與實例的互動示範：左邊一個主元件、右邊三個實例。
+
+    換主元件的顏色或文字 → 三個實例一起變
+    改第三個實例的文字   → 變成覆寫（標上「已覆寫」），之後再改主元件的文字，它也不跟著變；
+                           顏色沒覆寫，所以照樣跟著主元件
+    重設                 → 拿掉覆寫，回到一開始
+
+  為什麼要寫 JS：「主元件一改、沒覆寫的實例跟著改」這個規則本身就是示範的重點，
+  要在輸入時即時套用；沒有 JS 時四顆按鈕照樣顯示，只是不能操作。
+*/
+import PlaygroundFrame from './PlaygroundFrame.astro';
+
+interface Props {
+  labels: Record<string, string>;
+  /** 同一頁有多個示範時，色票 radio 的 name 才不會互相干擾 */
+  id: string;
+}
+
+const { labels, id } = Astro.props;
+const swatches = ['--demo-coral', '--demo-teal', '--demo-indigo', '--demo-yellow'];
+const colorNames = labels.colors.split(',');
+---
+
+<div class="pg-comp" data-pg-comp style="--fill: var(--demo-coral)">
+  <PlaygroundFrame label={labels.stage} code={false}>
+    <div class="pg-comp__board" slot="stage">
+      <div class="pg-comp__main">
+        <span class="pg-comp__tag">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><path d="M10 1l3 3-3 3-3-3z" /><path d="M10 13l3 3-3 3-3-3z" /><path d="M4 7l3 3-3 3-3-3z" /><path d="M16 7l3 3-3 3-3-3z" /></g></svg>
+          {labels.main}
+        </span>
+        <span class="pg-comp__btn" data-main>{labels.buttonText}</span>
+      </div>
+      <div class="pg-comp__instances">
+        {
+          [1, 2, 3].map((n) => (
+            <div class="pg-comp__instance" data-instance={n}>
+              <span class="pg-comp__tag">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l8 8-8 8-8-8z" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
+                {labels.instance}
+              </span>
+              <span class="pg-comp__btn" data-text>{labels.buttonText}</span>
+              <span class="pg-comp__badge" data-badge hidden>{labels.overridden}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <Fragment slot="controls">
+      <fieldset class="pg__group">
+        <legend>{labels.fill}</legend>
+        {
+          swatches.map((token, i) => (
+            <label class="pg-comp__swatch">
+              <input type="radio" name={`fill-${id}`} value={token} checked={i === 0} data-fill aria-label={colorNames[i]} />
+              <span style={`background: var(${token})`} />
+            </label>
+          ))
+        }
+      </fieldset>
+      <label class="pg__field">
+        <span>{labels.mainText}</span>
+        <input type="text" value={labels.buttonText} maxlength="16" data-main-input />
+      </label>
+      <label class="pg__field">
+        <span>{labels.instanceText}</span>
+        <input type="text" maxlength="16" placeholder={labels.buttonText} data-override-input />
+      </label>
+      <button type="button" class="pg__reset" data-reset>{labels.reset}</button>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-comp]')) {
+    const main = root.querySelector<HTMLElement>('[data-main]')!;
+    const mainInput = root.querySelector<HTMLInputElement>('[data-main-input]')!;
+    const overrideInput = root.querySelector<HTMLInputElement>('[data-override-input]')!;
+    const instances = [...root.querySelectorAll<HTMLElement>('[data-instance]')];
+    const third = instances[2];
+    const initialText = mainInput.value;
+
+    const render = () => {
+      const mainText = mainInput.value || initialText;
+      const override = overrideInput.value.trim();
+      main.textContent = mainText;
+      for (const instance of instances) {
+        const overridden = instance === third && override !== '' && override !== mainText;
+        instance.querySelector('[data-text]')!.textContent = overridden ? override : mainText;
+        instance.querySelector<HTMLElement>('[data-badge]')!.hidden = !overridden;
+        instance.toggleAttribute('data-overridden', overridden);
+      }
+      const fill = root.querySelector<HTMLInputElement>('[data-fill]:checked')?.value;
+      if (fill) root.style.setProperty('--fill', `var(${fill})`);
+    };
+
+    root.addEventListener('input', render);
+    root.addEventListener('change', render);
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      mainInput.value = initialText;
+      overrideInput.value = '';
+      root.querySelector<HTMLInputElement>('[data-fill]')!.checked = true;
+      render();
+    });
+    render();
+  }
+</script>
+
+<style>
+  .pg-comp__board {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-6);
+  }
+
+  .pg-comp__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-2);
+    border: 1px dashed var(--demo-purple);
+    border-radius: var(--radius);
+  }
+
+  .pg-comp__instances {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .pg-comp__instance {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--sp-1) / 2);
+  }
+
+  .pg-comp__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--sp-1) / 2);
+    font-size: var(--font-size-meta);
+    color: var(--demo-purple);
+  }
+
+  .pg-comp__tag svg {
+    width: var(--sp-2);
+    height: var(--sp-2);
+  }
+
+  .pg-comp__btn {
+    align-self: flex-start;
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--radius-pill);
+    background: var(--fill);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-on-color);
+    white-space: nowrap;
+    transition: background-color var(--motion-fast) var(--motion-ease);
+  }
+
+  /* 覆寫的實例：外面一圈黃框，跟 Figma 示範與封面的標法一樣 */
+  .pg-comp__instance[data-overridden] .pg-comp__btn {
+    outline: 1px solid var(--demo-yellow);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  .pg-comp__badge {
+    align-self: flex-start;
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+  }
+
+  .pg-comp__swatch input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .pg-comp__swatch span {
+    display: block;
+    width: var(--sp-4);
+    height: var(--sp-4);
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+  }
+
+  .pg-comp__swatch input:checked + span {
+    outline: 1px solid var(--color-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  .pg-comp__swatch input:focus-visible + span {
+    outline: 1px dashed var(--color-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  @media (max-width: 767px) {
+    .pg-comp__board {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-comp__btn {
+      transition: none;
+    }
+  }
+</style>

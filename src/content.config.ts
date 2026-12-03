@@ -426,6 +426,19 @@ const articles = defineCollection({
     sections: z
       .array(z.object({ heading: localized(), paragraphs: z.array(localized()).min(1) }))
       .default([]),
+    /*
+      「自己動手試試」：文章頁上可以實際操作的示範（見 components/blog/*Playground.astro）。
+      kind 決定用哪一種示範；labels 是那個示範用到的所有文字（控制項名稱、按鈕字、假資料），
+      元件不寫死文案。選填——沒有互動示範的文章就不顯示這一段。
+    */
+    playground: z
+      .object({
+        kind: z.enum(['transform3d', 'components', 'autoLayout']),
+        heading: localized(),
+        intro: localized(),
+        labels: z.record(z.string(), localized()),
+      })
+      .optional(),
     /* 文章引用的官方說明，最少一筆，顯示在文末（見 SourceList.astro） */
     sources: z.array(sourceRef).min(1),
   }),

@@ -45,6 +45,19 @@
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /*
+    文章互動示範（「自己動手試試」）裡的作品色：卡片、按鈕、頭像。跟 Figma 錄影用的示範
+    畫面與文章封面是同一組顏色，深淺主題都不變——它們是示範的「內容」，不是網站介面。
+    紫色是 Figma 標示元件的顏色，粉紅是 Figma 標示自動版面間距的顏色。
+  */
+  --demo-coral: #ff7a5c;
+  --demo-teal: #2ec4b6;
+  --demo-indigo: #6c63ff;
+  --demo-yellow: #ffc24b;
+  --demo-purple: #9747ff;
+  --demo-pink: #ff24bd;
+  --demo-on-color: #ffffff; /* 彩色卡片與按鈕上的字 */
+
+  /*
     字重。原本階梯最輕只到 500，所以整站看起來偏厚——內文沒有 regular 可用，
     只能落在 medium 或更重。補上 light 與 regular 之後，內文回到 400，
     標題靠字級拉層級而不是靠字重壓過去。

@@ -1,0 +1,145 @@
+---
+/*
+  「自己動手試試」三種互動示範共用的外框：上面是示範舞台，下面是控制項，最下面是
+  跟著變的 CSS（data-code，由各示範自己的 script 填）。
+
+  控制項（滑桿、開關、文字欄位、色票、重設鈕）的樣式也放在這裡，三種示範長得一樣；
+  它們是由各示範元件透過 slot 傳進來的，所以選擇器用 :global() 限定在 .pg 底下。
+*/
+interface Props {
+  /** 示範舞台給螢幕閱讀器的名稱 */
+  label: string;
+  /** 沒有對應 CSS 可顯示的示範（例如元件）就不放程式碼區 */
+  code?: boolean;
+}
+
+const { label, code = true } = Astro.props;
+---
+
+<div class="pg" data-playground>
+  <div class="pg__stage" role="img" aria-label={label}>
+    <slot name="stage" />
+  </div>
+  <div class="pg__controls">
+    <slot name="controls" />
+  </div>
+  {code && <pre class="pg__code" data-code aria-live="polite"></pre>}
+</div>
+
+<style>
+  .pg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .pg__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--sp-9) + var(--sp-7));
+    padding: var(--sp-5) var(--sp-3);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .pg__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--sp-9) - var(--sp-3)), 1fr));
+    gap: var(--sp-2) var(--sp-4);
+    align-items: end;
+  }
+
+  .pg :global(.pg__range),
+  .pg :global(.pg__field) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-1);
+    font-size: var(--font-size-label);
+    color: var(--color-ink);
+  }
+
+  .pg :global(.pg__range output) {
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+  }
+
+  .pg :global(.pg__range input) {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--color-ink);
+  }
+
+  .pg :global(.pg__field input) {
+    grid-column: 1 / -1;
+    padding: var(--sp-1) var(--sp-2);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) / 2);
+    background: var(--color-surface);
+    font: inherit;
+    color: var(--color-ink);
+  }
+
+  .pg :global(.pg__toggle) {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    font-size: var(--font-size-label);
+    color: var(--color-ink);
+  }
+
+  .pg :global(.pg__toggle input) {
+    accent-color: var(--color-ink);
+  }
+
+  .pg :global(.pg__group) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-label);
+    color: var(--color-ink);
+  }
+
+  .pg :global(.pg__group legend) {
+    margin-bottom: var(--sp-1);
+    padding: 0;
+  }
+
+  .pg :global(.pg__reset) {
+    justify-self: start;
+    padding: var(--sp-1) var(--sp-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font: inherit;
+    font-size: var(--font-size-label);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pg :global(.pg__reset:hover) {
+      border-color: var(--color-ink);
+    }
+  }
+
+  .pg__code {
+    margin: 0;
+    padding: var(--sp-2) var(--sp-3);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-label);
+    line-height: 1.6;
+    color: var(--color-ink);
+    white-space: pre;
+  }
+</style>

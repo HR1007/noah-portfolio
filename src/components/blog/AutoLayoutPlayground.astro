@@ -1,0 +1,167 @@
+---
+/*
+  自動版面的互動示範：一張名片，控制項對應 Figma 自動版面的設定。
+
+    寬度 Hug／Fixed → width: fit-content 或固定寬度（Fixed 時才能拉寬度滑桿）
+    Wrap            → 標籤列的 flex-wrap；關掉時標籤會擠出名片外
+    Gap、Padding    → gap 與 padding；粉紅色的內框就是 padding 的範圍
+    名字            → 打長一點，Hug 的名片會跟著變寬
+
+  為什麼要寫 JS：把控制項的值寫進 CSS 變數，並寫出目前的 CSS 給讀者對照；
+  沒有 JS 時名片照樣顯示，只是不能操作。
+*/
+import PlaygroundFrame from './PlaygroundFrame.astro';
+
+interface Props {
+  labels: Record<string, string>;
+  id: string;
+}
+
+const { labels, id } = Astro.props;
+const tags = labels.tags.split(',');
+const sliders = [
+  { key: 'width', min: 200, max: 520, value: 320, step: 8, label: labels.width },
+  { key: 'gap', min: 0, max: 40, value: 16, step: 4, label: labels.gap },
+  { key: 'padding', min: 0, max: 48, value: 32, step: 4, label: labels.padding },
+];
+---
+
+<div class="pg-al" data-pg-al>
+  <PlaygroundFrame label={labels.stage}>
+    <div class="pg-al__card" slot="stage" data-card>
+      <span class="pg-al__avatar"></span>
+      <span class="pg-al__name" data-name>{labels.name}</span>
+      <span class="pg-al__role">{labels.role}</span>
+      <span class="pg-al__tags">{tags.map((tag) => <span class="pg-al__tag">{tag}</span>)}</span>
+    </div>
+    <Fragment slot="controls">
+      <fieldset class="pg__group">
+        <legend>{labels.widthMode}</legend>
+        <label class="pg__toggle"><input type="radio" name={`width-${id}`} value="hug" checked data-mode />{labels.hug}</label>
+        <label class="pg__toggle"><input type="radio" name={`width-${id}`} value="fixed" data-mode />{labels.fixed}</label>
+      </fieldset>
+      {
+        sliders.map((s) => (
+          <label class="pg__range">
+            <span>{s.label}</span>
+            <output data-out={s.key} />
+            <input type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-in={s.key} />
+          </label>
+        ))
+      }
+      <label class="pg__toggle"><input type="checkbox" checked data-wrap />{labels.wrap}</label>
+      <label class="pg__field">
+        <span>{labels.nameField}</span>
+        <input type="text" value={labels.name} maxlength="40" data-name-input />
+      </label>
+      <button type="button" class="pg__reset" data-reset>{labels.reset}</button>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-al]')) {
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-in]')];
+    const width = inputs.find((input) => input.dataset.in === 'width')!;
+    const wrap = root.querySelector<HTMLInputElement>('[data-wrap]')!;
+    const nameInput = root.querySelector<HTMLInputElement>('[data-name-input]')!;
+    const name = root.querySelector<HTMLElement>('[data-name]')!;
+    const code = root.querySelector<HTMLElement>('[data-code]');
+    const defaults = inputs.map((input) => input.value);
+    const initialName = nameInput.value;
+
+    const render = () => {
+      const v = Object.fromEntries(inputs.map((input) => [input.dataset.in, Number(input.value)]));
+      const fixed = root.querySelector<HTMLInputElement>('[data-mode]:checked')?.value === 'fixed';
+      width.disabled = !fixed;
+      root.style.setProperty('--w', fixed ? `${v.width}px` : 'fit-content');
+      root.style.setProperty('--gap', `${v.gap}px`);
+      root.style.setProperty('--pad', `${v.padding}px`);
+      root.style.setProperty('--wrap', wrap.checked ? 'wrap' : 'nowrap');
+      name.textContent = nameInput.value || initialName;
+      for (const out of root.querySelectorAll<HTMLOutputElement>('[data-out]')) {
+        out.value = out.dataset.out === 'width' && !fixed ? '—' : `${v[out.dataset.out!]}px`;
+      }
+      if (code) {
+        code.textContent =
+          `.card {\n  display: flex;\n  flex-direction: column;\n  gap: ${v.gap}px;\n  padding: ${v.padding}px;\n` +
+          `  width: ${fixed ? `${v.width}px` : 'fit-content'};\n}\n.tags { display: flex; flex-wrap: ${wrap.checked ? 'wrap' : 'nowrap'}; }`;
+      }
+    };
+
+    root.addEventListener('input', render);
+    root.addEventListener('change', render);
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      inputs.forEach((input, i) => (input.value = defaults[i]));
+      root.querySelector<HTMLInputElement>('[data-mode]')!.checked = true;
+      wrap.checked = true;
+      nameInput.value = initialName;
+      render();
+    });
+    render();
+  }
+</script>
+
+<style>
+  /*
+    名片本身就是一個直向的自動版面：gap、padding、寬度都來自控制項寫進來的變數。
+    粉紅內框標出 padding 的範圍，跟 Figma 顯示間距的顏色一樣。
+  */
+  .pg-al__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap, var(--sp-2));
+    width: var(--w, fit-content);
+    max-width: 100%;
+    padding: var(--pad, var(--sp-4));
+    border: 1px solid var(--demo-pink);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    box-shadow: inset 0 0 0 var(--pad, var(--sp-4)) color-mix(in srgb, var(--demo-pink) 12%, transparent);
+    transition:
+      gap var(--motion-fast) var(--motion-ease),
+      padding var(--motion-fast) var(--motion-ease);
+  }
+
+  .pg-al__avatar {
+    width: var(--sp-6);
+    height: var(--sp-6);
+    border-radius: 50%;
+    background: var(--demo-coral);
+  }
+
+  .pg-al__name {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .pg-al__role {
+    font-size: var(--font-size-body);
+    color: var(--color-muted);
+  }
+
+  .pg-al__tags {
+    display: flex;
+    flex-wrap: var(--wrap, wrap);
+    gap: var(--sp-1);
+  }
+
+  .pg-al__tag {
+    padding: calc(var(--sp-1) / 2) var(--sp-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--font-size-label);
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-al__card {
+      transition: none;
+    }
+  }
+</style>
