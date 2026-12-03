@@ -39,6 +39,12 @@
     ui-sans-serif, system-ui, sans-serif;
 
   /*
+    等寬字：文章流程圖裡對應的 CSS 寫法（例如 transform: translateZ()）。
+    只用系統內建的等寬字，不額外載入網頁字型——這種短短一行程式碼不值得多下載一個檔案。
+  */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /*
     字重。原本階梯最輕只到 500，所以整站看起來偏厚——內文沒有 regular 可用，
     只能落在 medium 或更重。補上 light 與 regular 之後，內文回到 400，
     標題靠字級拉層級而不是靠字重壓過去。

@@ -1,0 +1,103 @@
+---
+/*
+  文章的操作流程圖：編號圓圈由一條細線串起來，每一步是標題、說明，以及選填的 CSS 對應。
+  跟 Figma 檔裡錄影用的流程是同一份步驟，網站上改用 token 畫，深淺色主題都跟著變。
+
+  編號用 <ol> 的語意，圓圈裡的數字只是畫面上的標記（aria-hidden），螢幕閱讀器不會唸兩次。
+*/
+interface Props {
+  items: { title: string; body: string; code?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="steps">
+  {
+    items.map((item, i) => (
+      <li class="steps__item">
+        <span class="steps__badge" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div class="steps__text">
+          <h3 class="steps__title">{item.title}</h3>
+          <p class="steps__body">{item.body}</p>
+          {item.code && <code class="steps__code">{item.code}</code>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steps__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--sp-5) 1fr;
+    column-gap: var(--sp-3);
+    padding-bottom: var(--sp-5);
+  }
+
+  .steps__item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* 連接線：從這一步的圓圈下緣畫到下一步，流程圖的箭頭用一條細線代替 */
+  .steps__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--sp-5) / 2);
+    top: var(--sp-5);
+    bottom: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .steps__badge {
+    display: grid;
+    place-items: center;
+    width: var(--sp-5);
+    height: var(--sp-5);
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .steps__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding-top: calc(var(--sp-1) / 2);
+  }
+
+  .steps__title {
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .steps__body {
+    font-size: var(--font-size-body);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .steps__code {
+    align-self: flex-start;
+    padding: calc(var(--sp-1) / 2) var(--sp-1);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) / 2);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-label);
+    color: var(--color-ink);
+  }
+</style>

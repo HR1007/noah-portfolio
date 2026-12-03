@@ -30,3 +30,25 @@ export function otherLocale(locale: Locale): Locale {
 export function swapLocalePath(pathname: string, targetLocale: Locale): string {
   return pathname.replace(/^\/(en|zh)(\/|$)/, `/${targetLocale}$2`);
 }
+
+/**
+ * 日期顯示成 2026.12.03，中英文一樣——站上的經歷、活動也都是「年.月」的寫法。
+ * 內容檔的日期只有年月日、被當成 UTC 午夜解析，所以這裡用 UTC 取值，
+ * 不會因為建置機器的時區把日期往前推一天。
+ */
+export function formatDate(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getUTCFullYear()}.${pad(date.getUTCMonth() + 1)}.${pad(date.getUTCDate())}`;
+}
+
+/**
+ * 把「引言：主標」形式的標題拆成兩段，例如「3D transform：用四個步驟排出前後層次」。
+ *
+ * 中文沒有空格，瀏覽器可以在任兩個字之間換行，大字標題常斷成「用四／個步驟」。
+ * 拆開之後兩段各自成行，第一個斷點固定落在冒號這個語意接縫上；英文標題一樣適用。
+ * 沒有冒號的標題整句放在 main。
+ */
+export function splitTitle(title: string): { kicker?: string; main: string } {
+  const match = title.match(/^(.+?[：:])\s*(.+)$/);
+  return match ? { kicker: match[1], main: match[2] } : { main: title };
+}

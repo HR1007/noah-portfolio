@@ -1,0 +1,282 @@
+---
+/*
+  文章列表（「Figma 功能介紹」）。版面借報紙頭版的結構：
+
+    報頭 —— 上緣兩條細線（報紙的雙線），大字報頭置中，下面一列日期、說明、篇數
+    頭版 —— 頭條佔左邊三分之二；右欄放兩則短篇，中間用細線隔開
+    其餘 —— 第四篇之後排在下面，三欄、欄與欄之間有直線
+
+  排序：頭條（featured）在最前，其餘照刊登日期新到舊，同一天再看 order。
+  文章再多也是同一套規則，不用改版面。
+*/
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/blog/ArticleCard.astro';
+import ViewCounter from '../components/blog/ViewCounter.astro';
+import { formatDate, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const site = await getEntry('site', `main-${locale}`);
+const blog = site!.data.blog;
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    b.data.published.getTime() - a.data.published.getTime() ||
+    a.data.order - b.data.order
+);
+const [lead, ...rest] = articles;
+const briefs = rest.slice(0, 2);
+const more = rest.slice(2);
+const latest =
+  articles.length > 0
+    ? new Date(Math.max(...articles.map((article) => article.data.published.getTime())))
+    : undefined;
+---
+
+<BaseLayout title={`${blog.masthead} — Noah Wen`} description={blog.tagline}>
+  <div class="blog">
+    <header class="masthead">
+      <h1 class="masthead__title">{blog.masthead}</h1>
+      <p class="masthead__dateline">
+        {
+          latest && (
+            <span>
+              {blog.latest} <time datetime={latest.toISOString().slice(0, 10)}>{formatDate(latest)}</time>
+            </span>
+          )
+        }
+        <span class="masthead__tagline">{blog.tagline}</span>
+        <span>{blog.count.replace('{n}', String(articles.length))}</span>
+      </p>
+    </header>
+
+    {
+      lead && (
+        <section class="front">
+          <div class="front__lead">
+            <ArticleCard article={lead} locale={locale} variant="lead" />
+          </div>
+          {briefs.length > 0 && (
+            <div class="front__briefs">
+              {briefs.map((article) => (
+                <ArticleCard article={article} locale={locale} variant="brief" />
+              ))}
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    {
+      more.length > 0 && (
+        <section class="more">
+          {more.map((article) => (
+            <ArticleCard article={article} locale={locale} variant="brief" />
+          ))}
+        </section>
+      )
+    }
+  </div>
+
+  <ViewCounter />
+</BaseLayout>
+
+<style>
+  .blog {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--sp-6) var(--content-gutter) var(--sp-7);
+  }
+
+  /* 報紙的雙線：外框一條、報頭上緣一條，中間留半格的空隙 */
+  .masthead {
+    margin-bottom: var(--sp-6);
+    padding-top: calc(var(--sp-1) / 2);
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .masthead__title {
+    padding: var(--sp-4) 0 var(--sp-3);
+    border-top: 1px solid var(--color-ink);
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .masthead__dateline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-1) 0;
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+    font-size: var(--font-size-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .masthead__tagline {
+    flex: 1;
+    text-align: center;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--color-muted);
+  }
+
+  .front {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .front__lead {
+    padding-right: var(--sp-5);
+  }
+
+  .front__briefs {
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--sp-5);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .front__briefs > :global(* + *) {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .more > :global(*) {
+    padding: 0 var(--sp-4);
+  }
+
+  .more > :global(*:nth-child(3n + 1)) {
+    padding-left: 0;
+  }
+
+  .more > :global(*:nth-child(3n)) {
+    padding-right: 0;
+  }
+
+  .more > :global(*:not(:nth-child(3n + 1))) {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .more > :global(*:nth-child(n + 4)) {
+    margin-top: var(--sp-5);
+  }
+
+  /* 平板：頭條獨佔一列，兩則短篇並排在下面 */
+  @media (max-width: 1199px) {
+    .masthead__title {
+      font-size: var(--font-size-h1);
+    }
+
+    .front {
+      grid-template-columns: 1fr;
+    }
+
+    .front__lead {
+      padding-right: 0;
+      padding-bottom: var(--sp-5);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .front__briefs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: var(--sp-5);
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .front__briefs > :global(*:first-child) {
+      padding-right: var(--sp-4);
+    }
+
+    .front__briefs > :global(* + *) {
+      margin-top: 0;
+      padding-top: 0;
+      padding-left: var(--sp-4);
+      border-top: none;
+      border-left: 1px solid var(--color-border);
+    }
+
+    .more {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .more > :global(*) {
+      padding: 0;
+      border-left: none;
+      margin-top: 0;
+    }
+
+    .more > :global(*:nth-child(even)) {
+      padding-left: var(--sp-4);
+      border-left: 1px solid var(--color-border);
+    }
+
+    .more > :global(*:nth-child(odd)) {
+      padding-right: var(--sp-4);
+    }
+
+    .more > :global(*:nth-child(n + 3)) {
+      margin-top: var(--sp-5);
+    }
+  }
+
+  /* 手機：全部一欄，用橫線分隔；日期列讓說明自成一行 */
+  @media (max-width: 767px) {
+    .masthead__title {
+      font-size: var(--font-size-h2);
+      padding: var(--sp-3) 0 var(--sp-2);
+    }
+
+    .masthead__dateline {
+      flex-wrap: wrap;
+    }
+
+    .masthead__tagline {
+      order: 3;
+      flex-basis: 100%;
+      text-align: left;
+    }
+
+    .front__briefs,
+    .more {
+      grid-template-columns: 1fr;
+    }
+
+    .front__briefs > :global(*),
+    .more > :global(*) {
+      padding: 0;
+      border-left: none;
+    }
+
+    .front__briefs > :global(* + *),
+    .more > :global(* + *) {
+      margin-top: var(--sp-4);
+      padding-top: var(--sp-4);
+      border-top: 1px solid var(--color-border);
+    }
+  }
+</style>

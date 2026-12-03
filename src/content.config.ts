@@ -384,6 +384,53 @@ const projects = defineCollection({
   }),
 });
 
+/*
+  文章（「Figma 功能介紹」部落格）。
+
+  圖片與影片照案例頁的慣例由資料夾掃描，不寫進內容檔（見 lib/media.ts）：
+  src/assets/articles/<slug>/00.* 是主圖，列表卡片與文章開頭共用；01.mp4 是示範影片。
+  影片還沒錄好時資料夾裡沒有 01.mp4，文章頁顯示佔位框，建置照常通過。
+
+  列表卡片上的「部分內文」直接取 intro 的第一段，不另外寫一份摘要：
+  兩份文字遲早會對不上，而且預覽本來就該是文章真正的開頭。
+*/
+const articleStep = z.object({
+  title: localized(),
+  body: localized(),
+  /* 對應的 CSS 寫法（選填）：不是每個功能都有直接對應的程式寫法 */
+  code: z.string().optional(),
+});
+
+const articles = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: localized(),
+    /* 分類短標，列表卡片與文章頁的日期前面 */
+    category: localized(),
+    /* 刊登日期；同一天刊登的文章再用 order 排先後，數字小的在前 */
+    published: z.coerce.date(),
+    order: z.number(),
+    /* 頭條：列表頁最上面的大版面。沒有任何一篇設為頭條時，排第一的那篇就是頭條 */
+    featured: z.boolean().default(false),
+    /* 主圖（00 號圖）的替代文字 */
+    imageAlt: localized(),
+    intro: z.array(localized()).min(1),
+    /* 操作流程：編號步驟，文章頁畫成流程圖 */
+    steps: z.object({ heading: localized(), items: z.array(articleStep).min(1) }),
+    video: z.object({
+      heading: localized(),
+      caption: localized(),
+      alt: localized(),
+      ratio: z.string().default('16/10'),
+    }),
+    sections: z
+      .array(z.object({ heading: localized(), paragraphs: z.array(localized()).min(1) }))
+      .default([]),
+    /* 文章引用的官方說明，最少一筆，顯示在文末（見 SourceList.astro） */
+    sources: z.array(sourceRef).min(1),
+  }),
+});
+
 const site = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/site' }),
   schema: z.object({
@@ -497,6 +544,21 @@ const site = defineCollection({
       headline: z.string(),
       intro: z.string(),
     }),
+    /*
+      文章列表頁與文章頁的固定文案。報頭模仿報紙：大字報頭，下面一列日期與篇數。
+      count 與 views 是含 {n} 的句型，數字由頁面代入；觀看次數在載入後才向 /api/views 取得，
+      取不到就整個不顯示，不放假的數字。
+    */
+    blog: z.object({
+      masthead: z.string(),
+      tagline: z.string(),
+      latest: z.string(),
+      count: z.string(),
+      views: z.string(),
+      back: z.string(),
+      /* 示範影片還沒放進資料夾時，佔位框上的字 */
+      videoPending: z.string(),
+    }),
     projectQuote: z.object({
       quote: z.string(),
       name: z.string(),
@@ -550,4 +612,4 @@ const site = defineCollection({
   }),
 });
 
-export const collections = { projects, site };
+export const collections = { projects, articles, site };

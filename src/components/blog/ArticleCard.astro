@@ -1,0 +1,154 @@
+---
+/*
+  文章列表的一則：主圖、分類・刊登日期・觀看次數、標題、部分內文。
+  整張卡片是一個連結，點哪裡都能進文章。
+
+  部分內文直接取文章 intro 的第一段，用 line-clamp 截在幾行之內，
+  不另外寫摘要（理由見 content.config.ts 的 articles）。
+
+  lead 是頭條：大標題、內文多露一行；brief 是旁邊與下方的短篇。
+*/
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import Media from '../Media.astro';
+import ViewCount from './ViewCount.astro';
+import { getArticleImage } from '../../lib/media';
+import { t, formatDate, splitTitle, type Locale } from '../../lib/i18n';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  locale: Locale;
+  variant: 'lead' | 'brief';
+}
+
+const { article, locale, variant } = Astro.props;
+const { data } = article;
+const site = await getEntry('site', `main-${locale}`);
+const { views } = site!.data.blog;
+const isLead = variant === 'lead';
+const Heading = isLead ? 'h2' : 'h3';
+const title = splitTitle(t(data.title, locale));
+---
+
+<article class:list={['article-card', `article-card--${variant}`]}>
+  <a class="article-card__link" href={`/${locale}/blog/${article.id}`}>
+    <Media
+      image={getArticleImage(article.id, 0)}
+      ratio="16/10"
+      alt={t(data.imageAlt, locale)}
+      loading={isLead ? 'eager' : 'lazy'}
+      fetchpriority={isLead ? 'high' : 'auto'}
+    />
+    <p class="article-card__meta">
+      <span>{t(data.category, locale)}</span>
+      <time datetime={data.published.toISOString().slice(0, 10)}>{formatDate(data.published)}</time>
+      <ViewCount slug={article.id} template={views} />
+    </p>
+    <Heading class="article-card__title">
+      {title.kicker && <span class="article-card__kicker">{title.kicker}</span>}
+      <span>{title.main}</span>
+    </Heading>
+    <p class="article-card__excerpt">{t(data.intro[0], locale)}</p>
+  </a>
+</article>
+
+<style>
+  .article-card__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    color: inherit;
+  }
+
+  /* 分類・日期・觀看次數：小字大寫、中間用圓點隔開；觀看次數還沒載入時整個隱藏，連圓點一起 */
+  .article-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1);
+    font-size: var(--font-size-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .article-card__meta > :global(* + *)::before {
+    content: '';
+    display: inline-block;
+    width: calc(var(--sp-1) / 2);
+    height: calc(var(--sp-1) / 2);
+    margin-inline-end: var(--sp-1);
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+  }
+
+  .article-card__title {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  .article-card--lead .article-card__title {
+    font-size: var(--font-size-h1);
+    line-height: 1.15;
+  }
+
+  /* 標題在冒號後換行（見 lib/i18n.ts 的 splitTitle），兩段各自平衡斷行 */
+  .article-card__title > span {
+    display: block;
+  }
+
+  /*
+    主圖加一圈細框。封面圖是深色底，深色主題下跟頁面底色幾乎一樣，
+    沒有框的話圖裡的元素看起來像浮在頁面上，分不出哪裡是一則新聞的圖。
+  */
+  .article-card__link > :global(.media) {
+    border: 1px solid var(--color-border);
+  }
+
+  /* 部分內文：頭條露四行，短篇三行，多的用刪節號收掉 */
+  .article-card__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    font-size: var(--font-size-body);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .article-card--lead .article-card__excerpt {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-size: var(--font-size-body-lg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .article-card__link:hover .article-card__title {
+      text-decoration: underline;
+      text-decoration-thickness: from-font;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .article-card--lead .article-card__title {
+      font-size: var(--font-size-h2);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .article-card--lead .article-card__title {
+      font-size: var(--font-size-h3);
+      line-height: 1.3;
+    }
+
+    .article-card--lead .article-card__excerpt {
+      font-size: var(--font-size-body);
+    }
+  }
+</style>

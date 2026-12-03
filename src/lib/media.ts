@@ -201,3 +201,42 @@ export function getHomeImageSet(prefix: string): ImageMetadata[] {
     })
     .map(([, image]) => image);
 }
+
+/*
+  文章（部落格）的主圖與示範影片，檔名慣例跟案例頁一樣用編號：
+  00 是主圖（列表卡片與文章開頭共用），01 是示範影片。影片沿用案例頁的做法走 Vite 的
+  asset pipeline，拿到的是帶內容雜湊的正式網址。
+*/
+const articleImageModules = import.meta.glob<ImageModule>(
+  '/src/assets/articles/*/*.{png,jpg,jpeg,webp,avif}',
+  { eager: true }
+);
+
+const articleVideoModules = import.meta.glob<{ default: string }>(
+  '/src/assets/articles/*/*.{mp4,webm}',
+  { eager: true }
+);
+
+/** 檔名的編號（00.png → 0）；不是純數字的檔名回傳 undefined，不屬於任何版位 */
+function slotOf(path: string): number | undefined {
+  const base = path.split('/').pop()?.replace(/\.[^.]+$/, '') ?? '';
+  return /^\d+$/.test(base) ? Number(base) : undefined;
+}
+
+/** 文章資料夾裡指定編號的圖片；沒有這張圖就回傳 undefined，頁面改顯示佔位框 */
+export function getArticleImage(slug: string, slot: number): ImageMetadata | undefined {
+  const prefix = `/src/assets/articles/${slug}/`;
+  const entry = Object.entries(articleImageModules).find(
+    ([path]) => path.startsWith(prefix) && slotOf(path) === slot
+  );
+  return entry?.[1].default;
+}
+
+/** 文章資料夾裡指定編號的影片網址；影片還沒放進來就回傳 undefined */
+export function getArticleVideo(slug: string, slot: number): string | undefined {
+  const prefix = `/src/assets/articles/${slug}/`;
+  const entry = Object.entries(articleVideoModules).find(
+    ([path]) => path.startsWith(prefix) && slotOf(path) === slot
+  );
+  return entry?.[1].default;
+}

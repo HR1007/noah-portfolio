@@ -1,0 +1,16 @@
+---
+/*
+  文章的觀看次數。站台是靜態輸出，數字沒辦法在建置時決定：這裡只放一個隱藏的 span，
+  帶著要查哪一篇、要怎麼顯示（例如「{n} 次觀看」），由 ViewCounter.astro 的 script
+  在載入後填數字。拿不到數字就維持隱藏——不顯示假的 0。
+*/
+interface Props {
+  slug: string;
+  /** 含 {n} 的句型，來自 main-*.json 的 blog.views */
+  template: string;
+}
+
+const { slug, template } = Astro.props;
+---
+
+<span class="view-count" data-views={slug} data-template={template} hidden></span>

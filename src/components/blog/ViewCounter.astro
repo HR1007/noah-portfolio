@@ -1,0 +1,75 @@
+---
+/*
+  觀看次數的讀寫，列表頁與文章頁各放一次。
+
+  為什麼要寫 JS：站台是純靜態輸出，次數只能在瀏覽器裡向 /api/views 要
+  （Vercel Function ＋ Upstash Redis，見專案根目錄的 api/views.js）。
+  文章頁送 POST 加一，同一個分頁工作階段只算一次，重新整理不會一直往上加；
+  列表頁只送 GET，把每張卡片的數字一次讀回來。
+
+  本機 astro dev 沒有 /api、計數服務還沒設定、網路失敗時，數字一律維持隱藏，
+  頁面其他部分照常運作。
+*/
+interface Props {
+  /** 文章頁傳自己的 slug：這一次瀏覽要算進去；列表頁不傳，只讀不寫 */
+  count?: string;
+}
+
+const { count } = Astro.props;
+---
+
+<div data-views-hit={count} hidden></div>
+
+<script>
+  const spans = Array.from(document.querySelectorAll<HTMLElement>('[data-views]'));
+  const hit = document.querySelector<HTMLElement>('[data-views-hit]')?.dataset.viewsHit;
+
+  // 這個分頁算過的文章記在 sessionStorage；私密瀏覽等情況存取會丟錯，最多就是多算一次
+  const seenKey = (slug: string) => `viewed:${slug}`;
+  const alreadyCounted = (slug: string) => {
+    try {
+      return sessionStorage.getItem(seenKey(slug)) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const remember = (slug: string) => {
+    try {
+      sessionStorage.setItem(seenKey(slug), '1');
+    } catch {
+      /* 存不了就算了 */
+    }
+  };
+
+  async function load(): Promise<Record<string, number>> {
+    if (hit && !alreadyCounted(hit)) {
+      const res = await fetch('/api/views', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ slug: hit }),
+      });
+      if (!res.ok) throw new Error(`views ${res.status}`);
+      const data: { slug: string; count: number } = await res.json();
+      remember(hit);
+      return { [data.slug]: data.count };
+    }
+    const slugs = [...new Set(spans.map((span) => span.dataset.views ?? ''))].filter(Boolean);
+    const query = slugs.map((slug) => `slug=${encodeURIComponent(slug)}`).join('&');
+    const res = await fetch(`/api/views?${query}`);
+    if (!res.ok) throw new Error(`views ${res.status}`);
+    const data: { counts: Record<string, number> } = await res.json();
+    return data.counts;
+  }
+
+  function show(counts: Record<string, number>) {
+    const lang = document.documentElement.lang;
+    for (const span of spans) {
+      const n = counts[span.dataset.views ?? ''];
+      if (typeof n !== 'number') continue;
+      span.textContent = (span.dataset.template ?? '{n}').replace('{n}', n.toLocaleString(lang));
+      span.hidden = false;
+    }
+  }
+
+  if (spans.length > 0) load().then(show).catch(() => {});
+</script>

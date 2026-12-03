@@ -1,0 +1,223 @@
+---
+/*
+  文章頁。由上到下：分類・日期・觀看次數 → 標題 → 導言 → 主圖 → 操作流程圖 →
+  示範影片 → 說明段落 → 出處。每一段的大標題上方有一條細線，延續列表頁的報紙感。
+
+  示範影片照案例頁的規則播放（DemoVideo：捲到才播、離開就停）；
+  影片還沒放進資料夾時顯示佔位框，文案來自 main-*.json 的 blog.videoPending。
+*/
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import Media from '../components/Media.astro';
+import Placeholder from '../components/Placeholder.astro';
+import DemoVideo from '../components/project/DemoVideo.astro';
+import SourceList from '../components/project/SourceList.astro';
+import ArticleSteps from '../components/blog/ArticleSteps.astro';
+import ViewCount from '../components/blog/ViewCount.astro';
+import ViewCounter from '../components/blog/ViewCounter.astro';
+import { getArticleImage, getArticleVideo } from '../lib/media';
+import { t, formatDate, splitTitle, type Locale } from '../lib/i18n';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  locale: Locale;
+}
+
+const { article, locale } = Astro.props;
+const { data } = article;
+const site = await getEntry('site', `main-${locale}`);
+const blog = site!.data.blog;
+
+const title = t(data.title, locale);
+const heading = splitTitle(title);
+const intro = data.intro.map((paragraph) => t(paragraph, locale));
+const steps = data.steps.items.map((step) => ({
+  title: t(step.title, locale),
+  body: t(step.body, locale),
+  code: step.code,
+}));
+const video = getArticleVideo(article.id, 1);
+---
+
+<BaseLayout title={`${title} — Noah Wen`} description={intro[0]}>
+  <div class="post-back">
+    <BackLink label={blog.back} href={`/${locale}/blog`} />
+  </div>
+
+  <article class="post">
+    <header class="post__header">
+      <p class="post__meta">
+        <span>{t(data.category, locale)}</span>
+        <time datetime={data.published.toISOString().slice(0, 10)}>{formatDate(data.published)}</time>
+        <ViewCount slug={article.id} template={blog.views} />
+      </p>
+      <h1 class="post__title">
+        {heading.kicker && <span>{heading.kicker}</span>}
+        <span>{heading.main}</span>
+      </h1>
+      {intro.map((paragraph, i) => <p class:list={['post__intro', { 'post__intro--lead': i === 0 }]}>{paragraph}</p>)}
+    </header>
+
+    <Media
+      image={getArticleImage(article.id, 0)}
+      ratio="16/10"
+      alt={t(data.imageAlt, locale)}
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <section class="post__section">
+      <h2 class="post__heading">{t(data.steps.heading, locale)}</h2>
+      <ArticleSteps items={steps} />
+    </section>
+
+    <section class="post__section">
+      <h2 class="post__heading">{t(data.video.heading, locale)}</h2>
+      {
+        video ? (
+          <DemoVideo src={video} ratio={data.video.ratio} alt={t(data.video.alt, locale)} />
+        ) : (
+          <Placeholder ratio={data.video.ratio} label={blog.videoPending} />
+        )
+      }
+      <p class="post__caption">{t(data.video.caption, locale)}</p>
+    </section>
+
+    {
+      data.sections.map((section) => (
+        <section class="post__section">
+          <h2 class="post__heading">{t(section.heading, locale)}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p class="post__paragraph">{t(paragraph, locale)}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <footer class="post__sources">
+      <SourceList sources={data.sources.map((source) => ({ label: t(source.label, locale), href: source.href }))} />
+    </footer>
+  </article>
+
+  <ViewCounter count={article.id} />
+</BaseLayout>
+
+<style>
+  .post-back {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--sp-3) var(--content-gutter);
+  }
+
+  .post {
+    max-width: calc(var(--prose-width) + var(--content-gutter) * 2);
+    margin: 0 auto;
+    padding: var(--sp-4) var(--content-gutter) var(--sp-7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .post__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1);
+    font-size: var(--font-size-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .post__meta > :global(* + *)::before {
+    content: '';
+    display: inline-block;
+    width: calc(var(--sp-1) / 2);
+    height: calc(var(--sp-1) / 2);
+    margin-inline-end: var(--sp-1);
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+  }
+
+  .post__title {
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  /* 標題在冒號後換行，理由同 ArticleCard */
+  .post__title > span {
+    display: block;
+  }
+
+  /* 主圖細框：深色封面在深色主題下才分得出邊界 */
+  .post > :global(.media) {
+    border: 1px solid var(--color-border);
+  }
+
+  .post__intro {
+    font-size: var(--font-size-body);
+    line-height: 1.8;
+    color: var(--color-muted);
+  }
+
+  .post__intro--lead {
+    font-size: var(--font-size-body-lg);
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+
+  .post__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .post__heading {
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--color-ink);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .post__paragraph {
+    font-size: var(--font-size-body);
+    line-height: 1.8;
+    color: var(--color-muted);
+  }
+
+  .post__caption {
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 1199px) {
+    .post__title {
+      font-size: var(--font-size-h2);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .post {
+      gap: var(--sp-5);
+    }
+
+    .post__title {
+      font-size: var(--font-size-h3);
+      line-height: 1.3;
+    }
+  }
+</style>
