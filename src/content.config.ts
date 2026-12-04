@@ -420,14 +420,20 @@ const articles = defineCollection({
     /* 主圖（00 號圖）的替代文字 */
     imageAlt: localized(),
     intro: z.array(localized()).min(1),
-    /* 操作流程：編號步驟，文章頁畫成流程圖 */
-    steps: z.object({ heading: localized(), items: z.array(articleStep).min(1) }),
-    video: z.object({
-      heading: localized(),
-      caption: localized(),
-      alt: localized(),
-      ratio: z.string().default('16/10'),
-    }),
+    /*
+      操作流程：編號步驟，文章頁畫成流程圖。
+      steps 和 video 都是選填：教學文才有，新消息、想法這類文章不寫就整段不顯示。
+      有寫 video 但資料夾裡還沒有 01.mp4 時，才顯示「示範影片錄製中」的佔位框。
+    */
+    steps: z.object({ heading: localized(), items: z.array(articleStep).min(1) }).optional(),
+    video: z
+      .object({
+        heading: localized(),
+        caption: localized(),
+        alt: localized(),
+        ratio: z.string().default('16/10'),
+      })
+      .optional(),
     sections: z
       .array(z.object({ heading: localized(), paragraphs: z.array(localized()).min(1) }))
       .default([]),

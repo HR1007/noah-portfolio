@@ -1,7 +1,8 @@
 ---
 /*
   文章頁。由上到下：分類・日期・觀看次數 → 標題 → 導言 → 主圖 → 操作流程圖 →
-  示範影片 → 說明段落 → 出處。每一段的大標題上方有一條細線，延續列表頁的報紙感。
+  自己動手試試 → 示範影片 → 說明段落 → 出處。每一段的大標題上方有一條細線，延續列表頁的報紙感。
+  操作流程圖、自己動手試試、示範影片都是選填，新消息這類文章沒有就整段不出現。
 
   示範影片照案例頁的規則播放（DemoVideo：捲到才播、離開就停）；
   影片還沒放進資料夾時顯示佔位框，文案來自 main-*.json 的 blog.videoPending。
@@ -37,7 +38,7 @@ const blog = site!.data.blog;
 const title = t(data.title, locale);
 const heading = splitTitle(title);
 const intro = data.intro.map((paragraph) => t(paragraph, locale));
-const steps = data.steps.items.map((step) => ({
+const steps = data.steps?.items.map((step) => ({
   title: t(step.title, locale),
   body: t(step.body, locale),
   code: step.code,
@@ -76,10 +77,14 @@ const playLabels: Record<string, string> = playground
       fetchpriority="high"
     />
 
-    <section class="post__section">
-      <h2 class="post__heading">{t(data.steps.heading, locale)}</h2>
-      <ArticleSteps items={steps} />
-    </section>
+    {
+      data.steps && steps && (
+        <section class="post__section">
+          <h2 class="post__heading">{t(data.steps.heading, locale)}</h2>
+          <ArticleSteps items={steps} />
+        </section>
+      )
+    }
 
     {/* 自己動手試試：讀者在頁面上直接操作這個功能（見 components/blog/*Playground.astro） */}
     {
@@ -94,17 +99,19 @@ const playLabels: Record<string, string> = playground
       )
     }
 
-    <section class="post__section">
-      <h2 class="post__heading">{t(data.video.heading, locale)}</h2>
-      {
-        video ? (
-          <DemoVideo src={video} ratio={data.video.ratio} alt={t(data.video.alt, locale)} />
-        ) : (
-          <Placeholder ratio={data.video.ratio} label={blog.videoPending} />
-        )
-      }
-      <p class="post__caption">{t(data.video.caption, locale)}</p>
-    </section>
+    {
+      data.video && (
+        <section class="post__section">
+          <h2 class="post__heading">{t(data.video.heading, locale)}</h2>
+          {video ? (
+            <DemoVideo src={video} ratio={data.video.ratio} alt={t(data.video.alt, locale)} />
+          ) : (
+            <Placeholder ratio={data.video.ratio} label={blog.videoPending} />
+          )}
+          <p class="post__caption">{t(data.video.caption, locale)}</p>
+        </section>
+      )
+    }
 
     {
       data.sections.map((section) => (
