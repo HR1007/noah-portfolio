@@ -88,6 +88,17 @@ sections:
           thing from your guide: the pixel grid marks every pixel on screen,
           while the layout guide is the cell size you chose.
         zh: 另外，縮放到 400% 以上時，Figma 會顯示 Pixel grid。它跟自己加的格線是兩回事：Pixel grid 標的是畫面上的每一個像素，layout guide 則是你決定的一格有多大。
+    figure:
+      alt:
+        en: >-
+          On the left, a 16 × 16 canvas with Cubo and a layout guide of size 10; one cell is enlarged on the right, where the pixel grid shows its 10 × 10 pixels
+        zh: >-
+          左邊是畫著方方的 16 × 16 畫布，layout guide 每格 10；其中一格放大到右邊，看得到裡面 10 × 10 的 Pixel grid
+      caption:
+        en: >-
+          A layout guide cell is the size you choose; zoom past 400% to see every pixel inside it.
+        zh: >-
+          layout guide 的一格是你決定的大小；縮放到 400% 以上，才看得到裡面的每一個像素。
   - heading:
       en: The same tool you use for UI grids
       zh: 跟排介面用的是同一個工具

@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- 像素插圖 §2：layout guide 的一格（你決定的大小）vs. Pixel grid（畫面上的每一個像素） -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .canvas { position: absolute; left: 90px; top: 190px; width: 480px; height: 480px; display: grid; grid-template-columns: repeat(16, 1fr); background: #fff; box-shadow: 0 10px 24px rgba(42, 37, 64, 0.14), 0 0 0 1px rgba(42, 37, 64, 0.08); }
+      .canvas i { border-right: 1px solid rgba(255, 0, 0, 0.16); border-bottom: 1px solid rgba(255, 0, 0, 0.16); }
+      .pick { position: absolute; outline: 4px solid #0d99ff; outline-offset: 0; z-index: 2; }
+      .zoom { position: absolute; left: 820px; top: 190px; width: 480px; height: 480px; background: #ff7a5c; box-shadow: 0 10px 24px rgba(42, 37, 64, 0.14), 0 0 0 4px #0d99ff;
+        background-image: linear-gradient(rgba(42, 37, 64, 0.28) 2px, transparent 2px), linear-gradient(90deg, rgba(42, 37, 64, 0.28) 2px, transparent 2px); background-size: 48px 48px; }
+      .title { position: absolute; top: 70px; font-size: 32px; font-weight: 800; }
+      .eqn { position: absolute; left: 820px; top: 700px; width: 480px; text-align: center; font-size: 34px; font-weight: 900; }
+    </style>
+  </head>
+  <body>
+    <div class="title" style="left: 90px">Layout guide · Size 10</div>
+    <div class="title" style="left: 820px" data-t="pixelTitle"></div>
+    <div class="canvas" id="canvas"></div>
+    <svg id="lines" style="position: absolute; left: 0; top: 0" width="1440" height="900"></svg>
+    <div class="zoom"></div>
+    <p class="note" style="left: 90px; top: 700px; width: 480px" data-t="leftNote"></p>
+    <div class="eqn" data-t="equation"></div>
+    <p class="note" style="left: 820px; top: 760px; width: 480px; text-align: center" data-t="rightNote"></p>
+
+    <script>
+      window.L = {
+        zh: { pixelTitle: 'Pixel grid（縮放 400% 以上）', leftNote: '你決定一格多大：這裡一格是 10 × 10。', equation: '1 格 = 10 × 10 = 100 個像素', rightNote: 'Pixel grid 標的是畫面上的每一個像素。' },
+        en: { pixelTitle: 'Pixel grid (zoom 400% or more)', leftNote: 'You choose the cell size: here each cell is 10 × 10.', equation: '1 cell = 10 × 10 = 100 pixels', rightNote: 'The pixel grid marks every pixel on screen.' },
+      };
+      // 畫布上放方方（四周各留一格），挑一格放大
+      const cubo = ['...ooooooooooo', '..otttttttttoo', '.otttttttttoso', 'ooooooooooosso', 'owwfffffffosso', 'offfffffffosso', 'offofffoffosso', 'offofffoffosso', 'ofcfffffcfosso', 'offfofofffosso', 'offffoffffoso.', 'offfffffffoo..', 'ooooooooooo...', '..oo...oo.....'];
+      const pal = { o: '#2a2540', t: '#ffb39f', s: '#d9533a', w: '#ffd9cf', f: '#ff7a5c', c: '#ff9fc0' };
+      window.draw = () => {
+        const canvas = document.getElementById('canvas');
+        for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+          const ch = cubo[y - 1]?.[x - 1];
+          const cell = document.createElement('i');
+          if (ch && ch !== '.') cell.style.background = pal[ch];
+          canvas.append(cell);
+        }
+        // 放大的那一格：方方臉上的珊瑚橘（第 6 列、第 6 欄）
+        const cx = 6, cy = 6, s = 30;
+        const pick = document.createElement('div');
+        pick.className = 'pick';
+        Object.assign(pick.style, { left: `${90 + cx * s}px`, top: `${190 + cy * s}px`, width: `${s}px`, height: `${s}px` });
+        document.body.append(pick);
+        const x1 = 90 + (cx + 1) * s, y1 = 190 + cy * s, y2 = 190 + (cy + 1) * s;
+        document.getElementById('lines').innerHTML =
+          `<line x1="${x1}" y1="${y1}" x2="820" y2="190" stroke="#0d99ff" stroke-width="3" stroke-dasharray="8 8"/>` +
+          `<line x1="${x1}" y1="${y2}" x2="820" y2="670" stroke="#0d99ff" stroke-width="3" stroke-dasharray="8 8"/>`;
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
