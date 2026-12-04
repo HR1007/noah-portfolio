@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- 3D transform §1「調了 Depth，畫面卻沒變」：側面看、正面看、轉個角度 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .card { position: absolute; border-radius: 18px; box-shadow: 0 16px 26px rgba(42, 37, 64, 0.22); }
+      .card i { position: absolute; display: block; border-radius: 99px; background: rgba(255, 255, 255, 0.9); }
+      .card .dot { left: 12%; top: 10%; width: 26%; aspect-ratio: 1; border-radius: 50%; }
+      .card .l1 { left: 12%; top: 46%; width: 62%; height: 6%; }
+      .card .l2 { left: 12%; top: 58%; width: 40%; height: 6%; opacity: 0.7; }
+      .teal { background: #2ec4b6; } .yellow { background: #ffc24b; } .coral { background: #ff7a5c; }
+      .bar { position: absolute; width: 16px; border-radius: 8px; }
+      .depth { position: absolute; font-size: 24px; font-weight: 800; text-align: center; transform: translateX(-50%); white-space: nowrap; }
+      .scene3d { position: absolute; left: 1040px; top: 250px; width: 330px; height: 380px; perspective: 900px; }
+      .scene3d .stage { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-40deg) rotateX(8deg); }
+      .scene3d .card { left: 70px; top: 60px; width: 190px; height: 250px; }
+    </style>
+  </head>
+  <body>
+    <div class="step" style="left: 60px; top: 56px"><b>1</b><span data-t="s1"></span></div>
+    <div class="step" style="left: 530px; top: 56px"><b>2</b><span data-t="s2"></span></div>
+    <div class="step" style="left: 1000px; top: 56px"><b>3</b><span data-t="s3"></span></div>
+
+    <div class="panel" style="left: 50px; top: 130px; width: 420px; height: 560px"></div>
+    <div class="panel" style="left: 520px; top: 130px; width: 420px; height: 560px"></div>
+    <div class="panel" style="left: 990px; top: 130px; width: 420px; height: 560px"></div>
+
+    <!-- 1 側面看：眼睛、Z 軸、三張卡片的側邊 -->
+    <svg style="position: absolute; left: 50px; top: 130px" width="420" height="560" viewBox="0 0 420 560">
+      <g transform="translate(46 290)">
+        <path d="M-30 0C-14 -26 14 -26 30 0 14 26 -14 26 -30 0Z" fill="#fff" stroke="#2a2540" stroke-width="5" />
+        <circle r="11" fill="#2a2540" />
+      </g>
+      <line x1="90" y1="290" x2="392" y2="290" stroke="#9a97ad" stroke-width="4" stroke-dasharray="10 10" />
+      <line x1="392" y1="440" x2="106" y2="440" stroke="#2a2540" stroke-width="5" />
+      <path d="M106 440l22-14v28z" fill="#2a2540" />
+      <text x="392" y="480" text-anchor="end" font-size="26" font-weight="800" fill="#2a2540" data-t="zAxis"></text>
+    </svg>
+    <div class="bar coral" style="left: 180px; top: 310px; height: 220px"></div>
+    <div class="bar yellow" style="left: 270px; top: 310px; height: 220px"></div>
+    <div class="bar teal" style="left: 360px; top: 310px; height: 220px"></div>
+    <div class="depth" style="left: 188px; top: 266px">+160</div>
+    <div class="depth" style="left: 278px; top: 266px">+80</div>
+    <div class="depth" style="left: 368px; top: 266px">0</div>
+    <div class="depth" style="left: 278px; top: 214px; color: #6b6880; font-size: 22px">Depth</div>
+
+    <!-- 2 正面看：三張疊在同一個位置 -->
+    <div class="card teal" style="left: 640px; top: 220px; width: 190px; height: 250px"><i class="dot"></i><i class="l1"></i><i class="l2"></i></div>
+    <div class="card yellow" style="left: 640px; top: 220px; width: 190px; height: 250px"><i class="dot"></i><i class="l1"></i><i class="l2"></i></div>
+    <div class="card coral" style="left: 640px; top: 220px; width: 190px; height: 250px"><i class="dot"></i><i class="l1"></i><i class="l2"></i></div>
+    <div style="position: absolute; left: 640px; top: 500px; width: 190px; display: flex; justify-content: center; gap: 10px">
+      <span style="width: 26px; height: 26px; border-radius: 50%; background: #ff7a5c"></span>
+      <span style="width: 26px; height: 26px; border-radius: 50%; background: #ffc24b"></span>
+      <span style="width: 26px; height: 26px; border-radius: 50%; background: #2ec4b6"></span>
+    </div>
+
+    <!-- 3 轉個角度：真的用 CSS 3D 轉出來 -->
+    <div class="scene3d">
+      <div class="stage">
+        <div class="card teal" style="transform: translateZ(0)"><i class="dot"></i><i class="l1"></i><i class="l2"></i></div>
+        <div class="card yellow" style="transform: translateZ(80px)"><i class="dot"></i><i class="l1"></i><i class="l2"></i></div>
+        <div class="card coral" style="transform: translateZ(160px)"><i class="dot"></i><i class="l1"></i><i class="l2"></i></div>
+      </div>
+    </div>
+    <div class="mono" style="position: absolute; left: 990px; top: 640px; width: 420px; text-align: center; font-size: 22px; color: #6b6880">rotateY(-40deg) + perspective</div>
+
+    <p class="note" style="left: 50px; top: 720px; width: 420px" data-t="n1"></p>
+    <p class="note" style="left: 520px; top: 720px; width: 420px" data-t="n2"></p>
+    <p class="note" style="left: 990px; top: 720px; width: 420px" data-t="n3"></p>
+
+    <script>
+      window.L = {
+        zh: {
+          s1: '從側面看', s2: '從正面看', s3: '轉個角度',
+          zAxis: 'Z 軸：朝向你',
+          n1: 'Depth 讓三張卡片沿 Z 軸前後錯開。',
+          n2: 'Z 軸正對著你，三張疊在同一個位置，看起來就像沒變。',
+          n3: '把場景轉一點、加上透視，前後的距離才看得出來。',
+        },
+        en: {
+          s1: 'From the side', s2: 'Head-on', s3: 'Turn the scene',
+          zAxis: 'Z axis: toward you',
+          n1: 'Depth moves the three cards apart along the Z axis.',
+          n2: 'Z points straight at you, so all three sit in the same spot and nothing seems to change.',
+          n3: 'Turn the scene and add perspective, and the distance finally shows.',
+        },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>

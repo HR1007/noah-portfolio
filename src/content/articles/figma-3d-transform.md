@@ -85,6 +85,17 @@ sections:
           own, before that distance shows up as differences in size and
           position.
         zh: 這是正常的。Depth 讓圖層沿著 Z 軸移動，而 Z 軸正對著我們，從正面看當然看不出差別。父層要先開啟 Keep nested layers 3D，再加上 Perspective，或是把父層轉個角度，前後的距離才會變成看得見的大小和位置差。
+    figure:
+      alt:
+        en: >-
+          Three panels: from the side, the cards sit at different points on the Z axis; head-on, all three overlap in one spot; with the scene turned, the distance shows
+        zh: >-
+          三格圖解：從側面看，三張卡片沿 Z 軸前後錯開；從正面看，三張疊在同一個位置；把場景轉個角度，前後的距離才看得出來
+      caption:
+        en: >-
+          The Z axis points at you: without a turn or perspective, no Depth value shows.
+        zh: >-
+          Z 軸正對著你：沒有轉角度、也沒有透視，Depth 設多少都看不出來。
   - heading:
       en: Writing it in CSS
       zh: 換成 CSS 怎麼寫
