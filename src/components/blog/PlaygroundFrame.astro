@@ -11,13 +11,18 @@ interface Props {
   label: string;
   /** 沒有對應 CSS 可顯示的示範（例如元件）就不放程式碼區 */
   code?: boolean;
+  /**
+   * 舞台本身就要操作的示範（像素畫布、電子寵物、code layer）：舞台改成 role="group"，
+   * 裡面的按鈕和格子螢幕閱讀器才找得到；只是看的示範維持 role="img"。
+   */
+  interactive?: boolean;
 }
 
-const { label, code = true } = Astro.props;
+const { label, code = true, interactive = false } = Astro.props;
 ---
 
 <div class="pg" data-playground>
-  <div class="pg__stage" role="img" aria-label={label}>
+  <div class="pg__stage" role={interactive ? 'group' : 'img'} aria-label={label}>
     <slot name="stage" />
   </div>
   <div class="pg__controls">

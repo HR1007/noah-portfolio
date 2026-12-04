@@ -1,0 +1,289 @@
+---
+/*
+  像素插圖的互動示範：一個 16 × 16 的畫布，格線就是 Figma 的 layout guide（預設紅色、10%）。
+  一開始先放了像素寵物「方方」（14 × 14，四周各留一格），讓人看到一隻角色是怎麼由方塊拼起來的。
+
+    選顏色 → 按住在格子上拖，一格一格填；選橡皮擦就是擦掉
+    顯示格線 → 開關 layout guide
+    載入方方 → 把方方放回畫布（會蓋掉目前的畫）
+    清除     → 全部清空
+
+  鍵盤：畫布可以聚焦，方向鍵移動外框，空白鍵或 Enter 用目前的顏色填這一格，Delete 擦掉。
+  下方即時寫出用了幾個方塊——在 Figma 裡，每一格就是一個矩形圖層。
+
+  為什麼要寫 JS：「一格一格畫」本身就是示範；沒有 JS 時畫布照樣顯示，只是不能畫。
+*/
+import PlaygroundFrame from './PlaygroundFrame.astro';
+import { pixelColors, type PixelColor } from '../../lib/pixel-pets';
+
+interface Props {
+  labels: Record<string, string>;
+  /** 同一頁有多個示範時，色票 radio 的 name 才不會互相干擾 */
+  id: string;
+}
+
+const { labels, id } = Astro.props;
+const SIZE = 16;
+// 畫筆的顏色，順序對應 labels.colors；最後再加一個橡皮擦
+const inks: PixelColor[] = ['o', 'f', 'y', 'g', 'p', 'c'];
+const colorNames = labels.colors.split(',');
+---
+
+<div class="px" data-pg-pixel data-size={SIZE} data-count={labels.count}>
+  <PlaygroundFrame label={labels.stage} code={false} interactive>
+    <div
+      class="px__board"
+      slot="stage"
+      tabindex="0"
+      aria-label={labels.board}
+      data-board
+      data-guide
+      style={`--size: ${SIZE}`}
+    >
+      {Array.from({ length: SIZE * SIZE }, () => <span class="px__cell" />)}
+    </div>
+    <Fragment slot="controls">
+      <fieldset class="pg__group px__palette">
+        <legend>{labels.palette}</legend>
+        {
+          inks.map((key, i) => (
+            <label class="px__swatch">
+              <input type="radio" name={`px-ink-${id}`} value={key} checked={i === 0} aria-label={colorNames[i]} data-ink />
+              <span style={`background: var(${pixelColors[key]})`} />
+            </label>
+          ))
+        }
+        <label class="px__swatch px__swatch--eraser">
+          <input type="radio" name={`px-ink-${id}`} value="" aria-label={labels.eraser} data-ink />
+          <span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3" stroke="currentColor" stroke-width="2" /></svg>
+          </span>
+        </label>
+      </fieldset>
+      <label class="pg__toggle">
+        <input type="checkbox" checked data-guide-toggle />
+        {labels.guide}
+      </label>
+      <div class="px__actions">
+        <button type="button" class="pg__reset" data-example>{labels.example}</button>
+        <button type="button" class="pg__reset" data-clear>{labels.clear}</button>
+      </div>
+      <p class="px__status" aria-live="polite" data-status></p>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  import { cubo, pixelColors, type PixelColor } from '../../lib/pixel-pets';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-pixel]')) {
+    const size = Number(root.dataset.size);
+    const board = root.querySelector<HTMLElement>('[data-board]')!;
+    const cells = [...board.querySelectorAll<HTMLElement>('.px__cell')];
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const grid: (PixelColor | null)[] = cells.map(() => null);
+    let cursor = 0;
+
+    const ink = () => (root.querySelector<HTMLInputElement>('[data-ink]:checked')?.value || null) as PixelColor | null;
+
+    const paint = (index: number, color: PixelColor | null) => {
+      if (grid[index] === color) return;
+      grid[index] = color;
+      if (color) cells[index].style.setProperty('--c', `var(${pixelColors[color]})`);
+      else cells[index].style.removeProperty('--c');
+    };
+
+    const report = () => {
+      const used = grid.filter(Boolean).length;
+      status.textContent = (root.dataset.count ?? '').replaceAll('{n}', String(used));
+    };
+
+    // 方方放在畫布中間，四周各留一格
+    const loadExample = () => {
+      grid.forEach((_, i) => paint(i, null));
+      const art = cubo.normal;
+      const top = Math.floor((size - art.length) / 2);
+      const left = Math.floor((size - art[0].length) / 2);
+      art.forEach((row, y) =>
+        [...row].forEach((ch, x) => {
+          if (ch !== '.') paint((top + y) * size + left + x, ch as PixelColor);
+        })
+      );
+      report();
+    };
+
+    // 拖得快的時候，兩次 pointermove 之間會跳過格子：沿直線把中間的格子補上
+    let last: { x: number; y: number } | null = null;
+    const cellAt = (event: PointerEvent) => {
+      const rect = board.getBoundingClientRect();
+      const x = Math.floor(((event.clientX - rect.left) / rect.width) * size);
+      const y = Math.floor(((event.clientY - rect.top) / rect.height) * size);
+      return x >= 0 && y >= 0 && x < size && y < size ? { x, y } : null;
+    };
+    const stroke = (to: { x: number; y: number }) => {
+      const from = last ?? to;
+      const steps = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y), 1);
+      for (let s = 0; s <= steps; s += 1) {
+        const x = Math.round(from.x + ((to.x - from.x) * s) / steps);
+        const y = Math.round(from.y + ((to.y - from.y) * s) / steps);
+        paint(y * size + x, ink());
+      }
+      last = to;
+      report();
+    };
+
+    let drawing = false;
+    board.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      const at = cellAt(event);
+      if (!at) return;
+      drawing = true;
+      last = null;
+      board.setPointerCapture(event.pointerId);
+      stroke(at);
+    });
+    board.addEventListener('pointermove', (event) => {
+      if (!drawing) return;
+      const at = cellAt(event);
+      if (at) stroke(at);
+    });
+    const stop = () => {
+      drawing = false;
+      last = null;
+    };
+    board.addEventListener('pointerup', stop);
+    board.addEventListener('pointercancel', stop);
+
+    // 鍵盤：方向鍵移動外框，空白鍵／Enter 填色，Delete／Backspace 擦掉
+    const moveCursor = (next: number) => {
+      cells[cursor].removeAttribute('data-cursor');
+      cursor = next;
+      cells[cursor].setAttribute('data-cursor', '');
+    };
+    board.addEventListener('focus', () => moveCursor(cursor));
+    board.addEventListener('blur', () => cells[cursor].removeAttribute('data-cursor'));
+    board.addEventListener('keydown', (event) => {
+      const x = cursor % size;
+      const y = Math.floor(cursor / size);
+      const moves: Record<string, [number, number]> = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+      };
+      if (moves[event.key]) {
+        const [dx, dy] = moves[event.key];
+        const nx = Math.min(size - 1, Math.max(0, x + dx));
+        const ny = Math.min(size - 1, Math.max(0, y + dy));
+        moveCursor(ny * size + nx);
+      } else if (event.key === ' ' || event.key === 'Enter') {
+        paint(cursor, ink());
+        report();
+      } else if (event.key === 'Delete' || event.key === 'Backspace') {
+        paint(cursor, null);
+        report();
+      } else {
+        return;
+      }
+      event.preventDefault();
+    });
+
+    root.querySelector('[data-guide-toggle]')?.addEventListener('change', (event) => {
+      board.toggleAttribute('data-guide', (event.target as HTMLInputElement).checked);
+    });
+    root.querySelector('[data-example]')?.addEventListener('click', loadExample);
+    root.querySelector('[data-clear]')?.addEventListener('click', () => {
+      grid.forEach((_, i) => paint(i, null));
+      report();
+    });
+
+    loadExample();
+  }
+</script>
+
+<style>
+  /* 畫布：白色的 frame，16 × 16 格；格線用每一格的右邊與下邊框畫，蓋在顏色上面，跟 Figma 一樣 */
+  .px__board {
+    display: grid;
+    grid-template-columns: repeat(var(--size), 1fr);
+    width: min(100%, calc(var(--sp-9) + var(--sp-8)));
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    background: var(--pixel-paper);
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+  }
+
+  .px__board:focus-visible {
+    outline: 1px dashed var(--color-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  .px__cell {
+    background: var(--c, transparent);
+  }
+
+  .px__board[data-guide] .px__cell {
+    border-right: 1px solid var(--pixel-guide);
+    border-bottom: 1px solid var(--pixel-guide);
+  }
+
+  .px__cell[data-cursor] {
+    position: relative;
+    outline: 1px solid var(--pixel-ink);
+  }
+
+  .px__palette {
+    grid-column: 1 / -1;
+  }
+
+  .px__swatch input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .px__swatch span {
+    display: block;
+    width: var(--sp-4);
+    height: var(--sp-4);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) / 4);
+    cursor: pointer;
+  }
+
+  /* 橡皮擦：白底加一條斜線 */
+  .px__swatch--eraser span {
+    background: var(--pixel-paper);
+    color: var(--color-muted);
+  }
+
+  .px__swatch--eraser svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .px__swatch input:checked + span {
+    outline: 1px solid var(--color-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  .px__swatch input:focus-visible + span {
+    outline: 1px dashed var(--color-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  .px__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+  }
+
+  .px__status {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+  }
+</style>

@@ -19,6 +19,7 @@ import ArticleSteps from '../components/blog/ArticleSteps.astro';
 import Transform3dPlayground from '../components/blog/Transform3dPlayground.astro';
 import ComponentsPlayground from '../components/blog/ComponentsPlayground.astro';
 import AutoLayoutPlayground from '../components/blog/AutoLayoutPlayground.astro';
+import PixelArtPlayground from '../components/blog/PixelArtPlayground.astro';
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
 import { getArticleImage, getArticleVideo } from '../lib/media';
@@ -95,6 +96,7 @@ const playLabels: Record<string, string> = playground
           {playground.kind === 'transform3d' && <Transform3dPlayground labels={playLabels} />}
           {playground.kind === 'components' && <ComponentsPlayground labels={playLabels} id={article.id} />}
           {playground.kind === 'autoLayout' && <AutoLayoutPlayground labels={playLabels} id={article.id} />}
+          {playground.kind === 'pixelArt' && <PixelArtPlayground labels={playLabels} id={article.id} />}
         </section>
       )
     }

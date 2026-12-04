@@ -58,6 +58,20 @@
   --demo-on-color: #ffffff; /* 彩色卡片與按鈕上的字 */
 
   /*
+    像素插圖示範（像素畫布、電子寵物）的點陣色：跟示範影片裡的像素寵物同一組。
+    跟上面的作品色一樣，深淺主題都不變。
+    pixel-guide 照 Figma layout guide 的預設：紅色、10% 不透明度。
+  */
+  --pixel-ink: #2a2540; /* 輪廓 */
+  --pixel-coral-light: #ffb39f; /* 方方的頂面 */
+  --pixel-coral-dark: #d9533a; /* 方方的側面 */
+  --pixel-blush: #ffd9cf; /* 方方臉上的反光 */
+  --pixel-cheek: #ff9fc0; /* 腮紅 */
+  --pixel-mouth: #e8505b; /* 張開的嘴 */
+  --pixel-paper: #ffffff; /* 畫布底色，像 Figma 的白色 frame */
+  --pixel-guide: rgba(255, 0, 0, 0.1);
+
+  /*
     字重。原本階梯最輕只到 500，所以整站看起來偏厚——內文沒有 regular 可用，
     只能落在 medium 或更重。補上 light 與 regular 之後，內文回到 400，
     標題靠字級拉層級而不是靠字重壓過去。
