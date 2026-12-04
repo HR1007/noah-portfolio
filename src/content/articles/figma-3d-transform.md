@@ -2,9 +2,7 @@
 title:
   en: '3D transform: depth in four steps'
   zh: 3D transform：用四個步驟排出前後層次
-category:
-  en: Figma features
-  zh: Figma 功能
+category: tutorials
 published: 2026-12-03
 order: 1
 featured: true

@@ -2,9 +2,7 @@
 title:
   en: 'Components and instances: change once, update every copy'
   zh: 元件與實例：改一次，所有複本一起更新
-category:
-  en: Figma features
-  zh: Figma 功能
+category: tutorials
 published: 2026-12-03
 order: 2
 imageAlt:

@@ -2,9 +2,7 @@
 title:
   en: 'Auto layout: a card that grows with its content'
   zh: 自動版面：讓名片跟著內容長大
-category:
-  en: Figma features
-  zh: Figma 功能
+category: tutorials
 published: 2026-12-03
 order: 3
 imageAlt:

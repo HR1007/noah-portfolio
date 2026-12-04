@@ -1,0 +1,20 @@
+---
+/* 分類頁：跟列表頁同一個 view，只放這個分類的文章。只產生有文章的分類 */
+import { getCollection } from 'astro:content';
+import Blog from '../../../../views/Blog.astro';
+import type { ArticleCategory } from '../../../../lib/blog';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const used = [...new Set(articles.map((article) => article.data.category))];
+  return used.map((category) => ({ params: { category }, props: { category } }));
+}
+
+interface Props {
+  category: ArticleCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<Blog locale="en" category={category} />

@@ -3,32 +3,54 @@
   文章列表（報頭與說明見 main-*.json 的 blog）。版面借報紙頭版的結構：
 
     報頭 —— 上緣兩條細線（報紙的雙線），大字報頭置中，下面一列日期、說明、篇數
+    分類列 —— 報頭下面像報紙的版別索引：全部＋每個有文章的分類，各自是一頁
     頭版 —— 頭條佔左邊三分之二；右欄放兩則短篇，中間用細線隔開
     其餘 —— 第四篇之後排在下面，三欄、欄與欄之間有直線
 
   排序：頭條（featured）在最前，其餘照刊登日期新到舊，同一天再看 order。
   文章再多也是同一套規則，不用改版面。
+
+  分類頁（pages/<locale>/blog/category/[category].astro）用同一個 view，只是先篩過文章：
+  日期、篇數、頭條都照篩過的那幾篇算。分類列是普通連結、每個分類一個網址，
+  不必寫 JS，可以分享、上一頁也正常；沒有文章的分類不列出來（例如還沒寫的「想法」）。
 */
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/blog/ArticleCard.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
 import { formatDate, type Locale } from '../lib/i18n';
+import { articleCategories, categoryHref, type ArticleCategory } from '../lib/blog';
 
 interface Props {
   locale: Locale;
+  /* 分類頁才有；沒有就是全部文章 */
+  category?: ArticleCategory;
 }
 
-const { locale } = Astro.props;
+const { locale, category } = Astro.props;
 const site = await getEntry('site', `main-${locale}`);
 const blog = site!.data.blog;
 
-const articles = (await getCollection('articles')).sort(
+const all = (await getCollection('articles')).sort(
   (a, b) =>
     Number(b.data.featured) - Number(a.data.featured) ||
     b.data.published.getTime() - a.data.published.getTime() ||
     a.data.order - b.data.order
 );
+const articles = category ? all.filter((article) => article.data.category === category) : all;
+
+const sections = [
+  { label: blog.categories.all, href: categoryHref(locale), count: all.length, current: !category },
+  ...articleCategories
+    .map((key) => ({
+      label: blog.categories[key],
+      href: categoryHref(locale, key),
+      count: all.filter((article) => article.data.category === key).length,
+      current: key === category,
+    }))
+    .filter((section) => section.count > 0),
+];
+const pageTitle = category ? `${blog.categories[category]} — ${blog.masthead}` : blog.masthead;
 const [lead, ...rest] = articles;
 const briefs = rest.slice(0, 2);
 const more = rest.slice(2);
@@ -38,7 +60,7 @@ const latest =
     : undefined;
 ---
 
-<BaseLayout title={`${blog.masthead} — Noah Wen`} description={blog.tagline}>
+<BaseLayout title={`${pageTitle} — Noah Wen`} description={blog.tagline}>
   <div class="blog">
     <header class="masthead">
       <h1 class="masthead__title">{blog.masthead}</h1>
@@ -53,6 +75,20 @@ const latest =
         <span class="masthead__tagline">{blog.tagline}</span>
         <span>{blog.count.replace('{n}', String(articles.length))}</span>
       </p>
+      <nav class="sections" aria-label={blog.categoryNav}>
+        <ul class="sections__list">
+          {
+            sections.map((section) => (
+              <li>
+                <a class="sections__link" href={section.href} aria-current={section.current ? 'page' : undefined}>
+                  {section.label}
+                  <span class="sections__count">{section.count}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </header>
 
     {
@@ -132,6 +168,52 @@ const latest =
     letter-spacing: normal;
     text-transform: none;
     color: var(--color-muted);
+  }
+
+  /* 分類列：版別索引，目前這一版用墨色加底線，其他用淡色 */
+  .sections {
+    padding-top: var(--sp-2);
+  }
+
+  .sections__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-1) var(--sp-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sections__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--sp-1);
+    padding: var(--sp-1) 0;
+    border-bottom: 1px solid transparent;
+    font-size: var(--font-size-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  .sections__link[aria-current='page'] {
+    border-bottom-color: currentColor;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-ink);
+  }
+
+  .sections__count {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-regular);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sections__link:hover {
+      color: var(--color-ink);
+    }
   }
 
   .front {

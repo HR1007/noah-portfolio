@@ -215,7 +215,14 @@
     "count": "共 {n} 篇",
     "views": "{n} 次觀看",
     "back": "返回文章列表",
-    "videoPending": "示範影片錄製中"
+    "videoPending": "示範影片錄製中",
+    "categories": {
+      "all": "全部",
+      "tutorials": "教學",
+      "news": "新消息",
+      "thoughts": "想法"
+    },
+    "categoryNav": "文章分類"
   },
   "consent": {
     "title": "Cookie 與瀏覽器儲存",

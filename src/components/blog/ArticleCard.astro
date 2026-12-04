@@ -24,7 +24,7 @@ interface Props {
 const { article, locale, variant } = Astro.props;
 const { data } = article;
 const site = await getEntry('site', `main-${locale}`);
-const { views } = site!.data.blog;
+const { views, categories } = site!.data.blog;
 const isLead = variant === 'lead';
 const Heading = isLead ? 'h2' : 'h3';
 const title = splitTitle(t(data.title, locale));
@@ -40,7 +40,7 @@ const title = splitTitle(t(data.title, locale));
       fetchpriority={isLead ? 'high' : 'auto'}
     />
     <p class="article-card__meta">
-      <span>{t(data.category, locale)}</span>
+      <span>{categories[data.category]}</span>
       <time datetime={data.published.toISOString().slice(0, 10)}>{formatDate(data.published)}</time>
       <ViewCount slug={article.id} template={views} />
     </p>

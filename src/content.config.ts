@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { articleCategories } from './lib/blog';
 
 /*
   會顯示在頁面上的文字：中英對照。
@@ -405,8 +406,12 @@ const articles = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/articles' }),
   schema: z.object({
     title: localized(),
-    /* 分類短標，列表卡片與文章頁的日期前面 */
-    category: localized(),
+    /*
+      分類：只能填 lib/blog.ts 的 articleCategories（tutorials 教學、news 新消息、thoughts 想法）。
+      顯示名稱在 main-*.json 的 blog.categories，列表卡片與文章頁的日期前面都用它；
+      列表頁上方的分類列靠這個欄位篩選。
+    */
+    category: z.enum(articleCategories),
     /* 刊登日期；同一天刊登的文章再用 order 排先後，數字小的在前 */
     published: z.coerce.date(),
     order: z.number(),
@@ -571,6 +576,10 @@ const site = defineCollection({
       back: z.string(),
       /* 示範影片還沒放進資料夾時，佔位框上的字 */
       videoPending: z.string(),
+      /* 文章分類的顯示名稱：all 是「全部」，其餘的 key 跟 lib/blog.ts 的 articleCategories 一一對應 */
+      categories: z.record(z.enum(['all', ...articleCategories]), z.string()),
+      /* 列表頁分類列給螢幕閱讀器的名稱 */
+      categoryNav: z.string(),
     }),
     /*
       Cookie 與瀏覽器儲存的同意卡片與設定（見 CookieConsent.astro、lib/consent.ts）。
