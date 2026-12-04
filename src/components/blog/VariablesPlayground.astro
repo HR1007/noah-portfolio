@@ -1,0 +1,420 @@
+---
+/*
+  變數與條件的互動示範：一隻用變數控制的電子寵物（方方），規則跟文章的步驟一模一樣。
+
+    變數  full（數字，2）、fun（數字，2）、mood（字串，"normal"）
+    餵食  On click → full = full + 1、mood = "normal"
+    玩耍  On click → If full > 0：full = full - 1、fun = fun + 1、mood = "happy"
+                     Else：mood = "hungry"
+    臉    mood 綁在元件的 variant 上，所以 mood 一變，方方就換成那一張臉
+
+  右邊的 Variables 表即時寫出三個變數的值；Interactions 列出兩顆按鈕的動作，
+  剛剛那一下實際跑了哪幾行就標起來（If 成立時標 If 那一段，否則標 Else）。
+
+  三張臉在這裡先畫好（伺服器端轉成 SVG），JS 只切換 data-mood，不用自己畫圖。
+  為什麼要寫 JS：「按一下 → 變數改變 → 條件判斷 → 換臉」這條因果就是示範的重點；
+  沒有 JS 時方方照樣顯示（平常的臉），按鈕按了沒有反應。
+*/
+import PlaygroundFrame from './PlaygroundFrame.astro';
+import { cubo, pixelColors, type CuboMood, type PixelColor } from '../../lib/pixel-pets';
+
+interface Props {
+  labels: Record<string, string>;
+}
+
+const { labels } = Astro.props;
+const [normal, happy, hungry] = labels.moods.split(',');
+const moodNames: Record<CuboMood, string> = { normal, happy, hungry };
+const { varFull: full, varFun: fun, varMood: mood } = labels;
+
+// 點陣 → 每個顏色一條 path；顏色寫成 CSS 變數，跟著 tokens.css
+const faces = (Object.keys(cubo) as CuboMood[]).map((key) => {
+  const paths: Partial<Record<PixelColor, string[]>> = {};
+  cubo[key].forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch !== '.') (paths[ch as PixelColor] ??= []).push(`M${x} ${y}h1v1h-1z`);
+    })
+  );
+  return {
+    key,
+    paths: Object.entries(paths).map(([ch, d]) => ({ fill: `fill: var(${pixelColors[ch as PixelColor]})`, d: d!.join('') })),
+  };
+});
+
+/* 兩顆按鈕的動作；branch 用來標「剛剛跑了哪一段」 */
+const lines = [
+  { id: 'feed', depth: 0, text: `${labels.feed} · ${labels.onClick}`, head: true },
+  { id: 'feed', depth: 1, text: `${full} = ${full} + 1` },
+  { id: 'feed', depth: 1, text: `${mood} = "${normal}"` },
+  { id: 'play', depth: 0, text: `${labels.play} · ${labels.onClick}`, head: true },
+  { id: 'play-if', depth: 1, text: `${labels.ifWord} ${full} > 0` },
+  { id: 'play-if', depth: 2, text: `${full} = ${full} - 1` },
+  { id: 'play-if', depth: 2, text: `${fun} = ${fun} + 1` },
+  { id: 'play-if', depth: 2, text: `${mood} = "${happy}"` },
+  { id: 'play-else', depth: 1, text: labels.elseWord },
+  { id: 'play-else', depth: 2, text: `${mood} = "${hungry}"` },
+];
+---
+
+<div
+  class="pet"
+  data-pg-pet
+  data-mood="normal"
+  data-moods={JSON.stringify(moodNames)}
+>
+  <PlaygroundFrame label={labels.stage} code={false} interactive>
+    <div class="pet__board" slot="stage">
+      <div class="pet__device">
+        <div class="pet__screen">
+          <div class="pet__sprite" data-sprite>
+            {
+              faces.map((face) => (
+                <svg viewBox="0 0 14 14" shape-rendering="crispEdges" data-face={face.key} aria-hidden="true">
+                  {face.paths.map((path) => (
+                    <path d={path.d} style={path.fill} />
+                  ))}
+                </svg>
+              ))
+            }
+          </div>
+          <p class="pet__name">{labels.petName}</p>
+        </div>
+        <div class="pet__buttons">
+          <button type="button" class="pet__button pet__button--feed" data-action="feed">{labels.feed}</button>
+          <button type="button" class="pet__button pet__button--play" data-action="play">{labels.play}</button>
+        </div>
+      </div>
+
+      <div class="pet__panels">
+        <section class="pet__panel" aria-live="polite">
+          <h3 class="pet__panel-title">{labels.variables}</h3>
+          <table class="pet__vars">
+            <tbody>
+              <tr data-var="full">
+                <th scope="row">{full}</th>
+                <td class="pet__type">{labels.typeNumber}</td>
+                <td class="pet__value" data-value>2</td>
+              </tr>
+              <tr data-var="fun">
+                <th scope="row">{fun}</th>
+                <td class="pet__type">{labels.typeNumber}</td>
+                <td class="pet__value" data-value>2</td>
+              </tr>
+              <tr data-var="mood">
+                <th scope="row">{mood}</th>
+                <td class="pet__type">{labels.typeString}</td>
+                <td class="pet__value" data-value>"{normal}"</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="pet__panel">
+          <h3 class="pet__panel-title">{labels.interactions}</h3>
+          <ol class="pet__lines">
+            {
+              lines.map((line) => (
+                <li
+                  class:list={['pet__line', { 'pet__line--head': line.head }]}
+                  data-line={line.id}
+                  style={`--depth: ${line.depth}`}
+                >
+                  {line.text}
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      </div>
+    </div>
+    <Fragment slot="controls">
+      <button type="button" class="pg__reset" data-reset>{labels.reset}</button>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-pet]')) {
+    const names = JSON.parse(root.dataset.moods ?? '{}') as Record<string, string>;
+    const sprite = root.querySelector<HTMLElement>('[data-sprite]')!;
+    const start = { full: 2, fun: 2, mood: 'normal' };
+    let state = { ...start };
+
+    const cell = (name: string) => root.querySelector<HTMLElement>(`[data-var="${name}"] [data-value]`)!;
+    const show = (previous: typeof state) => {
+      for (const key of ['full', 'fun', 'mood'] as const) {
+        const value = key === 'mood' ? `"${names[state.mood]}"` : String(state[key]);
+        const target = cell(key);
+        target.textContent = value;
+        // 有變的值閃一下：先拿掉再加回 data-changed，讓動畫重新開始
+        if (previous[key] !== state[key]) {
+          target.removeAttribute('data-changed');
+          void target.offsetWidth;
+          target.setAttribute('data-changed', '');
+        }
+      }
+      if (previous.mood !== state.mood) {
+        root.dataset.mood = state.mood;
+        sprite.classList.remove('is-hopping');
+        void sprite.offsetWidth;
+        sprite.classList.add('is-hopping');
+      }
+    };
+
+    const mark = (ids: string[]) => {
+      for (const line of root.querySelectorAll<HTMLElement>('[data-line]')) {
+        line.toggleAttribute('data-ran', ids.includes(line.dataset.line!));
+      }
+    };
+
+    const run = (action: string) => {
+      const previous = { ...state };
+      if (action === 'feed') {
+        state = { ...state, full: state.full + 1, mood: 'normal' };
+        mark(['feed']);
+      } else if (state.full > 0) {
+        state = { full: state.full - 1, fun: state.fun + 1, mood: 'happy' };
+        mark(['play', 'play-if']);
+      } else {
+        state = { ...state, mood: 'hungry' };
+        mark(['play', 'play-else']);
+      }
+      show(previous);
+    };
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-action]')) {
+      button.addEventListener('click', () => run(button.dataset.action!));
+    }
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      const previous = { ...state };
+      state = { ...start };
+      mark([]);
+      show(previous);
+    });
+  }
+</script>
+
+<style>
+  .pet__board {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-4);
+    width: 100%;
+  }
+
+  /* 左邊：一個小小的原型畫面，方方在上面，兩顆按鈕在下面 */
+  .pet__device {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    width: calc(var(--sp-9) - var(--sp-4));
+    padding: var(--sp-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--pixel-paper);
+  }
+
+  .pet__screen {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-1);
+    padding: var(--sp-3) var(--sp-2) var(--sp-2);
+    border-radius: calc(var(--radius) / 2);
+    background: color-mix(in srgb, var(--demo-teal) 18%, var(--pixel-paper));
+  }
+
+  .pet__sprite {
+    width: calc(var(--sp-8) - var(--sp-2));
+    aspect-ratio: 1;
+  }
+
+  .pet__sprite svg {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pet[data-mood='normal'] [data-face='normal'],
+  .pet[data-mood='happy'] [data-face='happy'],
+  .pet[data-mood='hungry'] [data-face='hungry'] {
+    display: block;
+  }
+
+  .pet__sprite.is-hopping {
+    animation: pet-hop calc(var(--motion-fast) * 2) var(--motion-ease);
+  }
+
+  @keyframes pet-hop {
+    0% {
+      transform: translateY(0) scale(1, 1);
+    }
+    35% {
+      transform: translateY(-14%) scale(0.96, 1.04);
+    }
+    70% {
+      transform: translateY(0) scale(1.04, 0.96);
+    }
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+
+  .pet__name {
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    color: var(--pixel-ink);
+  }
+
+  .pet__buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-1);
+  }
+
+  .pet__button {
+    padding: var(--sp-1) 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-on-color);
+    cursor: pointer;
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  .pet__button--feed {
+    background: var(--demo-coral);
+  }
+
+  .pet__button--play {
+    background: var(--demo-indigo);
+  }
+
+  .pet__button:active {
+    transform: scale(0.97);
+  }
+
+  .pet__button:focus-visible {
+    outline: 1px dashed var(--pixel-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  /* 右邊：Variables 表和 Interactions 動作清單 */
+  .pet__panels {
+    display: grid;
+    gap: var(--sp-2);
+    min-width: 0;
+  }
+
+  .pet__panel {
+    padding: var(--sp-2);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) / 2);
+    background: var(--color-bg);
+  }
+
+  .pet__panel-title {
+    margin-bottom: var(--sp-1);
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .pet__vars {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-meta);
+    color: var(--color-ink);
+  }
+
+  .pet__vars th,
+  .pet__vars td {
+    padding: calc(var(--sp-1) / 2) var(--sp-1);
+    text-align: left;
+    font-weight: var(--font-weight-regular);
+  }
+
+  .pet__vars tr + tr > * {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pet__type {
+    color: var(--color-muted);
+  }
+
+  .pet__value {
+    text-align: right;
+    border-radius: calc(var(--radius) / 4);
+  }
+
+  .pet__value[data-changed] {
+    animation: pet-flash calc(var(--motion-fast) * 6) ease-out;
+  }
+
+  @keyframes pet-flash {
+    0% {
+      background: color-mix(in srgb, var(--demo-yellow) 60%, transparent);
+    }
+    100% {
+      background: transparent;
+    }
+  }
+
+  .pet__lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-meta);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .pet__line {
+    padding-inline-start: calc(var(--depth) * var(--sp-2) + var(--sp-1));
+    border-left: 1px solid transparent;
+    transition:
+      background-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease);
+  }
+
+  .pet__line--head {
+    color: var(--color-ink);
+  }
+
+  .pet__line--head:not(:first-child) {
+    margin-top: var(--sp-1);
+  }
+
+  .pet__line[data-ran] {
+    border-left-color: var(--demo-yellow);
+    background: color-mix(in srgb, var(--demo-yellow) 18%, transparent);
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 767px) {
+    .pet__board {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .pet__panels {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pet__sprite.is-hopping,
+    .pet__value[data-changed] {
+      animation: none;
+    }
+
+    .pet__button {
+      transition: none;
+    }
+  }
+</style>
