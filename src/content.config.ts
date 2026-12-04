@@ -385,7 +385,7 @@ const projects = defineCollection({
 });
 
 /*
-  文章（「Figma 功能介紹」部落格）。
+  文章（部落格「設計筆記」：工具教學、新消息，也放設計師自己的想法）。
 
   圖片與影片照案例頁的慣例由資料夾掃描，不寫進內容檔（見 lib/media.ts）：
   src/assets/articles/<slug>/00.* 是主圖，列表卡片與文章開頭共用；01.mp4 是示範影片。

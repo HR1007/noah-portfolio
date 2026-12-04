@@ -209,8 +209,8 @@
     "intro": "I'm more interested in how people use things than in how they look. So I start from evidence: eye tracking, emotional responses and user interviews tell me whether a layout works. Sometimes that means taking a messy technical interface apart and rebuilding it; sometimes it means trying the same dark-mode gray for several nights. Either way, the goal is to find where people get stuck and remove it."
   },
   "blog": {
-    "masthead": "Figma Features",
-    "tagline": "Figma features shown with simple shapes, each with the steps, a demo video and Figma’s own sources",
+    "masthead": "Design Notes",
+    "tagline": "Tutorials and news on design tools, plus a few thoughts of my own",
     "latest": "Latest",
     "count": "{n} articles",
     "views": "{n} views",
