@@ -83,6 +83,17 @@ sections:
           change a number and then check the result in the same click, the Set
           variable has to sit above the Conditional.
         zh: 同一個觸發可以疊無限多個動作，Figma 會由上往下依序執行，拖曳就能調整順序。所以如果想在同一次點擊裡先改數字、再看結果做判斷，Set variable 就要排在 Conditional 前面。
+    figure:
+      alt:
+        en: >-
+          Two action orders compared, starting from full = 1: Set variable before the Conditional ends with full 0 and mood hungry; the Conditional first ends with full 0 but mood happy
+        zh: >-
+          兩種動作順序的比較，按下前 full 是 1：先 Set variable 再 Conditional，結果 full 0、mood hungry；先 Conditional 再 Set variable，結果 full 0，mood 卻是 happy
+      caption:
+        en: >-
+          The same two actions in a different order give a different result.
+        zh: >-
+          同樣兩個動作，順序一換，結果就不一樣。
   - heading:
       en: Which plans can use it
       zh: 哪些方案能用
