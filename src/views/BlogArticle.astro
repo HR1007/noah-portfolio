@@ -1,7 +1,7 @@
 ---
 /*
   文章頁。由上到下：分類・日期・觀看次數 → 標題 → 導言 → 主圖 → 操作流程圖 →
-  自己動手試試 → 示範影片 → 說明段落 → 出處。每一段的大標題上方有一條細線，延續列表頁的報紙感。
+  自己動手試試 → 示範影片 → 說明段落 → 出處 → 分享列。每一段的大標題上方有一條細線，延續列表頁的報紙感。
   操作流程圖、自己動手試試、示範影片都是選填，新消息這類文章沒有就整段不出現。
 
   示範影片照案例頁的規則播放（DemoVideo：捲到才播、離開就停）；
@@ -25,6 +25,7 @@ import VariablesPlayground from '../components/blog/VariablesPlayground.astro';
 import CodeLayersPlayground from '../components/blog/CodeLayersPlayground.astro';
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
+import ShareButtons from '../components/blog/ShareButtons.astro';
 import { getArticleImage, getArticleVideo, getArticleShareImage } from '../lib/media';
 import { t, formatDate, splitTitle, type Locale } from '../lib/i18n';
 import { categoryHref } from '../lib/blog';
@@ -64,6 +65,11 @@ const ogImage = shareImage
   : cover
     ? await getImage({ src: cover, format: 'jpg', width: 1200 })
     : undefined;
+
+/* 分享列：文章的正式網址，以及 Instagram 按鈕要分享的限時動態圖（還沒產生就不傳） */
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const story = getArticleShareImage(article.id, 'story', locale);
+const storyImage = story ? await getImage({ src: story, format: 'jpg' }) : undefined;
 ---
 
 <BaseLayout title={`${title} — Noah Wen`} description={intro[0]} ogImage={ogImage?.src}>
@@ -146,6 +152,14 @@ const ogImage = shareImage
     <footer class="post__sources">
       <SourceList sources={data.sources.map((source) => ({ label: t(source.label, locale), href: source.href }))} />
     </footer>
+
+    <ShareButtons
+      url={pageUrl}
+      title={title}
+      storyImage={storyImage?.src}
+      filename={`${article.id}-story.jpg`}
+      labels={blog.share}
+    />
   </article>
 
   <ViewCounter count={article.id} />

@@ -586,6 +586,24 @@ const site = defineCollection({
       categories: z.record(z.enum(['all', ...articleCategories]), z.string()),
       /* 列表頁分類列給螢幕閱讀器的名稱 */
       categoryNav: z.string(),
+      /*
+        文章頁最下面的分享列（見 components/blog/ShareButtons.astro）。
+        newTab 接在 LINE／Facebook 的名稱後面給螢幕閱讀器唸；
+        storyReady：電腦上按 Instagram（下載分享圖、複製連結）之後的提示；
+        storyShared：手機上分享完之後的提示（連結也複製好了，可以做連結貼紙）。
+      */
+      share: z.object({
+        heading: z.string(),
+        line: z.string(),
+        instagram: z.string(),
+        facebook: z.string(),
+        copy: z.string(),
+        newTab: z.string(),
+        copied: z.string(),
+        copyFailed: z.string(),
+        storyReady: z.string(),
+        storyShared: z.string(),
+      }),
     }),
     /*
       Cookie 與瀏覽器儲存的同意卡片與設定（見 CookieConsent.astro、lib/consent.ts）。
