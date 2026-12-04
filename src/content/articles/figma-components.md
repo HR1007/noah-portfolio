@@ -88,6 +88,17 @@ sections:
           Organise the design file this way and design and code line up at
           handoff.
         zh: 寫過前端的人對這套應該不陌生：主元件就像程式裡定義好的 Button，實例是每一個用到它的地方，覆寫則像傳進去的屬性（props）。設計稿用元件整理好，交付的時候，設計和程式就對得起來。
+    figure:
+      alt:
+        en: >-
+          Figma and code side by side: the main component matches the Button definition, three instances match three Button tags, and an override matches a label prop
+        zh: >-
+          Figma 和程式並排比對：主元件對到 Button 的定義，三個實例對到三個 Button 標籤，覆寫對到傳進去的 label 屬性
+      caption:
+        en: >-
+          The main component is the definition, an instance is a use, and an override is a prop.
+        zh: >-
+          主元件是定義，實例是使用的地方，覆寫就是傳進去的 props。
 playground:
   kind: components
   heading:

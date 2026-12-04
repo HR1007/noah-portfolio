@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- 元件與實例 §2「跟前端的元件是同一件事」：Figma 和程式並排，一列對一列 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .col-title { position: absolute; top: 46px; font-size: 34px; font-weight: 800; }
+      .left { position: absolute; left: 50px; width: 640px; height: 220px; border-radius: 20px; background: #fff; box-shadow: 0 12px 28px rgba(42, 37, 64, 0.1), 0 0 0 1px rgba(42, 37, 64, 0.06); }
+      .right { position: absolute; left: 790px; width: 600px; height: 220px; border-radius: 20px; background: #1e1d2b; color: #e7e5f5; padding: 26px 30px; font-size: 24px; line-height: 1.42; white-space: pre; display: flex; align-items: center; }
+      .right .k { color: #c9a6ff; } .right .s { color: #ffc24b; } .right .tg { color: #5ee3d5; } .right .hl { background: rgba(255, 194, 75, 0.25); border-radius: 6px; padding: 0 4px; }
+      .eq { position: absolute; left: 712px; width: 56px; height: 56px; border-radius: 50%; background: #2a2540; color: #fff; display: grid; place-items: center; font-size: 34px; font-weight: 800; }
+      .label { position: absolute; left: 30px; top: 22px; font-size: 26px; font-weight: 800; color: #2a2540; }
+      .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; color: #9747ff; }
+      .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #ff7a5c; color: #fff; font-size: 22px; font-weight: 800; white-space: nowrap; }
+      .main { position: absolute; left: 30px; top: 76px; padding: 14px 16px; border: 3px dashed #9747ff; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .inst { display: flex; flex-direction: column; gap: 8px; }
+      .row-items { position: absolute; left: 30px; top: 82px; display: flex; align-items: flex-end; gap: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="col-title" style="left: 50px">Figma</div>
+    <div class="col-title" style="left: 790px" data-t="code"></div>
+
+    <!-- 主元件 = 定義 -->
+    <div class="left" style="top: 110px">
+      <div class="label" data-t="mainLabel"></div>
+      <div class="main">
+        <span class="tag"><svg width="22" height="22" viewBox="0 0 20 20"><g fill="#9747ff"><path d="M10 1l3 3-3 3-3-3z" /><path d="M10 13l3 3-3 3-3-3z" /><path d="M4 7l3 3-3 3-3-3z" /><path d="M16 7l3 3-3 3-3-3z" /></g></svg>Button</span>
+        <span class="btn" data-t="cta"></span>
+      </div>
+    </div>
+    <div class="eq" style="top: 192px">=</div>
+    <div class="right mono" style="top: 110px"><div><span class="k">function</span> Button({
+  label = <span class="s" data-t="ctaQ"></span>,
+}) {
+  <span class="k">return</span> <span class="tg">&lt;button&gt;</span>{label}<span class="tg">&lt;/button&gt;</span>;
+}</div></div>
+
+    <!-- 實例 = 用到它的地方 -->
+    <div class="left" style="top: 356px">
+      <div class="label" data-t="instLabel"></div>
+      <div class="row-items">
+        <div class="inst"><span class="tag"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2l8 8-8 8-8-8z" fill="none" stroke="#9747ff" stroke-width="2.4" /></svg>Button</span><span class="btn" data-t="cta"></span></div>
+        <div class="inst"><span class="tag"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2l8 8-8 8-8-8z" fill="none" stroke="#9747ff" stroke-width="2.4" /></svg>Button</span><span class="btn" data-t="cta"></span></div>
+        <div class="inst"><span class="tag"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2l8 8-8 8-8-8z" fill="none" stroke="#9747ff" stroke-width="2.4" /></svg>Button</span><span class="btn" data-t="cta"></span></div>
+      </div>
+    </div>
+    <div class="eq" style="top: 438px">=</div>
+    <div class="right mono" style="top: 356px"><div><span class="tg">&lt;Button /&gt;</span>
+<span class="tg">&lt;Button /&gt;</span>
+<span class="tg">&lt;Button /&gt;</span></div></div>
+
+    <!-- 覆寫 = 傳進去的屬性 -->
+    <div class="left" style="top: 602px">
+      <div class="label" data-t="overLabel"></div>
+      <div class="row-items">
+        <div class="inst"><span class="tag"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2l8 8-8 8-8-8z" fill="none" stroke="#9747ff" stroke-width="2.4" /></svg>Button</span><span class="btn" style="outline: 4px solid #ffc24b; outline-offset: 5px" data-t="buy"></span></div>
+        <span class="badge" style="background: #ffc24b; color: #2a2540; font-size: 22px; padding: 6px 16px; margin: 0 0 6px 10px">Override</span>
+      </div>
+    </div>
+    <div class="eq" style="top: 684px">=</div>
+    <div class="right mono" style="top: 602px"><div><span class="tg">&lt;Button</span> <span class="hl">label=<span class="s" data-t="buyQ"></span></span> <span class="tg">/&gt;</span></div></div>
+
+    <script>
+      window.L = {
+        zh: {
+          code: '程式', cta: '開始使用', ctaQ: '"開始使用"', buy: '立即購買', buyQ: '"立即購買"',
+          mainLabel: '主元件：定義一次', instLabel: '實例：每一個用到它的地方', overLabel: '覆寫：傳進去的屬性',
+        },
+        en: {
+          code: 'Code', cta: 'Get started', ctaQ: '"Get started"', buy: 'Buy now', buyQ: '"Buy now"',
+          mainLabel: 'Main component: defined once', instLabel: 'Instance: every place it’s used', overLabel: 'Override: a prop you pass in',
+        },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
