@@ -12,27 +12,27 @@ imageAlt:
   zh: 標題 Make it once 畫成主元件，下面三個實例，最後一個被覆寫成 use it everywhere，旁邊是 Figma 的 Create component 選單
 intro:
   - en: >-
-      A component is a design element you can reuse. The original is the main
-      component, which defines the properties. Each copy is an instance that
-      stays linked to it, so when the main component changes, the instances
-      update.
-    zh: 元件（component）是可以重複使用的設計元素。原本那一個叫主元件，負責定義屬性；從它複製出來的叫實例（instance），會一直連回主元件，主元件一改，實例就跟著更新。
+      Components come down to one idea: change it once and every copy
+      updates. The original is the main component, which defines the
+      properties; each copy is an instance that stays linked to it, so when the
+      main component changes, the instances follow.
+    zh: 元件（component）說穿了就一件事：改一次，所有複本一起更新。原本那一個叫主元件，負責定義屬性；從它複製出來的叫實例（instance），會一直連回主元件，於是主元件一改，實例就跟著變。
   - en: >-
-      This demo uses one button: turn it into a component, make three
-      instances, then see what happens when you change the main component and
-      when you change an instance.
-    zh: 這篇用一顆按鈕示範：把它變成元件、複製出三個實例，再看看改主元件和改實例各會發生什麼事。
+      I'll use a single button, and the step to watch is the last one: text
+      you change on an instance stays put, however the main component changes
+      afterwards.
+    zh: 我拿一顆按鈕來示範，重點放在最後一步：在實例上改過的文字，之後主元件再怎麼改都會留著。
 steps:
   heading:
-    en: Four steps
-    zh: 四個步驟
+    en: Doing it in Figma
+    zh: 在 Figma 裡這樣做
   items:
     - title:
         en: Create the component
         zh: 建立元件
       body:
-        en: Select the button and press ⌥⌘K (Create component). The button becomes a main component.
-        zh: 選取按鈕，按 ⌥⌘K（Create component），按鈕就變成主元件。
+        en: Select the button and press ⌥⌘K (Create component). It's now a main component.
+        zh: 選取按鈕，按 ⌥⌘K（Create component），它就變成主元件了。
     - title:
         en: Make instances
         zh: 複製出實例
@@ -41,53 +41,55 @@ steps:
           Hold ⌥ and drag the main component to make three copies. Let go of the
           mouse before ⌥, or Figma moves the original instead. The copies are
           instances, all linked to the same main component.
-        zh: 按住 ⌥ 拖曳主元件，複製出三個；要先放開滑鼠再放開 ⌥，不然會變成移動主元件。複製出來的是實例，都連回同一個主元件。
+        zh: 按住 ⌥ 拖曳主元件，複製出三個。記得先放開滑鼠再放開 ⌥ 喔，不然會變成移動主元件。複製出來的都是實例，全部連回同一個主元件。
     - title:
         en: Change the main component
         zh: 改主元件
       body:
-        en: Change the main component's fill, and all three instances change with it.
-        zh: 把主元件的底色換掉，三個實例一起跟著變。
+        en: Change the main component's fill and all three instances change with it.
+        zh: 把主元件的底色換掉，三個實例會一起跟著變。
     - title:
         en: Override an instance
         zh: 覆寫實例
       body:
         en: >-
           Change the text on one instance. When the main component changes
-          again, that text stays, while everything you left alone keeps
+          again, that text stays, and everything you didn't touch keeps
           updating.
-        zh: 改其中一個實例的文字。之後再改主元件，這段文字會保留，其他沒改過的屬性照樣跟著更新。
+        zh: 改其中一個實例的文字。之後再改主元件，這段文字會留下來，其他沒動過的屬性照樣跟著更新。
 video:
   heading:
     en: Walkthrough
     zh: 操作示意
   caption:
     en: From one plain button to a main component with three instances.
-    zh: 從一顆普通按鈕，到一個主元件和三個實例。
+    zh: 從一顆普通按鈕，變成一個主元件加三個實例。
   alt:
     en: Screen recording of turning a button into a component in a Figma-like mock interface
     zh: 在仿 Figma 的示意介面裡把按鈕變成元件的錄影
 sections:
   - heading:
-      en: What an instance can change
-      zh: 實例上能改什麼
+      en: What an instance can and can't change
+      zh: 實例能改的，和不能改的
     paragraphs:
       - en: >-
           On an instance you can change text, fills and strokes, shadows and
-          blurs, nested instances, export settings and layer names. You can't
-          change the order or position of layers inside the component, or their
-          constraints; for those, go back to the main component.
-        zh: 實例上可以改文字、填色和描邊、陰影與模糊、替換巢狀實例、匯出設定和圖層名稱；但不能改圖層在元件裡的順序和位置，也不能改約束，要改這些就得回到主元件。
+          blurs, swap nested instances, and edit export settings and layer
+          names. What you can't touch is the order or position of layers inside
+          the component, or their constraints; for those, go back to the main
+          component.
+        zh: 實例上可以改文字、填色和描邊、陰影和模糊，也可以替換巢狀實例、改匯出設定和圖層名稱。但圖層在元件裡的順序和位置，還有約束，在實例上都動不了，要改就得回到主元件。
   - heading:
-      en: How it maps to code
-      zh: 對應到程式
+      en: The same idea as a front-end component
+      zh: 跟前端的元件是同一件事
     paragraphs:
       - en: >-
-          It is the same idea as a front-end component. The main component is
-          like a Button defined once in code, each instance is a place that
-          uses it, and an override is like a prop passed in. With the design
-          file organised this way, design and code line up at handoff.
-        zh: 這跟前端的元件是同一個概念：主元件像程式裡定義好的 Button，實例是每一次使用它的地方，覆寫則像傳進去的屬性。設計稿用元件整理好，交付時設計和程式就對得起來。
+          If you've written front-end code, this will feel familiar. The main
+          component is like a Button defined once in code, each instance is a
+          place that uses it, and an override is like a prop you pass in.
+          Organise the design file this way and design and code line up at
+          handoff.
+        zh: 寫過前端的人對這套應該不陌生：主元件就像程式裡定義好的 Button，實例是每一個用到它的地方，覆寫則像傳進去的屬性（props）。設計稿用元件整理好，交付的時候，設計和程式就對得起來。
 playground:
   kind: components
   heading:
@@ -96,9 +98,10 @@ playground:
   intro:
     en: >-
       Change the main component's colour or text and all three instances
-      follow. Give the third instance its own text and it becomes an override:
-      it keeps that text even when the main component's text changes again.
-    zh: 換主元件的顏色或文字，三個實例會一起變。替第三個實例改一段自己的文字，它就成了覆寫：之後主元件再怎麼改文字，它都保留自己的。
+      follow. Then give the third instance its own text: that's an override,
+      and it keeps its text however the main component's text changes
+      afterwards.
+    zh: 換換看主元件的顏色或文字，三個實例會一起變。再替第三個實例改一段自己的文字，它就成了覆寫：之後主元件的文字再怎麼改，它都會保留自己的那一段。
   labels:
     stage:
       en: A main component and three instances
