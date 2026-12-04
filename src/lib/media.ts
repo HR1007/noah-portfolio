@@ -250,3 +250,13 @@ export function getArticleShareImage(slug: string, locale: string): ImageMetadat
   const entry = Object.entries(articleImageModules).find(([path]) => path.startsWith(name));
   return entry?.[1].default;
 }
+
+/*
+  文章說明段落的圖解 fig-<段落序號>-<locale>.png（npm run figures 產生，見 scripts/make-figures.mjs）。
+  段落序號從 1 開始，跟文章 md 的 sections 順序一致；沒有就回傳 undefined，頁面顯示佔位框。
+*/
+export function getArticleFigure(slug: string, section: number, locale: string): ImageMetadata | undefined {
+  const name = `/src/assets/articles/${slug}/fig-${section}-${locale}.`;
+  const entry = Object.entries(articleImageModules).find(([path]) => path.startsWith(name));
+  return entry?.[1].default;
+}

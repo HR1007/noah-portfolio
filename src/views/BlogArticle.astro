@@ -26,7 +26,7 @@ import CodeLayersPlayground from '../components/blog/CodeLayersPlayground.astro'
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
 import ShareButtons from '../components/blog/ShareButtons.astro';
-import { getArticleImage, getArticleVideo, getArticleShareImage } from '../lib/media';
+import { getArticleImage, getArticleVideo, getArticleShareImage, getArticleFigure } from '../lib/media';
 import { t, formatDate, splitTitle, type Locale } from '../lib/i18n';
 import { categoryHref } from '../lib/blog';
 
@@ -137,12 +137,18 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
     }
 
     {
-      data.sections.map((section) => (
+      data.sections.map((section, i) => (
         <section class="post__section">
           <h2 class="post__heading">{t(section.heading, locale)}</h2>
           {section.paragraphs.map((paragraph) => (
             <p class="post__paragraph">{t(paragraph, locale)}</p>
           ))}
+          {section.figure && (
+            <figure class="post__figure">
+              <Media image={getArticleFigure(article.id, i + 1, locale)} ratio="16/10" alt={t(section.figure.alt, locale)} />
+              <figcaption class="post__caption">{t(section.figure.caption, locale)}</figcaption>
+            </figure>
+          )}
         </section>
       ))
     }
@@ -268,6 +274,20 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
   .post__caption {
     font-size: var(--font-size-meta);
     color: var(--color-muted);
+  }
+
+  /* 說明段落的圖解：圖下面一行圖說，跟示範影片的圖說同一個樣式 */
+  .post__figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    margin: var(--sp-2) 0 0;
+  }
+
+  .post__figure > :global(.media) {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
   }
 
   @media (max-width: 1199px) {

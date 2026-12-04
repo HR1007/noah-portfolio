@@ -434,8 +434,19 @@ const articles = defineCollection({
         ratio: z.string().default('16/10'),
       })
       .optional(),
+    /*
+      說明段落。figure（選填）是放在這段文字下面的圖解：圖片不寫在這裡，
+      由 npm run figures 產生 src/assets/articles/<slug>/fig-<段落序號>-<locale>.png（見 lib/media.ts），
+      這裡只寫替代文字和圖說。圖還沒產生時顯示佔位框。
+    */
     sections: z
-      .array(z.object({ heading: localized(), paragraphs: z.array(localized()).min(1) }))
+      .array(
+        z.object({
+          heading: localized(),
+          paragraphs: z.array(localized()).min(1),
+          figure: z.object({ alt: localized(), caption: localized() }).optional(),
+        })
+      )
       .default([]),
     /*
       「自己動手試試」：文章頁上可以實際操作的示範（見 components/blog/*Playground.astro）。
