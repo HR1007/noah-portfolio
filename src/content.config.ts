@@ -588,21 +588,16 @@ const site = defineCollection({
       categoryNav: z.string(),
       /*
         文章頁最下面的分享列（見 components/blog/ShareButtons.astro）。
-        newTab 接在 LINE／Facebook 的名稱後面給螢幕閱讀器唸；
-        storyReady：電腦上按 Instagram（下載分享圖、複製連結）之後的提示；
-        storyShared：手機上分享完之後的提示（連結也複製好了，可以做連結貼紙）。
+        newTab 接在 LINE／Facebook 的名稱後面給螢幕閱讀器唸。
       */
       share: z.object({
         heading: z.string(),
         line: z.string(),
-        instagram: z.string(),
         facebook: z.string(),
         copy: z.string(),
         newTab: z.string(),
         copied: z.string(),
         copyFailed: z.string(),
-        storyReady: z.string(),
-        storyShared: z.string(),
       }),
     }),
     /*

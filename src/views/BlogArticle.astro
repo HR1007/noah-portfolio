@@ -66,10 +66,8 @@ const ogImage = shareImage
     ? await getImage({ src: cover, format: 'jpg', width: 1200 })
     : undefined;
 
-/* 分享列：文章的正式網址，以及 Instagram 按鈕要分享的限時動態圖（還沒產生就不傳） */
+/* 分享列要分享的文章正式網址 */
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const story = getArticleShareImage(article.id, 'story', locale);
-const storyImage = story ? await getImage({ src: story, format: 'jpg' }) : undefined;
 ---
 
 <BaseLayout title={`${title} — Noah Wen`} description={intro[0]} ogImage={ogImage?.src}>
@@ -153,13 +151,7 @@ const storyImage = story ? await getImage({ src: story, format: 'jpg' }) : undef
       <SourceList sources={data.sources.map((source) => ({ label: t(source.label, locale), href: source.href }))} />
     </footer>
 
-    <ShareButtons
-      url={pageUrl}
-      title={title}
-      storyImage={storyImage?.src}
-      filename={`${article.id}-story.jpg`}
-      labels={blog.share}
-    />
+    <ShareButtons url={pageUrl} labels={blog.share} />
   </article>
 
   <ViewCounter count={article.id} />

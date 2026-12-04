@@ -1,45 +1,29 @@
 ---
 /*
-  文章頁最下面的分享列：LINE、Instagram、Facebook、複製連結。
+  文章頁最下面的分享列：LINE、Facebook、複製連結。
 
-    LINE、Facebook  一般連結，用兩家官方的分享網址，在新分頁開啟，不需要 JS
-    Instagram       網站沒辦法直接把連結貼到 Instagram，所以改成分享「限時動態用的分享圖」：
-                    手機（觸控、而且瀏覽器能分享檔案）→ 叫出系統的分享選單，帶著那張圖，
-                      使用者選 Instagram 再選限動或貼文；
-                    電腦 → 下載那張圖，順便把連結複製起來，提示用手機打開 Instagram 貼上。
-                    兩種情況都會先複製連結，方便在限動加連結貼紙。
+    LINE、Facebook  一般連結，用兩家官方的分享網址，在新分頁開啟，不需要 JS；
+                    預覽圖是這篇的分享圖（og:image，見 BlogArticle.astro）
     複製連結        把文章網址複製到剪貼簿
 
-  分享圖先在畫面接近分享列時就下載好：iOS 要在點擊的當下呼叫分享，
-  等點了才去下載，可能就超過「使用者剛按下去」的時效，分享選單叫不出來。
-  為什麼要寫 JS：Instagram 的分享圖與複製連結都得用瀏覽器的 API；
-  沒有 JS 時 LINE、Facebook 照常可用，另外兩顆按了沒有反應。
-
+  為什麼要寫 JS：複製到剪貼簿得用瀏覽器的 API；沒有 JS 時 LINE、Facebook 照常可用。
   按鈕是單色的圖示＋文字，跟網站其他按鈕一致（不用各家的品牌色）。
 */
 interface Props {
   /** 文章的正式網址（絕對網址） */
   url: string;
-  title: string;
-  /** 限時動態用的分享圖網址；沒有產生的文章不傳，Instagram 按鈕就只複製連結 */
-  storyImage?: string;
-  /** 下載分享圖時的檔名 */
-  filename: string;
   labels: {
     heading: string;
     line: string;
-    instagram: string;
     facebook: string;
     copy: string;
     newTab: string;
     copied: string;
     copyFailed: string;
-    storyReady: string;
-    storyShared: string;
   };
 }
 
-const { url, title, storyImage, filename, labels } = Astro.props;
+const { url, labels } = Astro.props;
 const encoded = encodeURIComponent(url);
 const lineHref = `https://social-plugins.line.me/lineit/share?url=${encoded}`;
 const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encoded}`;
@@ -50,11 +34,8 @@ const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encoded}`;
   aria-label={labels.heading}
   data-share
   data-url={url}
-  data-title={title}
   data-copied={labels.copied}
   data-copy-failed={labels.copyFailed}
-  data-story-ready={labels.storyReady}
-  data-story-shared={labels.storyShared}
 >
   <p class="share__heading" aria-hidden="true">{labels.heading}</p>
   <ul class="share__list">
@@ -63,12 +44,6 @@ const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encoded}`;
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.6 7.1l-.5 2.5c-.1.4.3.7.7.5 3-1.8 10.2-5.6 10.2-10.1 0-4-4-7.2-9-7.2z" /></svg>
         <span>{labels.line}</span>
       </a>
-    </li>
-    <li>
-      <button type="button" class="share__btn" data-share-story data-image={storyImage} data-filename={filename}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="0.6" /></svg>
-        <span>{labels.instagram}</span>
-      </button>
     </li>
     <li>
       <a class="share__btn" href={facebookHref} target="_blank" rel="noopener noreferrer" aria-label={`${labels.facebook}${labels.newTab}`}>
@@ -89,75 +64,12 @@ const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encoded}`;
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-share]')) {
     const status = root.querySelector<HTMLElement>('[data-share-status]')!;
-    const story = root.querySelector<HTMLButtonElement>('[data-share-story]');
-    const { url = '', title = '' } = root.dataset;
-    const say = (message = '') => {
-      status.textContent = message;
-    };
-    const copyLink = async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        return true;
-      } catch {
-        return false;
-      }
-    };
-
     root.querySelector('[data-share-copy]')?.addEventListener('click', async () => {
-      say((await copyLink()) ? root.dataset.copied : root.dataset.copyFailed);
-    });
-
-    if (!story) continue;
-    const imageUrl = story.dataset.image;
-    const filename = story.dataset.filename ?? 'share.jpg';
-    let file: File | undefined;
-    const prefetch = async () => {
-      if (!imageUrl || file) return file;
       try {
-        const blob = await (await fetch(imageUrl)).blob();
-        file = new File([blob], filename, { type: blob.type || 'image/jpeg' });
+        await navigator.clipboard.writeText(root.dataset.url ?? '');
+        status.textContent = root.dataset.copied ?? '';
       } catch {
-        /* 抓不到就算了，按下去時再試一次 */
-      }
-      return file;
-    };
-    // 分享列接近畫面時先把圖下載好（理由見上方說明）
-    new IntersectionObserver(
-      (entries, observer) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          prefetch();
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '600px' }
-    ).observe(root);
-
-    story.addEventListener('click', async () => {
-      // 連結先複製（要在點擊的當下呼叫），之後在限動加連結貼紙用得到
-      const copied = copyLink();
-      const phone = matchMedia('(pointer: coarse)').matches;
-      if (phone && file && navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title });
-          say((await copied) ? root.dataset.storyShared : '');
-          return;
-        } catch (error) {
-          if ((error as Error).name === 'AbortError') return;
-          // 分享選單失敗就退回下載
-        }
-      }
-      const image = file ?? (await prefetch());
-      if (image) {
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(image);
-        link.download = filename;
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(link.href), 4000);
-        say((await copied) ? root.dataset.storyReady : root.dataset.copyFailed);
-      } else {
-        say((await copied) ? root.dataset.copied : root.dataset.copyFailed);
+        status.textContent = root.dataset.copyFailed ?? '';
       }
     });
   }

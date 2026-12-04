@@ -226,14 +226,11 @@
     "share": {
       "heading": "Share this",
       "line": "LINE",
-      "instagram": "Instagram",
       "facebook": "Facebook",
       "copy": "Copy link",
       "newTab": " (opens in a new tab)",
       "copied": "Link copied",
-      "copyFailed": "Couldn't copy automatically. Copy the link from the address bar instead.",
-      "storyReady": "The share image is downloaded and the link is copied. Open Instagram on your phone to add the image to your story.",
-      "storyShared": "The link is copied too, so you can add it to your story as a link sticker."
+      "copyFailed": "Couldn't copy automatically. Copy the link from the address bar instead."
     }
   },
   "consent": {
