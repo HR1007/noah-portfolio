@@ -77,6 +77,17 @@ sections:
           converting and the interactions come out closer to what you meant;
           Figma's help center gives the same advice.
         zh: 從設計稿建立 code layer 時，agent 會讀取 frame 之間的原型連線和互動（11 月 3 日的更新）。所以轉換前先把按鈕連到下一個畫面，做出來的互動會比較接近你想要的；Figma 說明中心也是這樣建議的。
+    figure:
+      alt:
+        en: >-
+          On the left, three screens linked by blue prototype connections: product, cart and done; after Build selection, a code layer on the right plays the same 1, 2, 3 flow
+        zh: >-
+          左邊三個畫面用藍色原型線連起來：商品、購物車、完成；按 Build selection 之後，右邊的 code layer 照著 1、2、3 的流程跑
+      caption:
+        en: >-
+          The prototype links tell the agent what you want, so the code layer follows the same flow.
+        zh: >-
+          原型線就是給 agent 看的流程：連好了，code layer 才會照著走。
   - heading:
       en: Code layers or Figma Make
       zh: code layers 和 Figma Make 差在哪
@@ -98,6 +109,17 @@ sections:
           few interactions next to existing designs and talk them through with
           the team, code layers are the easier fit.
         zh: 兩者也接得起來：Figma 的說法是可以在 Make 裡生成、修改程式碼，再帶到畫布上變成 code layer，跟團隊一起比較、調整。至於什麼時候用哪個，官方沒有明講，以下是我自己的理解：要從零做出一個完整的 app，用 Make；要在現有的設計稿旁邊試幾種互動、拿給團隊討論，用 code layers 會比較順手。
+    figure:
+      alt:
+        en: >-
+          Figma Make compared with code layers: Make is its own file that builds an app from chat, works on a local codebase and opens PRs, and scaffolds a Payload backend; code layers sit in the design file beside your frames, are edited together and can be extracted back into layers; a pill notes that code made in Make can come onto the canvas as a code layer
+        zh: >-
+          Figma Make 和 code layers 的比較：Make 是獨立的檔案，用對話生出 app、接本機程式碼庫開 PR、建 Payload 後台；code layers 在設計檔裡，跟 frame 同一張畫布、隊友一起改、可以拉回圖層；下方註明 Make 的程式碼可以帶到畫布上變成 code layer
+      caption:
+        en: >-
+          One is a standalone app, the other a layer in your design file, and code can move from Make onto the canvas.
+        zh: >-
+          一邊是獨立的 app，一邊是設計檔裡的圖層，而 Make 的程式碼可以帶到畫布上。
   - heading:
       en: It uses AI credits
       zh: 會用到 AI 點數

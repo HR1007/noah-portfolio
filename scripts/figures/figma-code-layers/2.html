@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Code layers §2「code layers 和 Figma Make 差在哪」：兩條路，中間一座橋 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .lane { position: absolute; top: 90px; width: 560px; min-height: 520px; padding: 34px; border-radius: 26px; background: #fff; box-shadow: 0 14px 32px rgba(42, 37, 64, 0.12), 0 0 0 1px rgba(42, 37, 64, 0.06); }
+      .lane h3 { display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 900; }
+      .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; }
+      .sub { margin-top: 14px; display: inline-block; padding: 8px 18px; border-radius: 999px; font-size: 24px; font-weight: 800; }
+      .lane ul { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 20px; }
+      .lane li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-size: 26px; font-weight: 600; line-height: 1.35; color: #2a2540; }
+      .lane li::before { content: ''; width: 14px; height: 14px; margin-top: 12px; border-radius: 4px; background: var(--dot); }
+      .bridge { position: absolute; left: 50%; top: 680px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 999px; background: #2a2540; color: #fff; font-size: 26px; font-weight: 800; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="lane" style="left: 50px; --dot: #ff7a5c">
+      <h3><span class="icon" style="background: #ffe5dc"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.2 1.2 4.2 3.2 5.5L5.5 20l4-2.3c.8.2 1.6.3 2.5.3 5 0 9-3.2 9-7.3S17 3.5 12 3.5z" fill="none" stroke="#ff7a5c" stroke-width="2" /></svg></span>Figma Make</h3>
+      <span class="sub" style="background: #ffe5dc; color: #b8401f" data-t="makeSub"></span>
+      <ul><li data-t="m1"></li><li data-t="m2"></li><li data-t="m3"></li></ul>
+    </div>
+    <div class="lane" style="left: 830px; --dot: #9747ff">
+      <h3><span class="icon" style="background: #efe4ff"><svg width="36" height="36" viewBox="0 0 20 20"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5" stroke="#9747ff" stroke-width="2" fill="none" /></svg></span>Code layers</h3>
+      <span class="sub" style="background: #efe4ff; color: #6b2fc2" data-t="codeSub"></span>
+      <ul><li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li></ul>
+    </div>
+    <svg style="position: absolute; left: 0; top: 0" width="1440" height="900">
+      <path d="M622 350 H 806" fill="none" stroke="#2a2540" stroke-width="5" />
+      <path d="M802 336 L828 350 802 364z" fill="#2a2540" />
+    </svg>
+    <p class="bridge"><span>→</span><span data-t="bridge"></span></p>
+
+    <script>
+      window.L = {
+        zh: {
+          makeSub: '獨立的檔案', codeSub: '在設計檔裡',
+          m1: '用對話生出整個 app', m2: '接上本機的程式碼庫、開 PR（測試中）', m3: '幫 app 建好 Payload 後台',
+          c1: '跟 frame 放在同一張畫布上', c2: '從 frame、提示、網頁或 GitHub 建立', c3: '隊友在同一個 layer 上留言、下指令', c4: '用 Extract designs 拉回圖層',
+          bridge: 'Make 生成的程式碼，可以帶到畫布上變成 code layer',
+        },
+        en: {
+          makeSub: 'Its own file', codeSub: 'Inside your design file',
+          m1: 'Builds a whole app from a conversation', m2: 'Works on a local codebase and opens PRs (beta)', m3: 'Scaffolds a Payload backend for the app',
+          c1: 'Sits on the same canvas as your frames', c2: 'Starts from frames, a prompt, a web page or GitHub', c3: 'Teammates comment and prompt on the same layer', c4: 'Extract designs turns it back into layers',
+          bridge: 'Code made in Make can come onto the canvas as a code layer',
+        },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
