@@ -21,6 +21,7 @@ import ComponentsPlayground from '../components/blog/ComponentsPlayground.astro'
 import AutoLayoutPlayground from '../components/blog/AutoLayoutPlayground.astro';
 import PixelArtPlayground from '../components/blog/PixelArtPlayground.astro';
 import VariablesPlayground from '../components/blog/VariablesPlayground.astro';
+import CodeLayersPlayground from '../components/blog/CodeLayersPlayground.astro';
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
 import { getArticleImage, getArticleVideo } from '../lib/media';
@@ -99,6 +100,7 @@ const playLabels: Record<string, string> = playground
           {playground.kind === 'autoLayout' && <AutoLayoutPlayground labels={playLabels} id={article.id} />}
           {playground.kind === 'pixelArt' && <PixelArtPlayground labels={playLabels} id={article.id} />}
           {playground.kind === 'variables' && <VariablesPlayground labels={playLabels} />}
+          {playground.kind === 'codeLayers' && <CodeLayersPlayground labels={playLabels} />}
         </section>
       )
     }

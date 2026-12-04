@@ -1,0 +1,451 @@
+---
+/*
+  Code layers 的互動示範：同一張商品卡，左邊是一般的設計圖層，右邊是 code layer。
+
+    設計圖層   畫出來的樣子，按了不會動（inert）
+    code layer 跟 Figma 一樣要先按右上角的 Play 才能操作；
+               操作中可以收藏、加減數量、加入購物車，下面的程式碼區即時寫出它目前的狀態
+    擷取目前狀態 → 像 Extract designs 的 Current state：把 code layer 當下的樣子存成一張靜態的 frame，
+                  排在下面（最多三張，再多就把最舊的拿掉）
+    重設       → 停止播放、回到一開始、清掉擷取的 frame
+
+  商品圖用像素寵物方方（伺服器端先畫成 SVG）。商品名稱、價格都是假資料，放在文章的 labels。
+  為什麼要寫 JS：「設計圖層不會動、code layer 會動、而且能把當下的狀態拉回設計」就是示範的重點；
+  沒有 JS 時兩張卡片照樣顯示，只是不能操作。
+*/
+import PlaygroundFrame from './PlaygroundFrame.astro';
+import { cubo, pixelPaths } from '../../lib/pixel-pets';
+
+interface Props {
+  labels: Record<string, string>;
+}
+
+const { labels } = Astro.props;
+const sticker = pixelPaths(cubo.normal);
+---
+
+<div class="cl" data-pg-code data-added={labels.added} data-frame={labels.frameName}>
+  <PlaygroundFrame label={labels.stage} interactive>
+    <div class="cl__board" slot="stage">
+      <figure class="cl__layer">
+        <figcaption class="cl__tag">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 1v18M15 1v18M1 5h18M1 15h18" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+          {labels.designLayer}
+        </figcaption>
+        <div class="cl__card" inert>
+          <div class="cl__image">
+            <svg viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+              {sticker.map((path) => <path d={path.d} style={path.fill} />)}
+            </svg>
+          </div>
+          <p class="cl__name">{labels.product}</p>
+          <p class="cl__price">{labels.price}</p>
+          <div class="cl__row">
+            <span class="cl__like" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 17s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.7-7 9-7 9z" /></svg>
+            </span>
+            <span class="cl__stepper" aria-hidden="true"><span>−</span><output>1</output><span>+</span></span>
+          </div>
+          <span class="cl__cta">{labels.addToCart}</span>
+        </div>
+      </figure>
+
+      <figure class="cl__layer cl__layer--code" data-layer>
+        <figcaption class="cl__tag cl__tag--code">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+          {labels.codeLayer}
+        </figcaption>
+        <button type="button" class="cl__play" aria-pressed="false" data-play data-play-label={labels.play} data-stop-label={labels.stop}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" data-play-icon /><path d="M5 5h10v10H5z" data-stop-icon /></svg>
+          <span data-play-text>{labels.play}</span>
+        </button>
+        <div class="cl__card" data-card inert>
+          <div class="cl__image">
+            <svg viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+              {sticker.map((path) => <path d={path.d} style={path.fill} />)}
+            </svg>
+          </div>
+          <p class="cl__name">{labels.product}</p>
+          <p class="cl__price">{labels.price}</p>
+          <div class="cl__row">
+            <button type="button" class="cl__like" aria-pressed="false" aria-label={labels.like} data-like>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 17 8c0 4.7-7 9-7 9z" /></svg>
+            </button>
+            <span class="cl__stepper" role="group" aria-label={labels.quantity}>
+              <button type="button" aria-label={labels.decrease} data-step="-1">−</button>
+              <output data-qty>1</output>
+              <button type="button" aria-label={labels.increase} data-step="1">+</button>
+            </span>
+          </div>
+          <button type="button" class="cl__cta" data-add>{labels.addToCart}</button>
+          <p class="cl__toast" role="status" data-toast></p>
+        </div>
+        <p class="cl__hint" data-hint>{labels.playHint}</p>
+      </figure>
+
+      <section class="cl__extracted" aria-label={labels.extracted} data-shelf hidden>
+        <h3 class="cl__shelf-title">{labels.extracted}</h3>
+        <div class="cl__frames" data-frames></div>
+      </section>
+    </div>
+    <Fragment slot="controls">
+      <div class="cl__actions">
+        <button type="button" class="pg__reset" data-extract>{labels.extract}</button>
+        <button type="button" class="pg__reset" data-reset>{labels.reset}</button>
+      </div>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-code]')) {
+    const layer = root.querySelector<HTMLElement>('[data-layer]')!;
+    const card = root.querySelector<HTMLElement>('[data-card]')!;
+    const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const playText = root.querySelector<HTMLElement>('[data-play-text]')!;
+    const like = root.querySelector<HTMLButtonElement>('[data-like]')!;
+    const qty = root.querySelector<HTMLOutputElement>('[data-qty]')!;
+    const toast = root.querySelector<HTMLElement>('[data-toast]')!;
+    const shelf = root.querySelector<HTMLElement>('[data-shelf]')!;
+    const frames = root.querySelector<HTMLElement>('[data-frames]')!;
+    const code = root.querySelector<HTMLElement>('[data-code]');
+    const start = { playing: false, liked: false, quantity: 1, inCart: 0 };
+    let state = { ...start };
+    let extracted = 0;
+
+    const render = () => {
+      layer.toggleAttribute('data-playing', state.playing);
+      card.inert = !state.playing;
+      play.setAttribute('aria-pressed', String(state.playing));
+      playText.textContent = (state.playing ? play.dataset.stopLabel : play.dataset.playLabel) ?? '';
+      like.setAttribute('aria-pressed', String(state.liked));
+      qty.textContent = String(state.quantity);
+      toast.textContent = state.inCart ? (root.dataset.added ?? '').replace('{n}', String(state.inCart)) : '';
+      if (code) {
+        code.textContent = `{ liked: ${state.liked}, quantity: ${state.quantity}, inCart: ${state.inCart} }`;
+      }
+    };
+
+    play.addEventListener('click', () => {
+      state.playing = !state.playing;
+      render();
+    });
+    like.addEventListener('click', () => {
+      state.liked = !state.liked;
+      render();
+    });
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => {
+        state.quantity = Math.min(9, Math.max(1, state.quantity + Number(button.dataset.step)));
+        render();
+      });
+    }
+    root.querySelector('[data-add]')?.addEventListener('click', () => {
+      state.inCart += state.quantity;
+      render();
+    });
+
+    // 擷取目前狀態：複製 code layer 當下的卡片，變成一張不能操作的 frame（最多留三張）
+    root.querySelector('[data-extract]')?.addEventListener('click', () => {
+      extracted += 1;
+      const frame = document.createElement('figure');
+      frame.className = 'cl__frame';
+      const name = document.createElement('figcaption');
+      name.className = 'cl__tag';
+      name.textContent = (root.dataset.frame ?? '').replace('{n}', String(extracted));
+      const copy = card.cloneNode(true) as HTMLElement;
+      copy.removeAttribute('data-card');
+      copy.inert = true;
+      for (const el of copy.querySelectorAll('[data-like], [data-qty], [data-step], [data-add], [data-toast]')) {
+        for (const attr of ['data-like', 'data-qty', 'data-step', 'data-add', 'data-toast', 'role']) el.removeAttribute(attr);
+      }
+      frame.append(name, copy);
+      frames.prepend(frame);
+      while (frames.children.length > 3) frames.lastElementChild?.remove();
+      shelf.hidden = false;
+    });
+
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      state = { ...start };
+      extracted = 0;
+      frames.replaceChildren();
+      shelf.hidden = true;
+      render();
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .cl__board {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    align-items: start;
+    gap: var(--sp-3) var(--sp-5);
+  }
+
+  .cl__layer {
+    position: relative;
+    display: grid;
+    gap: var(--sp-1);
+    margin: 0;
+  }
+
+  /* 圖層名稱：像 Figma 畫布上 frame 左上角的小字 */
+  .cl__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--sp-1) / 2);
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+  }
+
+  .cl__tag svg {
+    width: var(--sp-2);
+    height: var(--sp-2);
+  }
+
+  .cl__tag--code {
+    color: var(--demo-purple);
+  }
+
+  .cl__play {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--sp-1) / 2);
+    padding: 0 var(--sp-1);
+    border: 1px solid var(--demo-purple);
+    border-radius: var(--radius-pill);
+    background: var(--demo-purple);
+    font: inherit;
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-on-color);
+    cursor: pointer;
+  }
+
+  .cl__play svg {
+    width: calc(var(--sp-2) * 0.75);
+    height: calc(var(--sp-2) * 0.75);
+    fill: currentColor;
+  }
+
+  .cl__play [data-stop-icon],
+  .cl__layer[data-playing] .cl__play [data-play-icon] {
+    display: none;
+  }
+
+  .cl__layer[data-playing] .cl__play [data-stop-icon] {
+    display: inline;
+  }
+
+  .cl__play:focus-visible {
+    outline: 1px dashed var(--color-ink);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  /* 商品卡：白色的 frame，深淺主題都一樣 */
+  .cl__card {
+    display: grid;
+    gap: var(--sp-1);
+    width: calc(var(--sp-9) - var(--sp-3));
+    padding: var(--sp-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--pixel-paper);
+    color: var(--pixel-ink);
+    transition: opacity var(--motion-fast) var(--motion-ease);
+  }
+
+  .cl__layer--code .cl__card {
+    outline: 1px solid var(--demo-purple);
+    outline-offset: calc(var(--sp-1) / 2);
+  }
+
+  .cl__layer--code:not([data-playing]) .cl__card {
+    opacity: 0.55;
+  }
+
+  .cl__image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--radius) / 2);
+    background: color-mix(in srgb, var(--demo-teal) 18%, var(--pixel-paper));
+  }
+
+  .cl__image svg {
+    width: 45%;
+  }
+
+  .cl__name {
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .cl__price {
+    font-size: var(--font-size-meta);
+    color: color-mix(in srgb, var(--pixel-ink) 65%, transparent);
+  }
+
+  .cl__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cl__like {
+    display: grid;
+    place-items: center;
+    width: var(--sp-4);
+    height: var(--sp-4);
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--pixel-ink) 18%, transparent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--pixel-ink);
+    cursor: pointer;
+  }
+
+  .cl__like svg {
+    width: 55%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .cl__like[aria-pressed='true'] {
+    border-color: var(--demo-coral);
+    color: var(--demo-coral);
+  }
+
+  .cl__like[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+
+  .cl__stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid color-mix(in srgb, var(--pixel-ink) 18%, transparent);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-meta);
+  }
+
+  .cl__stepper > :is(button, span) {
+    width: var(--sp-4);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: center;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .cl__stepper output {
+    min-width: var(--sp-2);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cl__cta {
+    display: block;
+    padding: var(--sp-1);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--demo-coral);
+    font: inherit;
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    color: var(--demo-on-color);
+    cursor: pointer;
+  }
+
+  .cl__card button:focus-visible {
+    outline: 1px dashed var(--pixel-ink);
+    outline-offset: calc(var(--sp-1) / 4);
+  }
+
+  .cl__toast {
+    min-height: 1lh;
+    font-size: var(--font-size-meta);
+    text-align: center;
+    color: var(--demo-teal);
+  }
+
+  .cl__hint {
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+  }
+
+  .cl__layer[data-playing] .cl__hint {
+    visibility: hidden;
+  }
+
+  /* 擷取出來的 frame：縮小排成一列 */
+  .cl__extracted {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--sp-1);
+    padding-top: var(--sp-2);
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .cl__extracted[hidden] {
+    display: none;
+  }
+
+  .cl__shelf-title {
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-muted);
+  }
+
+  .cl__frames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .cl__frames :global(.cl__frame) {
+    display: grid;
+    gap: calc(var(--sp-1) / 2);
+    margin: 0;
+    zoom: 0.6;
+  }
+
+  /* frame 名稱是 JS 建的元素，沒有 Astro 的 scoped 屬性，所以這裡用 :global 補上樣式 */
+  .cl__frames :global(.cl__frame > figcaption) {
+    font-size: var(--font-size-meta);
+    color: var(--color-muted);
+  }
+
+  .cl__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+  }
+
+  @media (max-width: 767px) {
+    .cl__board {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .cl__frames {
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cl__card {
+      transition: none;
+    }
+  }
+</style>
