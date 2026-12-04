@@ -240,3 +240,19 @@ export function getArticleVideo(slug: string, slot: number): string | undefined 
   );
   return entry?.[1].default;
 }
+
+/*
+  文章的分享圖（npm run share-cards 產生，見 scripts/make-share-cards.mjs）：
+    share-<locale>.jpg  1200 × 630，連結預覽（og:image）
+    story-<locale>.jpg  1080 × 1920，Instagram 限時動態
+  還沒產生就回傳 undefined：連結預覽改用主圖，Instagram 按鈕改成只複製連結。
+*/
+export function getArticleShareImage(
+  slug: string,
+  kind: 'share' | 'story',
+  locale: string
+): ImageMetadata | undefined {
+  const name = `/src/assets/articles/${slug}/${kind}-${locale}.`;
+  const entry = Object.entries(articleImageModules).find(([path]) => path.startsWith(name));
+  return entry?.[1].default;
+}

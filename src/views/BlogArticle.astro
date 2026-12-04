@@ -9,6 +9,7 @@
 */
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BackLink from '../components/BackLink.astro';
 import Media from '../components/Media.astro';
@@ -24,7 +25,7 @@ import VariablesPlayground from '../components/blog/VariablesPlayground.astro';
 import CodeLayersPlayground from '../components/blog/CodeLayersPlayground.astro';
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
-import { getArticleImage, getArticleVideo } from '../lib/media';
+import { getArticleImage, getArticleVideo, getArticleShareImage } from '../lib/media';
 import { t, formatDate, splitTitle, type Locale } from '../lib/i18n';
 import { categoryHref } from '../lib/blog';
 
@@ -51,9 +52,21 @@ const playground = data.playground;
 const playLabels: Record<string, string> = playground
   ? Object.fromEntries(Object.entries(playground.labels).map(([key, value]) => [key, t(value, locale)]))
   : {};
+
+/*
+  連結預覽圖（LINE、Facebook 抓 og:image）：用這篇的分享圖；還沒產生就用主圖縮成 1200 寬。
+  一律轉成 JPEG——有些平台的預覽不吃 WebP。
+*/
+const shareImage = getArticleShareImage(article.id, 'share', locale);
+const cover = getArticleImage(article.id, 0);
+const ogImage = shareImage
+  ? await getImage({ src: shareImage, format: 'jpg' })
+  : cover
+    ? await getImage({ src: cover, format: 'jpg', width: 1200 })
+    : undefined;
 ---
 
-<BaseLayout title={`${title} — Noah Wen`} description={intro[0]}>
+<BaseLayout title={`${title} — Noah Wen`} description={intro[0]} ogImage={ogImage?.src}>
   <div class="post-back">
     <BackLink label={blog.back} href={`/${locale}/blog`} />
   </div>
