@@ -78,6 +78,17 @@ sections:
           why step 4 sets the card back to a fixed width first: the tag row
           needs a width to fill before anything can wrap.
         zh: Hug contents 只能用在自動版面的 frame 上，讓外框跟著裡面的內容縮放。但只要有一個子層設成 Fill container，父層在那個方向就沒辦法再 hug，會變成固定寬度。所以第 4 步才要先把名片改回固定寬度：標籤列有寬度可以填滿，換行才會發生。
+    figure:
+      alt:
+        en: >-
+          Three steps: with both set to Hug the card widens; with the tag row set to Fill the card changes from Hug to Fixed; with a fixed width, tags that don't fit wrap
+        zh: >-
+          三步圖解：名片和標籤列都 Hug 時，外框跟著變寬；標籤列改成 Fill 後，名片從 Hug 變成 Fixed；名片固定寬度後，放不下的標籤換到下一行
+      caption:
+        en: >-
+          A child set to Fill stops its parent from hugging, so give the card a fixed width first and the tags have room to wrap.
+        zh: >-
+          子層 Fill，父層就不能 Hug：先給名片一個固定寬度，標籤才有地方換行。
   - heading:
       en: Vertical wrap isn't masonry
       zh: 直向的 Wrap 不是瀑布流
@@ -88,6 +99,17 @@ sections:
           move to the next column once the current one reaches the frame's
           height.
         zh: Wrap 會在子層放不下的時候，把它移到下一列；直向排列的話，就是移到下一欄。元素一律照原本的順序排，等這一欄排到 frame 的高度上限，才換到下一欄。
+    figure:
+      alt:
+        en: >-
+          Two arrangements: on the left, vertical auto layout with Wrap places items 1 to 7 in order, column by column; on the right, masonry puts each item in the shortest column, so the order jumps around
+        zh: >-
+          兩種排法比較：左邊是自動版面直向加 Wrap，1 到 7 照順序一欄排滿才換欄；右邊是瀑布流，每次放進最短的那欄，順序跳來跳去
+      caption:
+        en: >-
+          The same seven items: auto layout keeps the order, masonry looks for the shortest column.
+        zh: >-
+          同樣七個項目：自動版面照順序排，瀑布流則是找最短的那一欄。
   - heading:
       en: Very close to flexbox
       zh: 跟 flexbox 很像

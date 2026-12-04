@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- 自動版面 §1「為什麼要先改回固定寬度」：Hug＋Hug → 子層 Fill 讓父層變 Fixed → 固定寬度才換行 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .scene { position: absolute; top: 160px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .scene .size { position: static; }
+      .labels { display: flex; gap: 10px; }
+      .card { padding: 22px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 2px #9747ff, 0 12px 26px rgba(42, 37, 64, 0.14); display: flex; flex-direction: column; gap: 14px; }
+      .name { width: 170px; height: 22px; border-radius: 99px; background: #2a2540; }
+      .role { width: 110px; height: 14px; border-radius: 99px; background: #c7c4d6; }
+      .tags { display: flex; gap: 10px; padding: 8px; border-radius: 8px; outline: 2px dashed #ff24bd; }
+      .tags.wrap { flex-wrap: wrap; }
+      .tags span { padding: 8px 16px; border-radius: 999px; background: #ffe0f4; color: #b0127f; font-size: 22px; font-weight: 700; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="step" style="left: 60px; top: 56px"><b>1</b><span data-t="s1"></span></div>
+    <div class="step" style="left: 530px; top: 56px"><b>2</b><span data-t="s2"></span></div>
+    <div class="step" style="left: 1000px; top: 56px"><b>3</b><span data-t="s3"></span></div>
+
+    <!-- 1：名片 Hug、標籤列 Hug → 外框跟著內容變寬 -->
+    <div class="scene" style="left: 60px">
+      <span class="size pink" style="margin-left: 24px">Hug</span>
+      <div class="card"><i class="name"></i><i class="role"></i><div class="tags"><span>Figma</span><span data-t="t2"></span><span data-t="t3"></span></div></div>
+      <span class="size">Hug × Hug</span>
+    </div>
+
+    <!-- 2：標籤列改 Fill → 名片沒辦法 hug，變成 Fixed -->
+    <div class="scene" style="left: 530px">
+      <span class="size pink" style="margin-left: 24px">Fill container</span>
+      <div class="card" style="width: 390px"><i class="name"></i><i class="role"></i><div class="tags"><span>Figma</span><span data-t="t2"></span><span data-t="t3"></span></div></div>
+      <div class="labels"><span class="size red" style="text-decoration: line-through">Hug</span><span class="size">Fixed</span></div>
+    </div>
+
+    <!-- 3：名片固定寬度、標籤列 Fill + Wrap → 放不下就換行 -->
+    <div class="scene" style="left: 1000px">
+      <span class="size pink" style="margin-left: 24px">Fill + Wrap</span>
+      <div class="card" style="width: 290px"><i class="name"></i><i class="role"></i><div class="tags wrap"><span>Figma</span><span data-t="t2"></span><span data-t="t3"></span></div></div>
+      <span class="size">Fixed 290</span>
+    </div>
+
+    <p class="note" style="left: 60px; top: 560px; width: 400px" data-t="n1"></p>
+    <p class="note" style="left: 530px; top: 560px; width: 400px" data-t="n2"></p>
+    <p class="note" style="left: 1000px; top: 560px; width: 400px" data-t="n3"></p>
+    <div class="badge no" style="position: absolute; left: 530px; top: 770px" data-t="b2"></div>
+    <div class="badge ok" style="position: absolute; left: 1000px; top: 770px" data-t="b3"></div>
+
+    <script>
+      window.L = {
+        zh: {
+          s1: '名片和標籤列都 Hug', s2: '標籤列改成 Fill', s3: '名片改回固定寬度',
+          t2: '原型', t3: '設計系統',
+          n1: '外框跟著內容一起變寬，標籤永遠排成一列。',
+          n2: '子層要填滿父層，父層就沒辦法再跟著內容走，於是變成固定寬度。',
+          n3: '名片有了固定寬度，標籤列才有寬度可以填，放不下的就換到下一行。',
+          b2: 'Hug 和 Fill 不能同時成立', b3: '放不下就換行',
+        },
+        en: {
+          s1: 'Both set to Hug', s2: 'Tags set to Fill', s3: 'Card set to Fixed',
+          t2: 'UX', t3: 'Design',
+          n1: 'The card widens with its content, and the tags always stay in one row.',
+          n2: 'A child that fills its parent stops the parent from hugging, so the parent becomes Fixed.',
+          n3: 'With a fixed width, the tag row has a width to fill, and tags that don’t fit wrap.',
+          b2: 'Hug and Fill can’t both hold', b3: 'Wraps when it doesn’t fit',
+        },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>

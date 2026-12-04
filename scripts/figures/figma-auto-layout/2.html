@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- 自動版面 §2「直向的 Wrap 不是瀑布流」：照順序一欄一欄排 vs 每次放進最短的那欄 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .box { position: absolute; width: 600px; height: 560px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 2px #9747ff, 0 12px 26px rgba(42, 37, 64, 0.12); }
+      .box.masonry { box-shadow: 0 0 0 2px #c7c4d6, 0 12px 26px rgba(42, 37, 64, 0.12); }
+      .item { position: absolute; width: 172px; border-radius: 12px; display: grid; place-items: center; font-size: 40px; font-weight: 900; color: #fff; }
+      .c0 { background: #2ec4b6; } .c1 { background: #ffc24b; } .c2 { background: #ff7a5c; } .c3 { background: #9747ff; }
+      .title { position: absolute; top: 60px; font-size: 32px; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div class="title" style="left: 80px" data-t="left"></div>
+    <div class="title" style="left: 760px" data-t="right"></div>
+    <div class="size purple" style="left: 80px; top: 116px">Vertical · Wrap</div>
+
+    <div class="box" style="left: 80px; top: 170px" id="a"></div>
+    <div class="box masonry" style="left: 760px; top: 170px" id="b"></div>
+
+    <div class="badge ok" style="position: absolute; left: 80px; top: 768px" data-t="okText"></div>
+    <div class="badge no" style="position: absolute; left: 760px; top: 768px" data-t="noText"></div>
+
+    <script>
+      window.L = {
+        zh: { left: '自動版面：直向＋Wrap', right: '瀑布流（masonry）', okText: '照順序，一欄排滿才換下一欄', noText: '每次放進最短的那欄' },
+        en: { left: 'Auto layout: vertical + Wrap', right: 'Masonry', okText: 'In order, one column at a time', noText: 'Always the shortest column' },
+      };
+      // 七個高度不同的項目；frame 內高 528（560 減上下 16），間距 16
+      const heights = [150, 110, 190, 130, 170, 100, 140];
+      const GAP = 16, PAD = 16, INNER = 528, COLW = 172, COLGAP = 18;
+      const place = (box, x, y, h, n) => {
+        const el = document.createElement('div');
+        el.className = `item c${n % 4}`;
+        Object.assign(el.style, { left: `${x}px`, top: `${y}px`, height: `${h}px` });
+        el.textContent = n + 1;
+        box.append(el);
+      };
+      window.draw = () => {
+        // 左：一欄一欄照順序排，排到高度上限才換欄
+        const a = document.getElementById('a');
+        let col = 0, y = PAD;
+        heights.forEach((h, n) => {
+          if (y + h > PAD + INNER) { col += 1; y = PAD; }
+          place(a, PAD + col * (COLW + COLGAP), y, h, n);
+          y += h + GAP;
+        });
+        // 右：每次放進目前最短的那一欄
+        const b = document.getElementById('b');
+        const tops = [PAD, PAD, PAD];
+        heights.forEach((h, n) => {
+          const c = tops.indexOf(Math.min(...tops));
+          place(b, PAD + c * (COLW + COLGAP), tops[c], h, n);
+          tops[c] += h + GAP;
+        });
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
