@@ -2,8 +2,8 @@
 <!--
   文章分享圖的版面（給 scripts/make-share-cards.mjs 用 headless Chrome 截圖，不會出現在網站上）。
   卡牌：上面是文章主圖、下面是分類・日期與標題，微微傾斜、帶陰影，四周站著像素寵物。
-  腳本會呼叫 window.render({ size, cover, meta, title, site, url, turn })，畫完回傳 true。
-    size  'og'（1200 × 630，連結預覽）或 'story'（1080 × 1920，IG 限時動態）
+  尺寸 1200 × 630（LINE、Facebook 的連結預覽）。
+  腳本會呼叫 window.render({ cover, meta, title, site, turn })，畫完回傳 true。
     turn  第幾篇文章，用來輪換四隻寵物的位置，每篇的圖才不會一模一樣
 -->
 <html lang="zh-Hant">
@@ -39,7 +39,6 @@
       .meta { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(42, 37, 64, 0.55); }
       .title { font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
       .site { margin-top: 0.3em; font-weight: 700; color: rgba(42, 37, 64, 0.7); }
-      .url { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; color: rgba(42, 37, 64, 0.6); }
       .pet {
         position: absolute;
         z-index: 5;
@@ -58,18 +57,11 @@
         <p class="site" id="site"></p>
       </div>
     </div>
-    <p class="url" id="url"></p>
     <script>
-      const SIZES = {
-        og: {
-          w: 1200, h: 630, card: { left: 360, width: 480 }, pad: '22px 28px 26px', title: 30, small: 17, maxCard: 600,
-          // [x, y, 對齊哪一邊, 最寬幾 px, 一格幾 px]：卡片左邊的寵物靠右對齊、右邊的靠左對齊，再寬也不會壓到卡片
-          spots: [[320, 80, 'right', 220, 9], [880, 40, 'left', 220, 9], [320, 360, 'right', 220, 12], [880, 390, 'left', 220, 11]],
-        },
-        story: {
-          w: 1080, h: 1920, card: { left: 110, width: 860 }, pad: '40px 48px 48px', title: 54, small: 28, maxCard: 1300,
-          spots: [[80, 160, 'left', 320, 13], [1000, 180, 'right', 320, 14], [80, 1520, 'left', 320, 17], [1000, 1540, 'right', 320, 16]],
-        },
+      const LAYOUT = {
+        w: 1200, h: 630, card: { left: 360, width: 480 }, pad: '22px 28px 26px', title: 30, small: 17, maxCard: 600,
+        // [x, y, 對齊哪一邊, 最寬幾 px, 一格幾 px]：卡片左邊的寵物靠右對齊、右邊的靠左對齊，再寬也不會壓到卡片
+        spots: [[320, 80, 'right', 220, 9], [880, 40, 'left', 220, 9], [320, 360, 'right', 220, 12], [880, 390, 'left', 220, 11]],
       };
       const CAST = [['stacky', 'idle'], ['clicky', 'idle'], ['cubo', 'happy'], ['compo', 'happy']];
 
@@ -110,8 +102,8 @@
         return `hsl(${Math.round(h)} ${Math.round(Math.min(90, Math.max(55, s * 100)))}% 84%)`;
       }
 
-      window.render = async ({ size, cover, meta, title, site, url, turn = 0 }) => {
-        const s = SIZES[size];
+      window.render = async ({ cover, meta, title, site, turn = 0 }) => {
+        const s = LAYOUT;
         document.documentElement.style.cssText = `width:${s.w}px;height:${s.h}px`;
         document.body.style.cssText = `width:${s.w}px;height:${s.h}px`;
         const img = document.getElementById('cover');
@@ -138,15 +130,9 @@
           fs -= 1;
           titleEl.style.fontSize = `${fs}px`;
         }
-        // 卡片垂直置中（限時動態稍微往上，下面留給網址），再轉一點角度
-        const top = size === 'og' ? (s.h - card.offsetHeight) / 2 : (s.h - card.offsetHeight) / 2 - 60;
-        card.style.top = `${Math.round(top)}px`;
+        // 卡片垂直置中，再轉一點角度
+        card.style.top = `${Math.round((s.h - card.offsetHeight) / 2)}px`;
         card.style.transform = 'rotate(-2deg)';
-
-        const urlEl = document.getElementById('url');
-        urlEl.textContent = size === 'story' ? url : '';
-        urlEl.style.fontSize = `${s.small - 4}px`;
-        urlEl.style.bottom = '56px';
 
         document.querySelectorAll('.pet').forEach((p) => p.remove());
         s.spots.forEach(([x, topPx, anchor, maxW, cell], i) => {

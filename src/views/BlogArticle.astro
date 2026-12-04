@@ -58,7 +58,7 @@ const playLabels: Record<string, string> = playground
   連結預覽圖（LINE、Facebook 抓 og:image）：用這篇的分享圖；還沒產生就用主圖縮成 1200 寬。
   一律轉成 JPEG——有些平台的預覽不吃 WebP。
 */
-const shareImage = getArticleShareImage(article.id, 'share', locale);
+const shareImage = getArticleShareImage(article.id, locale);
 const cover = getArticleImage(article.id, 0);
 const ogImage = shareImage
   ? await getImage({ src: shareImage, format: 'jpg' })

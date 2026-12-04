@@ -1,8 +1,7 @@
 /*
-  文章分享圖：每篇文章兩種尺寸 × 兩種語言，存到 src/assets/articles/<slug>/。
+  文章分享圖：每篇文章中、英文各一張，存到 src/assets/articles/<slug>/。
 
     share-<locale>.jpg   1200 × 630    LINE、Facebook 的連結預覽（文章頁的 og:image）
-    story-<locale>.jpg   1080 × 1920   Instagram 限時動態（文章頁的 Instagram 按鈕分享這張）
 
   版面在 scripts/share-card/card.html：卡牌——上面是文章主圖（00 號圖），下面是分類・日期與標題，
   微微傾斜、帶陰影，四周站著像素寵物（跟示範影片同一批）。文字一律從文章 md 與 main-*.json 讀，
@@ -24,18 +23,20 @@ import matter from 'gray-matter';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const SITE = 'noah-portfolio-tawny.vercel.app';
-const SIZES = { share: { size: 'og', w: 1200, h: 630 }, story: { size: 'story', w: 1080, h: 1920 } };
+const SIZE = { w: 1200, h: 630 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const only = process.argv.slice(2);
 const articleDir = path.join(root, 'src/content/articles');
+// turn：這篇在全部文章（依 slug 排序）裡的位置，用來輪換寵物的站位；
+// 只畫其中幾篇時也照全部的順序算，同一篇每次畫出來才一樣
 const articles = fs
   .readdirSync(articleDir)
   .filter((f) => f.endsWith('.md'))
   .map((f) => ({ slug: f.replace(/\.md$/, ''), data: matter(fs.readFileSync(path.join(articleDir, f), 'utf-8')).data }))
-  .filter((a) => only.length === 0 || only.includes(a.slug))
-  .sort((a, b) => a.slug.localeCompare(b.slug));
+  .sort((a, b) => a.slug.localeCompare(b.slug))
+  .map((article, turn) => ({ ...article, turn }))
+  .filter((a) => only.length === 0 || only.includes(a.slug));
 if (articles.length === 0) throw new Error(`找不到文章：${only.join(', ')}`);
 
 const site = Object.fromEntries(
@@ -93,9 +94,8 @@ ws.addEventListener('message', (m) => {
 });
 
 const cardPage = pathToFileURL(path.join(root, 'scripts/share-card/card.html')).href;
-let turn = 0;
 try {
-  for (const { slug, data } of articles) {
+  for (const { slug, data, turn } of articles) {
     const folder = path.join(root, 'src/assets/articles', slug);
     const cover = fs.readdirSync(folder).find((f) => /^00\.(png|jpe?g|webp)$/.test(f));
     if (!cover) {
@@ -103,28 +103,23 @@ try {
       continue;
     }
     for (const locale of ['zh', 'en']) {
-      for (const [kind, { size, w, h }] of Object.entries(SIZES)) {
-        await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
-        await send('Page.navigate', { url: cardPage });
-        await sleep(500);
-        const props = {
-          size,
-          cover: pathToFileURL(path.join(folder, cover)).href,
-          meta: `${site[locale].categories[data.category]} · ${dateOf(data.published)}`,
-          title: text(data.title, locale),
-          site: `Noah Wen · ${site[locale].masthead}`,
-          url: `${SITE}/${locale}/blog/${slug}`,
-          turn,
-        };
-        await ev(`window.render(${JSON.stringify(props)})`);
-        await sleep(150);
-        const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88, clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
-        const out = path.join(folder, `${kind}-${locale}.jpg`);
-        fs.writeFileSync(out, Buffer.from(shot.data, 'base64'));
-        console.log(`✓ ${path.relative(root, out)}`);
-      }
+      await send('Emulation.setDeviceMetricsOverride', { width: SIZE.w, height: SIZE.h, deviceScaleFactor: 1, mobile: false });
+      await send('Page.navigate', { url: cardPage });
+      await sleep(500);
+      const props = {
+        cover: pathToFileURL(path.join(folder, cover)).href,
+        meta: `${site[locale].categories[data.category]} · ${dateOf(data.published)}`,
+        title: text(data.title, locale),
+        site: `Noah Wen · ${site[locale].masthead}`,
+        turn,
+      };
+      await ev(`window.render(${JSON.stringify(props)})`);
+      await sleep(150);
+      const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88, clip: { x: 0, y: 0, width: SIZE.w, height: SIZE.h, scale: 1 } });
+      const out = path.join(folder, `share-${locale}.jpg`);
+      fs.writeFileSync(out, Buffer.from(shot.data, 'base64'));
+      console.log(`✓ ${path.relative(root, out)}`);
     }
-    turn += 1;
   }
 } finally {
   ws.close();
