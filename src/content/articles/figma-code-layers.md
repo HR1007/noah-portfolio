@@ -5,6 +5,7 @@ title:
 category: tutorials
 published: 2026-12-04
 order: 1
+featured: true
 imageAlt:
   en: The word CODE inside a purple code layer selection while a cursor presses Play, next to a product card frame, with the words on the canvas below
   zh: CODE 這個字被紫色的 code layer 選取框框住，游標正按下 Play；旁邊是一張商品卡的 frame，下面寫著 on the canvas
