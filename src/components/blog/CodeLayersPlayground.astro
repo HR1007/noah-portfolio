@@ -122,7 +122,7 @@ const sticker = pixelPaths(cubo.normal);
       qty.textContent = String(state.quantity);
       toast.textContent = state.inCart ? (root.dataset.added ?? '').replace('{n}', String(state.inCart)) : '';
       if (code) {
-        code.textContent = `{ liked: ${state.liked}, quantity: ${state.quantity}, inCart: ${state.inCart} }`;
+        code.textContent = `{\n  liked: ${state.liked},\n  quantity: ${state.quantity},\n  inCart: ${state.inCart}\n}`;
       }
     };
 
