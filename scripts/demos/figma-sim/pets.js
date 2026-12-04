@@ -435,6 +435,9 @@
 
   let down = null;
   window.pets = {
+    /* 點陣資料與配色也開放出來：文章分享圖（scripts/share-card/card.html）用同一批角色，畫面才一致 */
+    sprites: SPRITES,
+    palettes: Object.fromEntries(Object.keys(PAL).map((kind) => [kind, { ...BASE, ...PAL[kind] }])),
     start(options = {}) {
       main = options.main ?? main;
       document.head.append(style);

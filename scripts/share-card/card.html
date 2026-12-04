@@ -1,0 +1,167 @@
+<!doctype html>
+<!--
+  文章分享圖的版面（給 scripts/make-share-cards.mjs 用 headless Chrome 截圖，不會出現在網站上）。
+  卡牌：上面是文章主圖、下面是分類・日期與標題，微微傾斜、帶陰影，四周站著像素寵物。
+  腳本會呼叫 window.render({ size, cover, meta, title, site, url, turn })，畫完回傳 true。
+    size  'og'（1200 × 630，連結預覽）或 'story'（1080 × 1920，IG 限時動態）
+    turn  第幾篇文章，用來輪換四隻寵物的位置，每篇的圖才不會一模一樣
+-->
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Inter Card';
+        src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { overflow: hidden; }
+      body {
+        position: relative;
+        font-family: 'Inter Card', 'PingFang TC', 'Noto Sans TC', sans-serif;
+        color: #2a2540;
+        background-color: var(--bg, #ffe58a);
+        background-image:
+          linear-gradient(rgba(42, 37, 64, 0.07) 2px, transparent 2px),
+          linear-gradient(90deg, rgba(42, 37, 64, 0.07) 2px, transparent 2px);
+        background-size: 40px 40px;
+      }
+      .card {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 30px;
+        background: #fff;
+        box-shadow: 0 34px 60px rgba(42, 37, 64, 0.28), 0 8px 18px rgba(42, 37, 64, 0.14);
+      }
+      .card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+      .text { display: grid; gap: 0.4em; }
+      .meta { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(42, 37, 64, 0.55); }
+      .title { font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+      .site { margin-top: 0.3em; font-weight: 700; color: rgba(42, 37, 64, 0.7); }
+      .url { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; color: rgba(42, 37, 64, 0.6); }
+      .pet {
+        position: absolute;
+        z-index: 5;
+        filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+          drop-shadow(0 12px 14px rgba(42, 37, 64, 0.25));
+      }
+    </style>
+    <script src="../demos/figma-sim/pets.js"></script>
+  </head>
+  <body>
+    <div class="card" id="card">
+      <img id="cover" alt="" />
+      <div class="text" id="text">
+        <p class="meta" id="meta"></p>
+        <p class="title" id="title"></p>
+        <p class="site" id="site"></p>
+      </div>
+    </div>
+    <p class="url" id="url"></p>
+    <script>
+      const SIZES = {
+        og: {
+          w: 1200, h: 630, card: { left: 360, width: 480 }, pad: '22px 28px 26px', title: 30, small: 17, maxCard: 600,
+          // [x, y, 對齊哪一邊, 最寬幾 px, 一格幾 px]：卡片左邊的寵物靠右對齊、右邊的靠左對齊，再寬也不會壓到卡片
+          spots: [[320, 80, 'right', 220, 9], [880, 40, 'left', 220, 9], [320, 360, 'right', 220, 12], [880, 390, 'left', 220, 11]],
+        },
+        story: {
+          w: 1080, h: 1920, card: { left: 110, width: 860 }, pad: '40px 48px 48px', title: 54, small: 28, maxCard: 1300,
+          spots: [[80, 160, 'left', 320, 13], [1000, 180, 'right', 320, 14], [80, 1520, 'left', 320, 17], [1000, 1540, 'right', 320, 16]],
+        },
+      };
+      const CAST = [['stacky', 'idle'], ['clicky', 'idle'], ['cubo', 'happy'], ['compo', 'happy']];
+
+      // 點陣 → SVG，每個顏色一條 path（跟示範影片的寵物同一份資料）
+      function petSvg(kind, frame, cell) {
+        const rows = window.pets.sprites[kind][frame];
+        const pal = window.pets.palettes[kind];
+        const paths = {};
+        rows.forEach((row, y) => [...row].forEach((ch, x) => {
+          if (ch !== '.') (paths[ch] ??= []).push(`M${x} ${y}h1v1h-1z`);
+        }));
+        const d = Object.entries(paths).map(([ch, p]) => `<path fill="${pal[ch]}" d="${p.join('')}"/>`).join('');
+        return `<svg width="${rows[0].length * cell}" height="${rows.length * cell}" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${d}</svg>`;
+      }
+
+      // 底色：取主圖左上角一小塊的平均色，保留色相、換成淡淡的粉彩；主圖是深色或灰色時改用淡紫
+      function tintFrom(img) {
+        const c = document.createElement('canvas');
+        c.width = 24; c.height = 24;
+        const g = c.getContext('2d');
+        g.drawImage(img, 0, 0, img.naturalWidth * 0.06, img.naturalHeight * 0.06, 0, 0, 24, 24);
+        const px = g.getImageData(0, 0, 24, 24).data;
+        let r = 0, gr = 0, b = 0;
+        for (let i = 0; i < px.length; i += 4) { r += px[i]; gr += px[i + 1]; b += px[i + 2]; }
+        const n = px.length / 4;
+        [r, gr, b] = [r / n / 255, gr / n / 255, b / n / 255];
+        const max = Math.max(r, gr, b), min = Math.min(r, gr, b), l = (max + min) / 2;
+        const s = max === min ? 0 : (max - min) / (1 - Math.abs(2 * l - 1));
+        let h = 0;
+        if (max !== min) {
+          if (max === r) h = ((gr - b) / (max - min)) % 6;
+          else if (max === gr) h = (b - r) / (max - min) + 2;
+          else h = (r - gr) / (max - min) + 4;
+          h *= 60;
+          if (h < 0) h += 360;
+        }
+        if (s < 0.25 || l < 0.25) return 'hsl(255 60% 86%)';
+        return `hsl(${Math.round(h)} ${Math.round(Math.min(90, Math.max(55, s * 100)))}% 84%)`;
+      }
+
+      window.render = async ({ size, cover, meta, title, site, url, turn = 0 }) => {
+        const s = SIZES[size];
+        document.documentElement.style.cssText = `width:${s.w}px;height:${s.h}px`;
+        document.body.style.cssText = `width:${s.w}px;height:${s.h}px`;
+        const img = document.getElementById('cover');
+        img.src = cover;
+        await img.decode();
+        document.body.style.setProperty('--bg', tintFrom(img));
+
+        document.getElementById('meta').textContent = meta;
+        document.getElementById('title').textContent = title;
+        document.getElementById('site').textContent = site;
+        const text = document.getElementById('text');
+        text.style.padding = s.pad;
+        for (const el of [document.getElementById('meta'), document.getElementById('site')]) el.style.fontSize = `${s.small}px`;
+
+        const card = document.getElementById('card');
+        card.style.left = `${s.card.left}px`;
+        card.style.width = `${s.card.width}px`;
+        // 標題太長、卡片放不下時，一級一級縮小字級
+        const titleEl = document.getElementById('title');
+        let fs = s.title;
+        titleEl.style.fontSize = `${fs}px`;
+        await document.fonts.ready;
+        while (card.offsetHeight > s.maxCard && fs > s.title * 0.7) {
+          fs -= 1;
+          titleEl.style.fontSize = `${fs}px`;
+        }
+        // 卡片垂直置中（限時動態稍微往上，下面留給網址），再轉一點角度
+        const top = size === 'og' ? (s.h - card.offsetHeight) / 2 : (s.h - card.offsetHeight) / 2 - 60;
+        card.style.top = `${Math.round(top)}px`;
+        card.style.transform = 'rotate(-2deg)';
+
+        const urlEl = document.getElementById('url');
+        urlEl.textContent = size === 'story' ? url : '';
+        urlEl.style.fontSize = `${s.small - 4}px`;
+        urlEl.style.bottom = '56px';
+
+        document.querySelectorAll('.pet').forEach((p) => p.remove());
+        s.spots.forEach(([x, topPx, anchor, maxW, cell], i) => {
+          const [kind, frame] = CAST[(i + turn) % CAST.length];
+          const cols = window.pets.sprites[kind][frame][0].length;
+          const size = Math.min(cell, Math.floor(maxW / cols));
+          const pet = document.createElement('div');
+          pet.className = 'pet';
+          pet.innerHTML = petSvg(kind, frame, size);
+          pet.style.left = `${anchor === 'right' ? x - cols * size : x}px`;
+          pet.style.top = `${topPx}px`;
+          document.body.append(pet);
+        });
+        return true;
+      };
+    </script>
+  </body>
+</html>
