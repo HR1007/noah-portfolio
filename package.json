@@ -19,7 +19,8 @@
     "test:ui": "node scripts/test-ui.mjs",
     "demo:record": "node scripts/record-demo.mjs",
     "demo:edit": "node scripts/edit-demo.mjs",
-    "share-cards": "node scripts/make-share-cards.mjs"
+    "share-cards": "node scripts/make-share-cards.mjs",
+    "figures": "node scripts/make-figures.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
