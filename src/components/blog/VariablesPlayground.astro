@@ -16,7 +16,7 @@
   沒有 JS 時方方照樣顯示（平常的臉），按鈕按了沒有反應。
 */
 import PlaygroundFrame from './PlaygroundFrame.astro';
-import { cubo, pixelColors, type CuboMood, type PixelColor } from '../../lib/pixel-pets';
+import { cubo, pixelPaths, type CuboMood } from '../../lib/pixel-pets';
 
 interface Props {
   labels: Record<string, string>;
@@ -27,19 +27,7 @@ const [normal, happy, hungry] = labels.moods.split(',');
 const moodNames: Record<CuboMood, string> = { normal, happy, hungry };
 const { varFull: full, varFun: fun, varMood: mood } = labels;
 
-// 點陣 → 每個顏色一條 path；顏色寫成 CSS 變數，跟著 tokens.css
-const faces = (Object.keys(cubo) as CuboMood[]).map((key) => {
-  const paths: Partial<Record<PixelColor, string[]>> = {};
-  cubo[key].forEach((row, y) =>
-    [...row].forEach((ch, x) => {
-      if (ch !== '.') (paths[ch as PixelColor] ??= []).push(`M${x} ${y}h1v1h-1z`);
-    })
-  );
-  return {
-    key,
-    paths: Object.entries(paths).map(([ch, d]) => ({ fill: `fill: var(${pixelColors[ch as PixelColor]})`, d: d!.join('') })),
-  };
-});
+const faces = (Object.keys(cubo) as CuboMood[]).map((key) => ({ key, paths: pixelPaths(cubo[key]) }));
 
 /* 兩顆按鈕的動作；branch 用來標「剛剛跑了哪一段」 */
 const lines = [

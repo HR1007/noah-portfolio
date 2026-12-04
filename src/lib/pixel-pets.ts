@@ -76,3 +76,20 @@ export const cubo = {
 };
 
 export type CuboMood = keyof typeof cubo;
+
+/*
+  點陣 → SVG：每個顏色一條 path，每格是一個 1 × 1 的方塊（viewBox 用格數，放多大都銳利）。
+  fill 寫成 tokens.css 的 CSS 變數，給 <path style={fill}> 用。
+*/
+export function pixelPaths(rows: string[]): { fill: string; d: string }[] {
+  const paths: Partial<Record<PixelColor, string[]>> = {};
+  rows.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch !== '.') (paths[ch as PixelColor] ??= []).push(`M${x} ${y}h1v1h-1z`);
+    })
+  );
+  return Object.entries(paths).map(([ch, d]) => ({
+    fill: `fill: var(${pixelColors[ch as PixelColor]})`,
+    d: (d ?? []).join(''),
+  }));
+}
