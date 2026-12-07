@@ -53,11 +53,13 @@ const title = splitTitle(t(data.title, locale));
 </article>
 
 <style>
+  /* 整張卡片當 container：kicker 的字級用 cqi 跟著卡片（也就是主圖）的寬度算 */
   .article-card__link {
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
     color: inherit;
+    container-type: inline-size;
   }
 
   /* 分類・日期・觀看次數：小字大寫、中間用圓點隔開；觀看次數還沒載入時整個隱藏，連圓點一起 */
@@ -99,6 +101,23 @@ const title = splitTitle(t(data.title, locale));
   /* 標題在冒號後換行（見 lib/i18n.ts 的 splitTitle），兩段各自平衡斷行 */
   .article-card__title > span {
     display: block;
+  }
+
+  /*
+    kicker（標題冒號前那段）跟主圖一樣寬：排成一行，字級 = 卡片寬度 ÷ 這段字以 em 計的寬度。
+    --kicker-em 由下面的 script 量好寫進來；還沒量到（或 JS 沒跑）時這條整個無效，
+    字級沿用標題，跟原本一樣平衡斷行。
+
+    撐滿後比內文字級還小的（太長的 kicker，英文比較常遇到）不硬撐，退回標題字級照原本斷行：
+    撐滿字級低於下限時，min(1em, (下限 − 撐滿字級) × 1000) 等於 1em（標題字級，比撐滿字級大）；
+    不低於下限時它是負數，max() 就取撐滿字級。乘 1000 只是讓切換夠陡，不是設計數值。
+
+    撐滿字級多乘 0.999：量到的寬度跟實際排版可能差在小數點後幾位，剛好等寬時最後一個字
+    會被擠到下一行；少 0.1% 就不會，而主圖再寬也只差不到一個像素。
+  */
+  .article-card__kicker {
+    --kicker-fit: calc(100cqi / var(--kicker-em) * 0.999);
+    font-size: max(var(--kicker-fit), min(1em, (var(--font-size-body) - var(--kicker-fit)) * 1000));
   }
 
   /*
@@ -152,3 +171,33 @@ const title = splitTitle(t(data.title, locale));
     }
   }
 </style>
+
+<script>
+  /*
+    kicker 要跟主圖一樣寬，得先知道這段字排成一行有多寬，而 CSS 量不到文字寬度，所以用 JS 量。
+    寬度 ÷ 當下的字級 = 以 em 計的寬度，跟字級無關：寫進 --kicker-em 一次就好，
+    之後視窗縮放、斷點切換的字級都交給 CSS 的 cqi 算，不必監聽 resize。
+    不在建置時算：瀏覽器之間中英混排的間距不同，估出來會差幾個像素，邊緣就對不齊。
+
+    量法：在 kicker 裡放一個看不見、不換行的絕對定位副本（字型跟 kicker 完全一樣），讀它的寬度。
+    先全部放好再一起讀、一起拿掉，只觸發一次排版。
+    網頁字型（Inter）載入完再量一次：載入前量到的是替代字型的寬度。
+    卡片在捲動進場前是隱藏的，量完字級改變發生在看不見的時候。
+  */
+  const measure = () => {
+    const kickers = [...document.querySelectorAll<HTMLElement>('.article-card__kicker')];
+    const probes = kickers.map((kicker) => {
+      const probe = document.createElement('span');
+      probe.textContent = kicker.textContent;
+      probe.style.cssText = 'position: absolute; visibility: hidden; white-space: nowrap;';
+      kicker.append(probe);
+      return probe;
+    });
+    const ems = probes.map((probe) => probe.getBoundingClientRect().width / parseFloat(getComputedStyle(probe).fontSize));
+    probes.forEach((probe) => probe.remove());
+    kickers.forEach((kicker, i) => kicker.style.setProperty('--kicker-em', String(ems[i])));
+  };
+
+  measure();
+  document.fonts.ready.then(measure);
+</script>
