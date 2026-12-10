@@ -74,6 +74,7 @@ const heroImage = getPortfolioImage('hero');
           <PortfolioCard
             title={t(project.data.title, locale)}
             summary={t(project.data.summary, locale)}
+            category={categories[project.data.category]}
             ctaLabel={t(project.data.ctaLabel, locale)}
             href={`/${locale}/projects/${project.id}`}
             image={getProjectImages(project.id)[0]}
