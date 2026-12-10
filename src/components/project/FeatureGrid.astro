@@ -101,11 +101,17 @@ const columnCount = Math.min(Math.max(columns.length, 1), 4);
     gap: var(--sp-2);
   }
 
+  /*
+    text-wrap: pretty：三欄時每欄只有二十來個字寬，中文圖說常在最後一行
+    只剩「字。」一個字加句號，看起來像沒排好。pretty 讓瀏覽器重新分配
+    最後幾行，避免孤字；不支援的瀏覽器照舊換行，沒有副作用。
+  */
   .feature-grid__column-body {
     max-width: var(--prose-width);
     font-size: var(--font-size-body);
     line-height: 1.7;
     color: var(--color-muted);
+    text-wrap: pretty;
   }
 
   /* 四欄只在桌機寬度並排；平板寬度每欄只剩一百多 px，圖說會擠成一字一行，改成 2×2 */
