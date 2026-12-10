@@ -1,0 +1,654 @@
+---
+title:
+  en: New Formosa Sport on Instagram — Brand Application & Social Visual System
+  zh: 新寶島 IG──品牌應用與社群視覺系統
+eyebrow:
+  en: BRAND DESIGN
+  zh: 品牌設計
+order: 0
+summary:
+  en: >-
+    A rebuilt Instagram account for New Formosa Sport, a long-established
+    sporting goods shop in Tainan. Brand colours, cover templates and a fixed
+    way of writing captions add up to a social visual system where a new post
+    only needs new words and a new photo.
+  zh: 替台南老字號運動用品店新寶島重新經營 IG。從品牌色、封面模板到文案寫法，整理成一套社群視覺系統，之後每次發文只要換字、換照片。
+hero:
+  subtitle:
+    en: An Instagram account that looks like New Formosa Sport at a glance
+    zh: 一眼就看得出是新寶島的 IG 帳號
+  ctaLabel:
+    en: See it on Instagram
+    zh: 到 IG 看看
+  ctaHref: 'https://www.instagram.com/newformosa1/'
+sections:
+  - type: textSection
+    eyebrow:
+      en: ORIGIN & CHALLENGE
+      zh: 起點與挑戰
+    heading:
+      en: The old account stopped in 2020
+      zh: 舊帳號停在 2020 年
+    paragraphs:
+      - en: >-
+          New Formosa Sport's old Instagram account, nf_2600560, has 180 posts,
+          and the latest one is from November 2020. Almost all of them are
+          product shots taken from the Nike and adidas websites. Any shop could
+          have posted the same pictures, so nothing in the feed says New
+          Formosa, and the pickleball the shop now focuses on is nowhere to be
+          seen.
+        zh: 新寶島的 IG 舊帳號 nf_2600560 有 180 則貼文，最新一則停在 2020 年 11 月，內容幾乎都是 Nike、adidas 官網的商品圖。這些圖換成哪家店發都一樣，看不出是新寶島，也看不到店裡現在主打的匹克球。
+      - en: >-
+          Today the shop focuses on pickleball and lets customers try paddles in
+          store, but none of that showed up online. So I started a new account,
+          newformosa1, which is also part of my current job. It had two goals:
+          the grid should say New Formosa at a glance, and every future post
+          should only need new words and a new photo instead of a design from
+          scratch.
+        zh: 現在店裡主打匹克球，現場也提供試打，但線上完全看不到這些。於是我開了新帳號 newformosa1，這也是我目前工作的一部分。目標有兩個：九宮格一眼就看得出是 NF；之後每次發文只要換字、換照片，不必每張都從頭設計。
+  - type: textSection
+    eyebrow:
+      en: OVERVIEW
+      zh: 概要
+    heading:
+      en: An Instagram system the shop can keep posting with
+      zh: 一套店裡自己就能一直發下去的 IG 系統
+    paragraphs:
+      - en: >-
+          New Formosa Sport is in Rende, Tainan. Its Facebook page has been
+          running for years, while the new Instagram account has only just
+          started. What I built is a system the shop can keep posting with on
+          its own: cover templates, highlight covers, seasonal avatars, and 12
+          posts and Reels, each with a caption ready to paste.
+        zh: 新寶島運動廣場在台南仁德，FB 粉專經營多年，IG 新帳號才剛起步。這次做的是一套店裡自己就能持續發文的系統：封面模板、精選動態封面、節慶頭像，以及 12 則附完整文案的貼文與 Reels。
+      - en: >-
+          Client: New Formosa Sport (pickleball shop, Rende, Tainan) · Scope:
+          Instagram visual identity, templates and content · Tools: Figma and an
+          HTML cover generator · Year: 2026
+        zh: 客戶：新寶島運動廣場（台南仁德・匹克球專賣）・範圍：IG 品牌視覺、模板與內容・工具：Figma、HTML 封面產生器・年份：2026
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Cover templates
+          zh: 封面模板
+        body:
+          en: >-
+            Red or white backgrounds in 4:5, 1:1 and 9:16, available both as a
+            Figma component and as a web generator.
+          zh: 紅、白兩種底色，4:5、1:1、9:16 三種比例，Figma 元件和網頁產生器各一套。
+        ratio: 1/1
+        alt:
+          en: Three cover templates side by side, red 4:5, white 4:5 and white 9:16
+          zh: 三張封面模板並排：紅底 4:5、白底 4:5、白底 9:16
+      - heading:
+          en: Highlight covers
+          zh: 精選動態封面
+        body:
+          en: Nine icons in red and white, 18 covers in total.
+          zh: 9 個圖示，紅白兩色各一套，共 18 個。
+        ratio: 1/1
+        alt:
+          en: Nine round red highlight covers with white line icons
+          zh: 九個紅底白色線條圖示的圓形精選動態封面
+      - heading:
+          en: Seasonal avatars
+          zh: 節慶頭像
+        body:
+          en: The regular avatar plus Christmas and New Year versions.
+          zh: 原本、聖誕節、新年三款。
+        ratio: 1/1
+        alt:
+          en: Three round avatars, regular, Christmas and New Year
+          zh: 三個圓形頭像：原本、聖誕節、新年
+      - heading:
+          en: Posts and Reels
+          zh: 貼文與 Reels
+        body:
+          en: 12 in total, each with a caption ready to paste.
+          zh: 共 12 則，每則都附可以直接貼上的文案。
+        ratio: 1/1
+        alt:
+          en: Four product posts shot in store on black
+          zh: 四則黑底實拍的商品貼文
+  - type: featureGrid
+    eyebrow:
+      en: BEFORE & AFTER
+      zh: 改版前後
+    heading:
+      en: 'Profile: say "pickleball shop" first'
+      zh: 主頁：先講清楚是匹克球專賣店
+    columns:
+      - heading:
+          en: Before · nf_2600560
+          zh: 改版前・nf_2600560
+        body:
+          en: >-
+            The opening hours say 11:00–22:00 every day and the location tag
+            points to Beimen Road, neither of which matches the shop today. There
+            are only two highlights, both covered with product photos, and their
+            names are cut off.
+          zh: 營業時間寫週一到週日 11:00–22:00，地點標籤是北門路，都和現在的門市對不上。精選動態只有 2 個，用商品照當封面，名稱還被截斷。
+        ratio: 1080/1200
+        alt:
+          en: Profile header of the old account nf_2600560
+          zh: 舊帳號 nf_2600560 的主頁
+      - heading:
+          en: After · newformosa1
+          zh: 改版後・newformosa1
+        body:
+          en: >-
+            The bio opens with the slogan, then says pickleball shop in Tainan,
+            followed by the brands and services. The location now points to the
+            shop on Min'an Road in Rende. The red icon covers for the highlights
+            are ready but not published yet.
+          zh: 簡介第一行是「運動讓我超越自己」，接著寫台南匹克球專賣店、品牌和服務項目，地點改成仁德民安路門市。精選動態的紅底圖示封面已經做好，還沒上架。
+        ratio: 1080/1200
+        alt:
+          en: Profile header of the new account newformosa1
+          zh: 新帳號 newformosa1 的主頁
+  - type: featureGrid
+    heading:
+      en: 'Grid: tell which shop it is at a glance'
+      zh: 九宮格：一眼看出是哪家店
+    columns:
+      - heading:
+          en: Before · nf_2600560
+          zh: 改版前・nf_2600560
+        body:
+          en: >-
+            The recent posts are all product images from the Nike, adidas and
+            Under Armour websites. Any shop could have posted them, and neither
+            the shop's name nor pickleball appears anywhere.
+          zh: 最近的貼文都是 Nike、adidas、UA 官網的商品圖，換成別家店發也一樣，看不到店名，也看不到匹克球。
+        ratio: 1080/1200
+        alt:
+          en: Post grid of the old account, filled with product images from brand websites
+          zh: 舊帳號的九宮格，都是品牌官網的商品圖
+      - heading:
+          en: After · newformosa1
+          zh: 改版後・newformosa1
+        body:
+          en: >-
+            Red brand posts are pinned at the top, and every product is shot in
+            store on black with an NF stand beside it. Further down are white
+            covers for new Reels and red event posts, so the whole grid uses only
+            red, white and black backgrounds.
+          zh: 紅底品牌貼文置頂，商品一律黑底實拍，旁邊放 NF 立牌。往下還有白底的新品 Reels 封面和紅底活動貼文，整個九宮格只用紅、白、黑三種底。
+        ratio: 1080/1200
+        alt:
+          en: Post grid of the new account, with red brand posts and black product photos
+          zh: 新帳號的九宮格，紅底品牌貼文和黑底商品實拍
+  - type: featureGrid
+    heading:
+      en: 'Posts: captions follow five fixed parts'
+      zh: 單篇貼文：文案有固定的五段
+    columns:
+      - heading:
+          en: Before · nf_2600560
+          zh: 改版前・nf_2600560
+        body:
+          en: >-
+            Each line starts with a "#" used as a bullet point, which turns
+            words like "model" and "price" into hashtags nobody searches for.
+            The image credit says "Nike website", and there is no shop name,
+            address or phone number.
+          zh: >-
+            每行開頭的「#」被當成項目符號，變成 #型號、#定價 這種沒人會搜的標籤。圖片來源寫「NIKE 官網」，沒有店名、地址和電話。
+        ratio: 1080/1200
+        alt:
+          en: A post from the old account with a Nike product image
+          zh: 舊帳號的一則貼文，Nike 官網商品圖
+      - heading:
+          en: After · newformosa1
+          zh: 改版後・newformosa1
+        body:
+          en: >-
+            Every caption has five parts: opening line, product, suggested
+            price, shop information and hashtags. The hashtags always start with
+            #台南新寶島運動廣場 and #運動讓我超越自己. Prices are shown as xxx
+            here.
+          zh: >-
+            文案分成五段：開場、商品、建議售價、門市資訊、hashtag。hashtag 固定以 #台南新寶島運動廣場 #運動讓我超越自己 開頭。這裡的價格以 xxx 代替。
+        ratio: 1080/1200
+        alt:
+          en: A post from the new account with an in-store photo of a backpack, paddle cover and balls
+          zh: 新帳號的一則貼文，黑底實拍後背包、球拍套和球
+  - type: textSection
+    eyebrow:
+      en: BRAND BASICS
+      zh: 品牌基礎
+    heading:
+      en: Red and white carry the whole account
+      zh: 紅白兩色撐起整個帳號
+    paragraphs:
+      - en: >-
+          I kept the shop's existing NF logo and its slogan 運動讓我超越自己
+          ("Sport makes me surpass myself") rather than designing new ones. The
+          palette is just red and white with dark text, so every cover reads as
+          NF at a glance.
+        zh: 沿用店家原本的 NF 標誌和「運動讓我超越自己」標語，不另外設計新標誌。顏色只用紅、白兩色加深色字，每張封面一眼就認得出是 NF。
+  - type: featureGrid
+    columns:
+      - heading:
+          en: NF mark
+          zh: NF 標誌
+        body:
+          en: The NF icon in the middle of the highlight covers.
+          zh: 精選動態封面中間的 NF 圖示。
+        ratio: 1/1
+        alt:
+          en: The NF mark in red on white and in white on red
+          zh: NF 標誌，白底紅色和紅底白色兩種配色
+      - heading:
+          en: Mark with name
+          zh: 標誌＋英文
+        body:
+          en: The logo at the bottom of every cover, and the avatar.
+          zh: 每張封面底部的 logo，也是頭像。
+        ratio: 1/1
+        alt:
+          en: The NF mark above NEW FORMOSA SPORT, in red on white and in white on red
+          zh: NF 標誌加 NEW FORMOSA SPORT，白底紅色和紅底白色兩種配色
+      - heading:
+          en: Slogan
+          zh: 標語版
+        body:
+          en: A banner version with the slogan 運動讓我超越自己.
+          zh: 「運動讓我超越自己」的橫幅版本。
+        ratio: 1/1
+        alt:
+          en: The slogan lockup in red on white and in white on red
+          zh: 標語版標誌，白底紅色和紅底白色兩種配色
+      - heading:
+          en: Full name, horizontal
+          zh: 橫式全名
+        body:
+          en: For long, narrow layouts and signs.
+          zh: 長條版面和招牌用。
+        ratio: 1/1
+        alt:
+          en: The horizontal lockup with the full shop name, in red on white and in white on red
+          zh: 橫式全名標誌，白底紅色和紅底白色兩種配色
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Colour
+          zh: 色彩
+        body:
+          en: >-
+            Formosa Red is the main colour, used for cover backgrounds, tags and
+            dividers. White is the other background and the text colour on red.
+            Ink is for titles on white covers and Gray for subtitles. Gold and
+            holly green only appear as accents on the New Year and Christmas
+            avatars.
+          zh: 主色 Formosa Red 用在封面底色、標籤和分隔線；白色是另一種底色，也是紅底上的字。Ink 是白底封面的標題，Gray 是副標題。金色和冬青綠只在新年、聖誕頭像當點綴。
+        ratio: 3/2
+        alt:
+          en: Six colour swatches with names and hex values
+          zh: 六個色票，附名稱和色碼
+      - heading:
+          en: Typeface
+          zh: 字型
+        body:
+          en: >-
+            Everything is set in Noto Sans TC, with three weights for hierarchy:
+            Black for titles, Bold with wide tracking for tags, and Medium for
+            subtitles. Sizes are for a cover 1080 px wide.
+          zh: 全部用 Noto Sans TC（思源黑體），用三種字重分出層級：標題 Black、標籤 Bold 加寬字距、副標題 Medium。尺寸以 1080 px 寬的封面為準。
+        ratio: 3/2
+        alt:
+          en: Type specimen of the title, tag and subtitle styles in Noto Sans TC
+          zh: Noto Sans TC 的標題、標籤、副標題三種字級範例
+  - type: featureSplit
+    eyebrow:
+      en: COVER TEMPLATES
+      zh: 封面模板
+    heading:
+      en: 'One layout, two colours, three ratios: change the words and post'
+      zh: 一套版型：紅白兩色、三種比例，改字就能發
+    body:
+      en: >-
+        The text block is centred as a unit at 44% of the cover's height and the
+        logo is pinned to the bottom, so both follow the canvas when it changes
+        to 1:1 or 9:16. The bottom logo is always the mark-with-name version.
+      zh: 封面的文字區塊整體置中在畫面 44% 的高度，標誌固定在底部，改成 1:1 或 9:16 時一起跟著走。底部標誌統一用「標誌＋英文」版本。
+    imagePosition: right
+    ratio: 5/4
+    alt:
+      en: A red 4:5 cover annotated with the tag, title, divider, subtitle and logo specs
+      zh: 紅底 4:5 封面，標出標籤、標題、分隔線、副標題和 logo 的規格
+  - type: featureGrid
+    columns:
+      - heading:
+          en: 4:5 on white
+          zh: 4:5 白底
+        body:
+          en: Brand posts.
+          zh: 品牌貼文。
+        ratio: 1/1
+        alt:
+          en: A white 4:5 brand post cover
+          zh: 白底 4:5 品牌貼文封面
+      - heading:
+          en: 1:1 on red
+          zh: 1:1 紅底
+        body:
+          en: Tutorials.
+          zh: 教學。
+        ratio: 1/1
+        alt:
+          en: A red 1:1 tutorial cover
+          zh: 紅底 1:1 教學封面
+      - heading:
+          en: 9:16 on red
+          zh: 9:16 紅底
+        body:
+          en: Events.
+          zh: 活動。
+        ratio: 1/1
+        alt:
+          en: A red 9:16 event cover
+          zh: 紅底 9:16 活動封面
+      - heading:
+          en: 9:16 on white
+          zh: 9:16 白底
+        body:
+          en: Reels for new HEAD paddles.
+          zh: HEAD 新品 Reels。
+        ratio: 1/1
+        alt:
+          en: A white 9:16 Reels cover for the HEAD TRIFLEX GRAVITY paddle
+          zh: 白底 9:16 Reels 封面，HEAD TRIFLEX GRAVITY
+  - type: featureGrid
+    columns:
+      - heading:
+          en: 'A · Figma component'
+          zh: A｜Figma 元件「NF 封面」
+        body:
+          en: >-
+            Red and white variants built with auto layout. Edit the tag, title
+            and subtitle directly; resize to 1:1 or 9:16 and the content
+            re-centres itself.
+          zh: 紅底、白底兩個變體，用 auto layout 排好。直接改標籤、標題、副標題，拉成 1:1 或 9:16 時內容會自動置中。
+        ratio: 3/2
+        alt:
+          en: The NF cover component set in Figma with three example instances
+          zh: Figma 裡的「NF 封面」元件組和三個範例實例
+      - heading:
+          en: 'B · Web cover generator'
+          zh: B｜網頁封面產生器
+        body:
+          en: >-
+            Staff don't need Figma: pick a size, background and category, type
+            the title and download a PNG made to the same spec as the Figma
+            component.
+          zh: 店員不用開 Figma：選尺寸、底色、分類，輸入標題就能下載 PNG，規格跟 Figma 元件一樣。
+        ratio: 3/2
+        alt:
+          en: The web cover generator with its options on the left and a red cover preview on the right
+          zh: 網頁封面產生器，左邊是選項，右邊是紅底封面預覽
+  - type: textSection
+    eyebrow:
+      en: SEASONAL AVATARS
+      zh: 節慶頭像
+    heading:
+      en: Keep the avatar, add a little for the season
+      zh: 原本的頭像不動，只加一點節慶裝飾
+    paragraphs:
+      - en: >-
+          The avatar is 1080 × 1080 and Instagram crops it to a circle. The
+          decorations stay inside the circle, in the empty space around the
+          logo, so it still reads as NF at the size Instagram shows it. The
+          small circle in each image is a scaled-down preview.
+        zh: 頭像是 1080×1080，上傳 IG 會被裁成圓形。裝飾都放在圓形範圍內、標誌周圍的空白處，縮到 IG 上的大小也還認得出是 NF。每張圖右下角的小圓是縮小後的樣子。
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Regular
+          zh: 原本
+        body:
+          en: 'The current avatar: the red NF mark with NEW FORMOSA SPORT on white.'
+          zh: 目前的 IG 頭像：白底，紅色 NF 加 NEW FORMOSA SPORT。
+        ratio: 1/1
+        alt:
+          en: The regular round avatar with the red NF logo on white
+          zh: 原本的圓形頭像，白底紅色 NF 標誌
+      - heading:
+          en: Christmas
+          zh: 聖誕節
+        body:
+          en: A Santa hat on the N, a few pale grey snowflakes and a sprig of holly.
+          zh: N 戴一頂聖誕帽，旁邊幾片淡灰雪花和一小枝冬青。
+        ratio: 1/1
+        alt:
+          en: The Christmas avatar with a Santa hat, snowflakes and holly
+          zh: 聖誕節頭像，聖誕帽、雪花和冬青
+      - heading:
+          en: New Year
+          zh: 新年
+        body:
+          en: >-
+            Two small gold and red fireworks above, plus a few sparkles. There is
+            no year on it, so it works for both New Year's Day and Lunar New
+            Year.
+          zh: 上方兩朵金、紅小煙火，加幾顆閃光；不放年份，元旦和春節都能用。
+        ratio: 1/1
+        alt:
+          en: The New Year avatar with gold and red fireworks
+          zh: 新年頭像，金色和紅色的小煙火
+  - type: textSection
+    eyebrow:
+      en: IG FLOW
+      zh: 瀏覽動線
+    heading:
+      en: From the profile to posts and Reels in one path
+      zh: 從主頁到貼文與 Reels：客人一條路看完
+    paragraphs:
+      - en: >-
+          Four screens form the main path, with two branches into Reels. These
+          are screenshots from an Instagram layout demo, with prices shown as
+          xxx.
+        zh: 四個畫面串成主線，另外兩條分支進 Reels。這些畫面是 IG 版面 demo 的截圖，價格以 xxx 代替。
+  - type: featureGrid
+    columns:
+      - heading:
+          en: 01 Profile
+          zh: 01 主頁
+        body:
+          en: Opening the account shows the shop details and categories first.
+          zh: 打開帳號，先看到門市資訊和分類。
+        ratio: 540/966
+        alt:
+          en: The profile screen with the bio and highlight covers
+          zh: 主頁畫面，簡介和精選動態
+      - heading:
+          en: 02 Grid
+          zh: 02 九宮格
+        body:
+          en: The brand post is pinned and the Reels run diagonally. Scroll and tap any tile.
+          zh: 品牌貼文置頂，Reels 排成斜線；往下滑，點任一格。
+        ratio: 540/966
+        alt:
+          en: The post grid with the pinned red brand post and white Reels covers
+          zh: 九宮格畫面，紅底品牌貼文置頂和白底 Reels 封面
+      - heading:
+          en: 03 Post
+          zh: 03 單篇貼文
+        body:
+          en: The photo and the first two lines of the caption. Tap "more" to expand.
+          zh: 圖片加前兩行文案，點「更多」展開。
+        ratio: 540/966
+        alt:
+          en: A single post showing the photo and the first lines of the caption
+          zh: 單篇貼文畫面，圖片和前兩行文案
+      - heading:
+          en: 04 Full caption
+          zh: 04 完整文案
+        body:
+          en: >-
+            Price, address and phone number in one place. Next step: call, or
+            come in and try a paddle.
+          zh: 售價、地址、電話一次看到，接著就是來電或到店試打。
+        ratio: 540/966
+        alt:
+          en: The expanded caption with the price, address and phone number
+          zh: 展開後的完整文案，有售價、地址和電話
+  - type: featureGrid
+    columns:
+      - heading:
+          en: 'Branch A · Tap a Reel in the grid'
+          zh: 分支 A｜從九宮格點 Reels
+        body:
+          en: The new HEAD paddle video plays right away, muted by default, with sound in the top-right corner.
+          zh: 直接播放 HEAD 新品影片，預設靜音，右上角可以開聲音。
+        ratio: 1080/1200
+        alt:
+          en: The Reels player showing the HEAD TRIFLEX GRAVITY video
+          zh: Reels 播放畫面，HEAD TRIFLEX GRAVITY 影片
+      - heading:
+          en: 'Branch B · Switch to the Reels tab'
+          zh: 分支 B｜切到 Reels 分頁
+        body:
+          en: >-
+            The three new-product videos sit together, all with white 9:16 covers
+            to set them apart from the red brand posts.
+          zh: 三支新品影片排在一起，封面統一用白底 9:16，跟紅底的品牌貼文分開。
+        ratio: 1080/1200
+        alt:
+          en: The Reels tab on the profile with three white Reels covers
+          zh: 主頁的 Reels 分頁，三張白底 Reels 封面
+  - type: textSection
+    eyebrow:
+      en: BRAND APPLICATION
+      zh: 品牌應用
+    heading:
+      en: One set of red, white and black, from Instagram to the shop and its products
+      zh: 同一套紅、白、黑，從 IG 延伸到門市與商品
+    paragraphs:
+      - en: >-
+          The colour and logo rules from the Instagram covers carry straight
+          over to physical items instead of getting a separate set: a white
+          logo on red; a red logo on light backgrounds such as white, grey and
+          silver; a white logo on black. When there is enough room, the slogan
+          運動讓我超越自己 ("Sport makes me surpass myself") becomes the main
+          element and the logo moves to the side. The lightbox sign at the top
+          of this page follows that layout.
+        zh: >-
+          IG 封面的配色和標誌規則直接沿用到實體物件，不另外做一套：紅底配白色標誌；白、灰、銀這類淺色底配紅色標誌；黑底配白色標誌。版面夠大時，標語「運動讓我超越自己」放大當主角，標誌縮到旁邊。頁首的燈箱招牌就是這樣排的。
+      - en: The images below are mockups.
+        zh: 下面的圖都是 mockup 模擬。
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Outdoor arch sign
+          zh: 戶外拱型立牌
+        body:
+          en: White background with only the red NF logo and no other text.
+          zh: 白底只放紅色 NF 標誌，不加其他文字。
+        ratio: 3/2
+        alt:
+          en: Mockup of an outdoor arch sign with the red NF logo on white
+          zh: 戶外拱型立牌 mockup，白底紅色 NF 標誌
+      - heading:
+          en: Fence banner
+          zh: 圍籬布條
+        body:
+          en: >-
+            Logo on the left, the shop name 新寶島運動廣場 enlarged, and the
+            slogan in the lower right.
+          zh: 標誌在左，店名「新寶島運動廣場」放大，標語放在右下。
+        ratio: 3/2
+        alt:
+          en: Mockup of a banner on a fence with the logo, shop name and slogan in red
+          zh: 圍籬布條 mockup，紅色標誌、店名和標語
+      - heading:
+          en: Shopping bag
+          zh: 購物紙袋
+        body:
+          en: >-
+            A red slogan with a small logo: the same layout as the lightbox
+            sign, but on white.
+          zh: 紅色標語配小標誌，跟燈箱招牌同一組排法，只是換成白底。
+        ratio: 3/2
+        alt:
+          en: Mockup of a white paper shopping bag printed with the red slogan and logo
+          zh: 白色購物紙袋 mockup，印紅色標語和標誌
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Round sticker
+          zh: 圓形貼紙
+        body:
+          en: >-
+            Red on white with a red outer ring. The logo and the English shop
+            name sit inside the circle.
+          zh: 白底紅字，外圈加一道紅框，標誌和英文店名一起放進圓形裡。
+        ratio: 3/2
+        alt:
+          en: Mockup of a round white sticker with the red NF logo held on a fingertip
+          zh: 圓形貼紙 mockup，白底紅色 NF 標誌，貼在指尖上
+      - heading:
+          en: Foil pack
+          zh: 鋁箔包裝
+        body:
+          en: The red logo printed straight onto silver foil, with no extra background colour.
+          zh: 銀色鋁箔直接印紅色標誌，不另外加底色。
+        ratio: 3/2
+        alt:
+          en: Mockup of a silver foil pack with the red NF logo
+          zh: 銀色鋁箔包裝 mockup，紅色 NF 標誌
+      - heading:
+          en: Hanging pack, red logo
+          zh: 吊掛包裝（紅標）
+        body:
+          en: A silver inner pouch in a clear hanging bag, with the logo in red.
+          zh: 透明吊掛袋裡放銀色內袋，標誌用紅色。
+        ratio: 3/2
+        alt:
+          en: Mockup of a clear hanging bag holding a silver pouch with the red logo
+          zh: 吊掛包裝 mockup，透明袋裡的銀色內袋印紅色標誌
+  - type: featureGrid
+    columns:
+      - heading:
+          en: T-shirt
+          zh: T 恤
+        body:
+          en: A light grey T-shirt with a large red logo and the English shop name on the chest.
+          zh: 淺灰 T 恤，胸前放大尺寸的紅色標誌和英文店名。
+        ratio: 3/2
+        alt:
+          en: Mockup of a folded light grey T-shirt with a large red NF logo
+          zh: 淺灰 T 恤 mockup，胸前大尺寸紅色 NF 標誌
+      - heading:
+          en: Hoodie
+          zh: 連帽衣
+        body:
+          en: A grey hoodie with the same logo. The shop also takes custom team-wear orders.
+          zh: 灰色連帽衣用同一套標誌，店裡也有接團體服訂製。
+        ratio: 3/2
+        alt:
+          en: Mockup of a grey hoodie with the red NF logo
+          zh: 灰色連帽衣 mockup，紅色 NF 標誌
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Hanging pack, white logo
+          zh: 吊掛包裝（白標）
+        body:
+          en: The same hanging bag. When the inner pouch is black, the logo switches to white.
+          zh: 同一個吊掛袋，內袋換成黑色時，標誌改用白色。
+        ratio: 3/2
+        alt:
+          en: Mockup of a clear hanging bag holding a black pouch with the white logo
+          zh: 吊掛包裝 mockup，透明袋裡的黑色內袋印白色標誌
+      - heading:
+          en: Phone wallpaper
+          zh: 手機桌布
+        body:
+          en: A white logo on black, the standard dark version.
+          zh: 黑底配白色標誌，是深色版本的標準用法。
+        ratio: 3/2
+        alt:
+          en: Mockup of a phone showing a black wallpaper with the white NF logo
+          zh: 手機桌布 mockup，黑底白色 NF 標誌
+---
