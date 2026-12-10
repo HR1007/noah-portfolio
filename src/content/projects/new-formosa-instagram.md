@@ -380,10 +380,14 @@ sections:
           zh: B｜網頁封面產生器
         body:
           en: >-
-            Staff don't need Figma: pick a size, background and category, type
-            the title and download a PNG made to the same spec as the Figma
-            component.
-          zh: 店員不用開 Figma：選尺寸、底色、分類，輸入標題就能下載 PNG，規格跟 Figma 元件一樣。
+            Fills the gap in design staff: the designer's cover settings are
+            locked into a fixed spec and turned into a web tool that lays covers
+            out automatically. Pick a size, background and category, type the
+            title and download a PNG made to the same spec as the Figma
+            component. Nobody has to open Figma, so even customer-service staff
+            can make their own covers. Posts go out faster, and the account is
+            more efficient to run.
+          zh: 補上美術人力的缺口：把美編做封面的設定定版，規劃成自動排版的網頁工具。選尺寸、底色、分類，輸入標題就能下載 PNG，規格跟 Figma 元件一樣；不用開 Figma，連客服小編都能自己出圖，發文更快，社群經營也更有效率。
         ratio: 3/2
         alt:
           en: The web cover generator with its options on the left and a red cover preview on the right
