@@ -22,6 +22,14 @@ interface Props {
 }
 
 const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = false, ctaLabel, ctaHref } = Astro.props;
+
+/*
+  欄數跟著內容走，最多 4 欄（超過就換行）。原本固定 repeat(3, 1fr)，
+  只放兩欄（例如改版前後對照）時右邊會空出三分之一，整段往左偏。
+  4 欄給一列放四個小東西用（標誌組合、四種封面比例、四個手機畫面）；
+  放成 3 欄的話第四個會單獨掉到下一列。
+*/
+const columnCount = Math.min(Math.max(columns.length, 1), 4);
 ---
 
 <section class="feature-grid" data-direction={direction}>
@@ -34,7 +42,11 @@ const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = f
     )
   }
   <SectionCta label={ctaLabel} href={ctaHref} />
-  <div class="feature-grid__columns">
+  <div
+    class="feature-grid__columns"
+    data-columns={columnCount}
+    style={`--feature-grid-columns: ${columnCount}`}
+  >
     {
       columns.map((column, index) => (
         <div class="feature-grid__column">
@@ -72,7 +84,7 @@ const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = f
 
   .feature-grid__columns {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--feature-grid-columns, 3), 1fr);
     gap: var(--sp-4);
   }
 
@@ -94,6 +106,13 @@ const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = f
     font-size: var(--font-size-body);
     line-height: 1.7;
     color: var(--color-muted);
+  }
+
+  /* 四欄只在桌機寬度並排；平板寬度每欄只剩一百多 px，圖說會擠成一字一行，改成 2×2 */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .feature-grid__columns[data-columns='4'] {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 767px) {
