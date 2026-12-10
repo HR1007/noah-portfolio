@@ -1,0 +1,87 @@
+---
+/*
+  分類列：「全部」加上每個有內容的分類，各自是一頁（文章列表與作品集共用）。
+  每個分類是普通連結、有自己的網址，不必寫 JS，可以分享、上一頁也正常。
+  目前這一頁用墨色、粗體加底線，其他用淡色。
+
+  哪些分類要列、各有幾篇由頁面決定（沒有內容的分類不要傳進來），
+  這裡只負責畫出來。align：文章列表的報頭置中用 center，作品集靠左用 start。
+*/
+interface Item {
+  label: string;
+  href: string;
+  count: number;
+  current: boolean;
+}
+
+interface Props {
+  /* 給螢幕閱讀器的導覽名稱，例如「文章分類」 */
+  label: string;
+  items: Item[];
+  align?: 'center' | 'start';
+}
+
+const { label, items, align = 'center' } = Astro.props;
+---
+
+<nav class:list={['category-nav', `category-nav--${align}`]} aria-label={label}>
+  <ul class="category-nav__list">
+    {
+      items.map((item) => (
+        <li>
+          <a class="category-nav__link" href={item.href} aria-current={item.current ? 'page' : undefined}>
+            {item.label}
+            <span class="category-nav__count">{item.count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .category-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-1) var(--sp-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .category-nav--start .category-nav__list {
+    justify-content: flex-start;
+  }
+
+  .category-nav__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--sp-1);
+    padding: var(--sp-1) 0;
+    border-bottom: 1px solid transparent;
+    font-size: var(--font-size-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-muted);
+    transition: color var(--motion-fast) var(--motion-ease);
+  }
+
+  .category-nav__link[aria-current='page'] {
+    border-bottom-color: currentColor;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-ink);
+  }
+
+  .category-nav__count {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-regular);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .category-nav__link:hover {
+      color: var(--color-ink);
+    }
+  }
+</style>

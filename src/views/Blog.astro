@@ -18,6 +18,7 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/blog/ArticleCard.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
+import CategoryNav from '../components/CategoryNav.astro';
 import { formatDate, type Locale } from '../lib/i18n';
 import { articleCategories, categoryHref, type ArticleCategory } from '../lib/blog';
 
@@ -75,20 +76,7 @@ const latest =
         <span class="masthead__tagline">{blog.tagline}</span>
         <span>{blog.count.replace('{n}', String(articles.length))}</span>
       </p>
-      <nav class="sections" aria-label={blog.categoryNav}>
-        <ul class="sections__list">
-          {
-            sections.map((section) => (
-              <li>
-                <a class="sections__link" href={section.href} aria-current={section.current ? 'page' : undefined}>
-                  {section.label}
-                  <span class="sections__count">{section.count}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+      <CategoryNav label={blog.categoryNav} items={sections} />
     </header>
 
     {
@@ -170,50 +158,9 @@ const latest =
     color: var(--color-muted);
   }
 
-  /* 分類列：版別索引，目前這一版用墨色加底線，其他用淡色 */
-  .sections {
+  /* 分類列（版別索引，見 CategoryNav）跟報頭的日期列隔一點距離 */
+  .masthead :global(.category-nav) {
     padding-top: var(--sp-2);
-  }
-
-  .sections__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-1) var(--sp-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .sections__link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--sp-1);
-    padding: var(--sp-1) 0;
-    border-bottom: 1px solid transparent;
-    font-size: var(--font-size-meta);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--color-muted);
-    transition: color var(--motion-fast) var(--motion-ease);
-  }
-
-  .sections__link[aria-current='page'] {
-    border-bottom-color: currentColor;
-    font-weight: var(--font-weight-bold);
-    color: var(--color-ink);
-  }
-
-  .sections__count {
-    font-variant-numeric: tabular-nums;
-    font-weight: var(--font-weight-regular);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .sections__link:hover {
-      color: var(--color-ink);
-    }
   }
 
   .front {
