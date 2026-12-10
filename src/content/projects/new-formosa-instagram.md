@@ -139,9 +139,10 @@ sections:
           en: >-
             The bio opens with the slogan, then says pickleball shop in Tainan,
             followed by the brands and services. The location now points to the
-            shop on Min'an Road in Rende. The red icon covers for the highlights
-            are ready but not published yet.
-          zh: 簡介第一行是「運動讓我超越自己」，接著寫台南匹克球專賣店、品牌和服務項目，地點改成仁德民安路門市。精選動態的紅底圖示封面已經做好，還沒上架。
+            shop on Min'an Road in Rende. Five highlights are live (paddles,
+            accessories and gear, shop info, events and tournaments, shoes), all
+            with red icon covers.
+          zh: 簡介第一行是「運動讓我超越自己」，接著寫台南匹克球專賣店、品牌和服務項目，地點改成仁德民安路門市。精選動態上架了五個分類（球拍、配件與裝備、官方資訊、活動與賽事、鞋款），封面都是紅底白色圖示。
         ratio: 1080/1200
         alt:
           en: Profile header of the new account newformosa1
@@ -169,11 +170,11 @@ sections:
           zh: 改版後・newformosa1
         body:
           en: >-
-            Red brand posts are pinned at the top, and every product is shot in
-            store on black with an NF stand beside it. Further down are white
-            covers for new Reels and red event posts, so the whole grid uses only
-            red, white and black backgrounds.
-          zh: 紅底品牌貼文置頂，商品一律黑底實拍，旁邊放 NF 立牌。往下還有白底的新品 Reels 封面和紅底活動貼文，整個九宮格只用紅、白、黑三種底。
+            The red brand post is pinned at the top, every product is shot in
+            store on black, and announcements such as team orders use black too.
+            Further down are white covers for new Reels and red event posts, so
+            the whole grid uses only red, white and black backgrounds.
+          zh: 紅底品牌貼文置頂，商品一律黑底實拍，團體訂購這類公告也用黑底。往下還有白底的新品 Reels 封面和紅底活動貼文，整個九宮格只用紅、白、黑三種底。
         ratio: 1080/1200
         alt:
           en: Post grid of the new account, with red brand posts and black product photos
