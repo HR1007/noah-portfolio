@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: LANGUAGE LEARNING APP
   zh: 語言學習 App
+category: app
 order: 5
 summary:
   en: >-

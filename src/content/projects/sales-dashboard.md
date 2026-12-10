@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: B2B SALES DASHBOARD
   zh: B2B 銷售戰情室
+category: web
 order: 1
 summary:
   en: >-

@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: E-COMMERCE WEBSITE
   zh: 電商網站
+category: web
 order: 3
 summary:
   en: >-

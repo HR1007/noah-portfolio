@@ -1,25 +1,48 @@
 ---
+/*
+  作品集。分類頁（pages/<locale>/portfolio/category/[category].astro）用同一個 view，
+  只是先篩過案例：開場作品（featured）就是篩過之後排第一的那個。
+  分類列是普通連結、每個分類一個網址（見 CategoryNav），沒有案例的分類不列出來。
+*/
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionIntro from '../components/SectionIntro.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
+import CategoryNav from '../components/CategoryNav.astro';
 import Media from '../components/Media.astro';
 import { getProjectImages, getPortfolioImage } from '../lib/media';
 import { t } from '../lib/i18n';
+import { projectCategories, portfolioHref, type ProjectCategory } from '../lib/portfolio';
 
 interface Props {
   locale: 'en' | 'zh';
+  /* 分類頁才有；沒有就是全部作品 */
+  category?: ProjectCategory;
 }
 
-const { locale } = Astro.props;
+const { locale, category } = Astro.props;
 const site = await getEntry('site', `main-${locale}`);
-const { eyebrow, headline, intro } = site!.data.portfolio;
+const { eyebrow, headline, intro, categories, categoryNav } = site!.data.portfolio;
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = category ? all.filter((project) => project.data.category === category) : all;
+
+const sections = [
+  { label: categories.all, href: portfolioHref(locale), count: all.length, current: !category },
+  ...projectCategories
+    .map((key) => ({
+      label: categories[key],
+      href: portfolioHref(locale, key),
+      count: all.filter((project) => project.data.category === key).length,
+      current: key === category,
+    }))
+    .filter((section) => section.count > 0),
+];
+const pageTitle = category ? `${categories[category]} — ${headline}` : headline;
 const heroImage = getPortfolioImage('hero');
 ---
 
-<BaseLayout title={`${headline} — Noah Wen`} description={intro}>
+<BaseLayout title={`${pageTitle} — Noah Wen`} description={intro}>
   <section class="portfolio">
     <div class="portfolio__hero" data-reveal>
       {
@@ -35,6 +58,9 @@ const heroImage = getPortfolioImage('hero');
         )
       }
       <SectionIntro eyebrow={eyebrow} headline={headline} body={intro} />
+    </div>
+    <div class="portfolio__categories" data-reveal>
+      <CategoryNav label={categoryNav} items={sections} align="start" />
     </div>
     <div class="portfolio__list" data-reveal>
       {
@@ -84,6 +110,14 @@ const heroImage = getPortfolioImage('hero');
 
   .portfolio__hero-illustration :global(.media) {
     border-radius: 0;
+  }
+
+  /*
+    分類列篩的是下面的作品，所以要離作品近、離上面的介紹遠：
+    第一張卡片（開場作品）原本上方留 sp-7，接在分類列後面改小。[需確認] 距離
+  */
+  .portfolio__list > :global(.portfolio-card:first-child) {
+    padding-top: var(--sp-5);
   }
 
   .portfolio__list {

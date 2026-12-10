@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { articleCategories } from './lib/blog';
+import { projectCategories } from './lib/portfolio';
 
 /*
   會顯示在頁面上的文字：中英對照。
@@ -350,6 +351,8 @@ const projects = defineCollection({
     title: localized(),
     /* 作品類型的短標，首頁作品輪播在作品名稱上方用灰色小字顯示（例如「B2B 銷售戰情室」） */
     eyebrow: localized().optional(),
+    /* 作品集的分類（平面設計、App 設計、網站設計），只能填 lib/portfolio.ts 列出的 key */
+    category: z.enum(projectCategories),
     order: z.number(),
     year: z.string().optional(), // [需確認] live 站未展示年份，待設計師提供
     summary: localized(),
@@ -578,6 +581,10 @@ const site = defineCollection({
       eyebrow: z.string(),
       headline: z.string(),
       intro: z.string(),
+      /* 作品分類的顯示名稱：all 是「全部」，其餘的 key 跟 lib/portfolio.ts 的 projectCategories 一一對應 */
+      categories: z.record(z.enum(['all', ...projectCategories]), z.string()),
+      /* 作品集分類列給螢幕閱讀器的名稱 */
+      categoryNav: z.string(),
     }),
     /*
       文章列表頁與文章頁的固定文案。報頭模仿報紙：大字報頭，下面一列日期與篇數。

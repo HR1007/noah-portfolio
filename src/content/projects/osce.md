@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: MEDICAL ASSESSMENT PLATFORM
   zh: 醫學考評後台
+category: web
 order: 4
 summary:
   en: >-

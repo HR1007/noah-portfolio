@@ -206,7 +206,14 @@
   "portfolio": {
     "eyebrow": "Somewhere between technical logic and human intuition.",
     "headline": "Portfolio",
-    "intro": "I'm more interested in how people use things than in how they look. So I start from evidence: eye tracking, emotional responses and user interviews tell me whether a layout works. Sometimes that means taking a messy technical interface apart and rebuilding it; sometimes it means trying the same dark-mode gray for several nights. Either way, the goal is to find where people get stuck and remove it."
+    "intro": "I'm more interested in how people use things than in how they look. So I start from evidence: eye tracking, emotional responses and user interviews tell me whether a layout works. Sometimes that means taking a messy technical interface apart and rebuilding it; sometimes it means trying the same dark-mode gray for several nights. Either way, the goal is to find where people get stuck and remove it.",
+    "categories": {
+      "all": "All",
+      "graphic": "Graphic design",
+      "app": "App design",
+      "web": "Web design"
+    },
+    "categoryNav": "Project categories"
   },
   "blog": {
     "masthead": "Design Notes",

@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: ENGLISH SPELLING GAME
   zh: 英文單字遊戲
+category: web
 order: 6
 summary:
   en: >-

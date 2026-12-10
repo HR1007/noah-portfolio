@@ -1,0 +1,20 @@
+---
+/* 作品集的分類頁：跟作品集同一個 view，只放這個分類的案例。只產生有案例的分類 */
+import { getCollection } from 'astro:content';
+import Portfolio from '../../../../views/Portfolio.astro';
+import type { ProjectCategory } from '../../../../lib/portfolio';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const used = [...new Set(projects.map((project) => project.data.category))];
+  return used.map((category) => ({ params: { category }, props: { category } }));
+}
+
+interface Props {
+  category: ProjectCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<Portfolio locale="en" category={category} />

@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: WEB3 MOBILE PAYMENT
   zh: Web3 行動支付
+category: app
 order: 7
 summary:
   en: >-

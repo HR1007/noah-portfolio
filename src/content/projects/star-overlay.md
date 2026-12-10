@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: MOBILE PHOTO EDITOR
   zh: 手機影像編輯器
+category: app
 order: 2
 summary:
   en: >-

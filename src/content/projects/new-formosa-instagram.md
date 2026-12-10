@@ -5,6 +5,7 @@ title:
 eyebrow:
   en: BRAND DESIGN
   zh: 品牌設計
+category: graphic
 order: 0
 summary:
   en: >-
