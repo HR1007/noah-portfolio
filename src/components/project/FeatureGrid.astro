@@ -32,7 +32,11 @@ const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = f
 const columnCount = Math.min(Math.max(columns.length, 1), 4);
 ---
 
-<section class="feature-grid" data-direction={direction}>
+<section
+  class="feature-grid"
+  data-direction={direction}
+  data-no-intro={!eyebrow && !heading ? '' : undefined}
+>
   {
     (eyebrow || heading) && (
       <div class="feature-grid__intro">

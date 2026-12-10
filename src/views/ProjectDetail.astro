@@ -174,4 +174,24 @@ const { Content } = await render(project);
     color: var(--color-muted);
     line-height: 1.7;
   }
+
+  /*
+    沒有小標、也沒有標題的 featureGrid，緊接在 featureGrid、textSection 或
+    featureSplit 後面時，是前一段的延續（例如一段說明文字下面連著好幾列圖），不是新段落。
+    每個段落上下各有 var(--sp-6) 內距，兩段疊起來中間就空了兩倍，
+    同一組圖被切成好幾個互不相干的區塊。這裡拿掉延續那段的上內距，
+    列與列之間只留前一段的下內距：比同一列圖片之間的間距大、比段落之間小，
+    看得出是同一段裡的不同組。
+    只在這三種段落後面生效：接在 flow 等其他段落後面的無標題 featureGrid
+    維持原樣，不動到其他案例既有的版面。
+    寫在頁面這一層而不是 FeatureGrid 裡，因為「段落怎麼一段接一段」是頁面
+    的事；元件只負責標出自己有沒有標題（data-no-intro）。
+    整條包在 :global() 裡：Astro 不會處理 :has() 裡面的 :global()，
+    會原樣輸出成無效的 CSS，整條規則被瀏覽器丟掉。
+  */
+  :global(
+      .project-anchor:has(> .feature-grid, > .text-section, > .feature-split) + .project-anchor > .feature-grid[data-no-intro]
+    ) {
+    padding-top: 0;
+  }
 </style>
