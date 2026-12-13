@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- 毛玻璃 §2「降的是填色透明度」：填色 15% 看得到模糊；填色 100% 加圖層透明度 15%，模糊跟著變淡；填色 100% 模糊被蓋住 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="glass.css" />
+  </head>
+  <body>
+<div class='step' style='left:50px;top:60px'><b>1</b><span data-t='c1'></span></div>
+<div class='scene' style='left:50px;top:140px;width:420px;height:520px'><span class='blob coral' style='left:-20px;top:70px;width:220px;height:220px'></span><span class='blob teal' style='left:250px;top:40px;width:190px;height:190px'></span><span class='blob pink' style='left:170px;top:250px;width:120px;height:120px'></span><span class='blob yellow' style='left:60px;top:380px;width:300px;height:100px'></span><div class='glass fill15 blur stroke shadow' style='left:60px;top:130px;width:300px;height:260px;'><i style='width:170px'></i><i style='width:110px'></i></div></div>
+<div class='badge ok' style='position:absolute;left:50px;top:700px'>✓ <span data-t='r1'></span></div>
+<div class='step' style='left:510px;top:60px'><b>2</b><span data-t='c2'></span></div>
+<div class='scene' style='left:510px;top:140px;width:420px;height:520px'><span class='blob coral' style='left:-20px;top:70px;width:220px;height:220px'></span><span class='blob teal' style='left:250px;top:40px;width:190px;height:190px'></span><span class='blob pink' style='left:170px;top:250px;width:120px;height:120px'></span><span class='blob yellow' style='left:60px;top:380px;width:300px;height:100px'></span><div class='glass fill100 blur stroke shadow' style='left:60px;top:130px;width:300px;height:260px;opacity:0.15;'><i style='width:170px'></i><i style='width:110px'></i></div></div>
+<div class='badge no' style='position:absolute;left:510px;top:700px'>✕ <span data-t='r2'></span></div>
+<div class='step' style='left:970px;top:60px'><b>3</b><span data-t='c3'></span></div>
+<div class='scene' style='left:970px;top:140px;width:420px;height:520px'><span class='blob coral' style='left:-20px;top:70px;width:220px;height:220px'></span><span class='blob teal' style='left:250px;top:40px;width:190px;height:190px'></span><span class='blob pink' style='left:170px;top:250px;width:120px;height:120px'></span><span class='blob yellow' style='left:60px;top:380px;width:300px;height:100px'></span><div class='glass fill100 blur stroke shadow' style='left:60px;top:130px;width:300px;height:260px;'><i style='width:170px'></i><i style='width:110px'></i></div></div>
+<div class='badge no' style='position:absolute;left:970px;top:700px'>✕ <span data-t='r3'></span></div>
+
+    <script>
+      window.L = {
+        zh: { c1: '填色 15%', c2: '圖層透明度 15%', c3: '填色 100%', r1: '看得到模糊', r2: '模糊跟著變淡', r3: '模糊被蓋住' },
+        en: { c1: 'Fill 15%', c2: 'Layer opacity 15%', c3: 'Fill 100%', r1: 'Blur shows', r2: 'Blur fades too', r3: 'Blur is hidden' },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>

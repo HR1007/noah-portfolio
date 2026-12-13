@@ -1,0 +1,33 @@
+/* 毛玻璃兩張圖解共用的場景：跟文章互動示範同一組背景（靛藍底、白色斜紋、四個色塊） */
+.scene {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 22px),
+    #6c63ff;
+  box-shadow: 0 16px 36px rgba(42, 37, 64, 0.14);
+}
+.blob { position: absolute; border-radius: 50%; }
+.blob.coral { background: #ff7a5c; }
+.blob.teal { background: #2ec4b6; }
+.blob.yellow { background: #ffc24b; border-radius: 999px; }
+.blob.pink { background: #ff24bd; }
+.glass {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+}
+.glass i { display: block; height: 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.9); }
+.glass i + i { opacity: 0.7; }
+.fill15 { background: rgba(255, 255, 255, 0.15); }
+.fill100 { background: #fff; }
+.blur { backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); }
+.stroke { border-color: rgba(255, 255, 255, 0.55); }
+.shadow { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2); }
+.value { position: absolute; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 24px; font-weight: 600; color: #4d4a62; white-space: nowrap; }

@@ -1,0 +1,275 @@
+---
+/*
+  毛玻璃的互動示範：一張玻璃卡片疊在背景上，控制項對應文章裡 Figma 的五層設定。
+
+    背景           → 彩色漸層／純色；純色時幾乎看不出玻璃，對應「底下要有東西」
+    填色透明度     → 玻璃白色填色的透明度（Figma 填色的 opacity）
+    背景模糊       → backdrop-filter: blur()（Figma 的 Background blur）
+    透明度調在     → 填色：只降填色；圖層：填色 100%、改降整個圖層的 opacity，
+                     模糊會跟著一起變淡，對照文章「降的是填色透明度」那一段
+    邊緣反光、陰影、雜訊 → 第 4、5 步與可選細節，可以單獨開關
+
+  為什麼要寫 JS：把控制項的值寫進 CSS 變數，並寫出目前的 CSS 給讀者對照；
+  沒有 JS 時卡片照預設值顯示（填色 15%、模糊 32），只是不能操作。
+*/
+import PlaygroundFrame from './PlaygroundFrame.astro';
+
+interface Props {
+  labels: Record<string, string>;
+  id: string;
+}
+
+const { labels, id } = Astro.props;
+const sliders = [
+  { key: 'fill', min: 0, max: 100, value: 15, step: 1, unit: '%', label: labels.fill },
+  { key: 'blur', min: 0, max: 60, value: 32, step: 1, unit: '', label: labels.blur },
+];
+const toggles = [
+  { key: 'stroke', label: labels.stroke },
+  { key: 'shadow', label: labels.shadow },
+  { key: 'noise', label: labels.noise },
+];
+---
+
+<div class="pg-gl" data-pg-gl data-bg="colorful" data-stroke data-shadow>
+  <PlaygroundFrame label={labels.stage}>
+    <div class="pg-gl__scene" slot="stage">
+      <span class="pg-gl__blob pg-gl__blob--coral"></span>
+      <span class="pg-gl__blob pg-gl__blob--yellow"></span>
+      <span class="pg-gl__blob pg-gl__blob--teal"></span>
+      <span class="pg-gl__blob pg-gl__blob--purple"></span>
+      <div class="pg-gl__glass">
+        {/* 雜訊材質：SVG 的 feTurbulence，疊在玻璃上，開關控制透明度 */}
+        <svg class="pg-gl__noise" aria-hidden="true">
+          <filter id={`noise-${id}`}>
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter={`url(#noise-${id})`} />
+        </svg>
+        <span class="pg-gl__title">{labels.title}</span>
+        <span class="pg-gl__meta" data-meta></span>
+      </div>
+    </div>
+    <Fragment slot="controls">
+      <fieldset class="pg__group">
+        <legend>{labels.background}</legend>
+        <label class="pg__toggle"><input type="radio" name={`bg-${id}`} value="colorful" checked data-bg-input />{labels.bgColorful}</label>
+        <label class="pg__toggle"><input type="radio" name={`bg-${id}`} value="solid" data-bg-input />{labels.bgSolid}</label>
+      </fieldset>
+      {
+        sliders.map((s) => (
+          <label class="pg__range">
+            <span>{s.label}</span>
+            <output data-out={s.key} />
+            <input type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-in={s.key} data-unit={s.unit} />
+          </label>
+        ))
+      }
+      <fieldset class="pg__group">
+        <legend>{labels.opacityOn}</legend>
+        <label class="pg__toggle"><input type="radio" name={`target-${id}`} value="fill" checked data-target />{labels.onFill}</label>
+        <label class="pg__toggle"><input type="radio" name={`target-${id}`} value="layer" data-target />{labels.onLayer}</label>
+      </fieldset>
+      {
+        toggles.map((t) => (
+          <label class="pg__toggle">
+            <input type="checkbox" checked={t.key !== 'noise'} data-toggle={t.key} />
+            {t.label}
+          </label>
+        ))
+      }
+      <button type="button" class="pg__reset" data-reset>{labels.reset}</button>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-gl]')) {
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-in]')];
+    const toggles = [...root.querySelectorAll<HTMLInputElement>('[data-toggle]')];
+    const meta = root.querySelector<HTMLElement>('[data-meta]')!;
+    const code = root.querySelector<HTMLElement>('[data-code]');
+    const defaults = inputs.map((input) => input.value);
+    const toggleDefaults = toggles.map((input) => input.checked);
+    const alpha = (percent: number) => (percent / 100).toFixed(2).replace(/0+$/, '').replace(/\.$/, '') || '0';
+
+    const render = () => {
+      const v = Object.fromEntries(inputs.map((input) => [input.dataset.in, Number(input.value)]));
+      const bg = root.querySelector<HTMLInputElement>('[data-bg-input]:checked')?.value ?? 'colorful';
+      const onLayer = root.querySelector<HTMLInputElement>('[data-target]:checked')?.value === 'layer';
+      const on = Object.fromEntries(toggles.map((input) => [input.dataset.toggle, input.checked]));
+
+      root.dataset.bg = bg;
+      // 填色模式：只降填色；圖層模式：填色 100%，改降整個卡片的 opacity（模糊也一起變淡）
+      root.style.setProperty('--fill', `${onLayer ? 100 : v.fill}%`);
+      root.style.setProperty('--layer', onLayer ? alpha(v.fill) : '1');
+      root.style.setProperty('--blur', `${v.blur}px`);
+      for (const key of ['stroke', 'shadow', 'noise']) root.toggleAttribute(`data-${key}`, on[key]);
+
+      for (const out of root.querySelectorAll<HTMLOutputElement>('[data-out]')) {
+        const input = inputs.find((i) => i.dataset.in === out.dataset.out)!;
+        out.value = `${input.value}${input.dataset.unit ?? ''}`;
+      }
+      meta.textContent = `Blur ${v.blur} · ${onLayer ? 'Layer' : 'Fill'} ${v.fill}%`;
+
+      if (code) {
+        const lines = [
+          onLayer ? '  background: rgb(255, 255, 255);' : `  background: rgba(255, 255, 255, ${alpha(v.fill)});`,
+          `  backdrop-filter: blur(${v.blur}px);`,
+          ...(onLayer ? [`  opacity: ${alpha(v.fill)};`] : []),
+          ...(on.stroke ? ['  border: 1px solid rgba(255, 255, 255, 0.4);'] : []),
+          ...(on.shadow ? ['  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);'] : []),
+        ];
+        code.textContent = `.glass {\n  border-radius: 20px;\n${lines.join('\n')}\n}`;
+      }
+    };
+
+    root.addEventListener('input', render);
+    root.addEventListener('change', render);
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      inputs.forEach((input, i) => (input.value = defaults[i]));
+      toggles.forEach((input, i) => (input.checked = toggleDefaults[i]));
+      root.querySelector<HTMLInputElement>('[data-bg-input]')!.checked = true;
+      root.querySelector<HTMLInputElement>('[data-target]')!.checked = true;
+      render();
+    });
+    render();
+  }
+</script>
+
+<style>
+  /*
+    舞台：彩色色塊加細斜紋，讓背景模糊有東西可以糊；純色時色塊和斜紋都拿掉，
+    只剩一個平的顏色——玻璃在上面幾乎看不出來，這正是要示範的。
+  */
+  .pg-gl__scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: calc(var(--sp-9) + var(--sp-6));
+    overflow: hidden;
+    border-radius: calc(var(--radius) / 2);
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--demo-glass) 28%, transparent) 0 calc(var(--sp-1) / 4),
+        transparent calc(var(--sp-1) / 4) var(--sp-2)
+      ),
+      var(--demo-indigo);
+  }
+
+  .pg-gl[data-bg='solid'] .pg-gl__scene {
+    background: var(--demo-indigo);
+  }
+
+  .pg-gl__blob {
+    position: absolute;
+    width: var(--sp-8);
+    height: var(--sp-8);
+    border-radius: 50%;
+  }
+
+  .pg-gl[data-bg='solid'] .pg-gl__blob {
+    display: none;
+  }
+
+  .pg-gl__blob--coral {
+    top: var(--sp-3);
+    left: calc(50% - var(--sp-9) + var(--sp-4));
+    background: var(--demo-coral);
+  }
+
+  .pg-gl__blob--yellow {
+    bottom: var(--sp-2);
+    left: calc(50% - var(--sp-6));
+    width: var(--sp-9);
+    height: var(--sp-6);
+    border-radius: var(--radius-pill);
+    background: var(--demo-yellow);
+  }
+
+  .pg-gl__blob--teal {
+    top: var(--sp-5);
+    right: calc(50% - var(--sp-9) + var(--sp-4));
+    background: var(--demo-teal);
+  }
+
+  .pg-gl__blob--purple {
+    top: calc(50% - var(--sp-5));
+    left: calc(50% - var(--sp-2));
+    width: var(--sp-6);
+    height: var(--sp-6);
+    background: var(--demo-pink);
+  }
+
+  /*
+    玻璃本體：填色、背景模糊、描邊、陰影各自由變數或 data 屬性控制。
+    透明度一律用 color-mix 從 100% 的 token 調出來，不寫死 rgba。
+  */
+  .pg-gl__glass {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--sp-1);
+    width: calc(var(--sp-9) + var(--sp-5));
+    max-width: calc(100% - var(--sp-4));
+    min-height: calc(var(--sp-8) + var(--sp-6));
+    padding: var(--sp-3);
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) + var(--sp-1) / 2);
+    background: color-mix(in srgb, var(--demo-glass) var(--fill, 15%), transparent);
+    opacity: var(--layer, 1);
+    -webkit-backdrop-filter: blur(var(--blur, 32px));
+    backdrop-filter: blur(var(--blur, 32px));
+    transition:
+      background var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-fast) var(--motion-ease);
+  }
+
+  .pg-gl[data-stroke] .pg-gl__glass {
+    border-color: color-mix(in srgb, var(--demo-glass) 45%, transparent);
+  }
+
+  .pg-gl[data-shadow] .pg-gl__glass {
+    box-shadow: 0 var(--sp-1) var(--sp-4) color-mix(in srgb, var(--demo-glass-shadow) 14%, transparent);
+  }
+
+  .pg-gl__noise {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .pg-gl[data-noise] .pg-gl__noise {
+    opacity: 0.35;
+  }
+
+  .pg-gl__title {
+    position: relative;
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    color: var(--demo-on-color);
+  }
+
+  .pg-gl__meta {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-label);
+    color: color-mix(in srgb, var(--demo-on-color) 85%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-gl__glass {
+      transition: none;
+    }
+  }
+</style>

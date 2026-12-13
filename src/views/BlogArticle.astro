@@ -23,6 +23,7 @@ import AutoLayoutPlayground from '../components/blog/AutoLayoutPlayground.astro'
 import PixelArtPlayground from '../components/blog/PixelArtPlayground.astro';
 import VariablesPlayground from '../components/blog/VariablesPlayground.astro';
 import CodeLayersPlayground from '../components/blog/CodeLayersPlayground.astro';
+import GlassPlayground from '../components/blog/GlassPlayground.astro';
 import ViewCount from '../components/blog/ViewCount.astro';
 import ViewCounter from '../components/blog/ViewCounter.astro';
 import ShareButtons from '../components/blog/ShareButtons.astro';
@@ -118,6 +119,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
           {playground.kind === 'pixelArt' && <PixelArtPlayground labels={playLabels} id={article.id} />}
           {playground.kind === 'variables' && <VariablesPlayground labels={playLabels} />}
           {playground.kind === 'codeLayers' && <CodeLayersPlayground labels={playLabels} />}
+          {playground.kind === 'glass' && <GlassPlayground labels={playLabels} id={article.id} />}
         </section>
       )
     }

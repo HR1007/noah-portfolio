@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- 毛玻璃 §1「一層一層加上去」：同一個背景上，由左到右每格多加一層（背景 → 填色 → 背景模糊 → 描邊 → 陰影） -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="glass.css" />
+  </head>
+  <body>
+<div class='step' style='left:32px;top:60px;font-size:28px'><b>1</b><span data-t='s1'></span></div>
+<div class='scene' style='left:32px;top:140px;width:256px;height:520px'><span class='blob coral' style='left:-30px;top:60px;width:160px;height:160px'></span><span class='blob teal' style='left:146px;top:30px;width:140px;height:140px'></span><span class='blob pink' style='left:96px;top:236px;width:96px;height:96px'></span><span class='blob yellow' style='left:24px;top:404px;width:208px;height:84px'></span></div>
+<p class='value' style='left:32px;top:690px;font-family:inherit' data-t='v1'></p>
+<div class='step' style='left:312px;top:60px;font-size:28px'><b>2</b><span data-t='s2'></span></div>
+<div class='scene' style='left:312px;top:140px;width:256px;height:520px'><span class='blob coral' style='left:-30px;top:60px;width:160px;height:160px'></span><span class='blob teal' style='left:146px;top:30px;width:140px;height:140px'></span><span class='blob pink' style='left:96px;top:236px;width:96px;height:96px'></span><span class='blob yellow' style='left:24px;top:404px;width:208px;height:84px'></span><div class='glass fill15' style='left:28px;top:150px;width:200px;height:230px'><i style='width:120px'></i><i style='width:80px'></i></div></div>
+<p class='value' style='left:312px;top:690px'>white 15%</p>
+<div class='step' style='left:592px;top:60px;font-size:28px'><b>3</b><span data-t='s3'></span></div>
+<div class='scene' style='left:592px;top:140px;width:256px;height:520px'><span class='blob coral' style='left:-30px;top:60px;width:160px;height:160px'></span><span class='blob teal' style='left:146px;top:30px;width:140px;height:140px'></span><span class='blob pink' style='left:96px;top:236px;width:96px;height:96px'></span><span class='blob yellow' style='left:24px;top:404px;width:208px;height:84px'></span><div class='glass fill15 blur' style='left:28px;top:150px;width:200px;height:230px'><i style='width:120px'></i><i style='width:80px'></i></div></div>
+<p class='value' style='left:592px;top:690px'>blur 32</p>
+<div class='step' style='left:872px;top:60px;font-size:28px'><b>4</b><span data-t='s4'></span></div>
+<div class='scene' style='left:872px;top:140px;width:256px;height:520px'><span class='blob coral' style='left:-30px;top:60px;width:160px;height:160px'></span><span class='blob teal' style='left:146px;top:30px;width:140px;height:140px'></span><span class='blob pink' style='left:96px;top:236px;width:96px;height:96px'></span><span class='blob yellow' style='left:24px;top:404px;width:208px;height:84px'></span><div class='glass fill15 blur stroke' style='left:28px;top:150px;width:200px;height:230px'><i style='width:120px'></i><i style='width:80px'></i></div></div>
+<p class='value' style='left:872px;top:690px'>1px · white 55%</p>
+<div class='step' style='left:1152px;top:60px;font-size:28px'><b>5</b><span data-t='s5'></span></div>
+<div class='scene' style='left:1152px;top:140px;width:256px;height:520px'><span class='blob coral' style='left:-30px;top:60px;width:160px;height:160px'></span><span class='blob teal' style='left:146px;top:30px;width:140px;height:140px'></span><span class='blob pink' style='left:96px;top:236px;width:96px;height:96px'></span><span class='blob yellow' style='left:24px;top:404px;width:208px;height:84px'></span><div class='glass fill15 blur stroke shadow' style='left:28px;top:150px;width:200px;height:230px'><i style='width:120px'></i><i style='width:80px'></i></div></div>
+<p class='value' style='left:1152px;top:690px'>y 16 · blur 40</p>
+
+    <p class="note" style="left:32px;top:780px" data-t="note"></p>
+    <script>
+      window.L = {
+        zh: { s1: '背景', s2: '填色', s3: '背景模糊', s4: '描邊', s5: '陰影', v1: '照片或漸層', note: '第 3 格加上背景模糊，白片才變成玻璃' },
+        en: { s1: 'Background', s2: 'Fill', s3: 'Blur', s4: 'Stroke', s5: 'Shadow', v1: 'photo or gradient', note: 'The blur in panel 3 is what turns a pale sheet into glass' },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
