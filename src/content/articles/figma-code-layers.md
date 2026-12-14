@@ -130,6 +130,31 @@ sections:
           November 2026, and that period is over. Only Enterprise plans can
           switch the feature off.
         zh: 公開測試期間，code layers 會用到 AI 點數，用量看任務的複雜度而定。付費方案原本到 2026 年 11 月 4 日以前免費，這段期間已經過了；而只有 Enterprise 方案可以把這個功能整個關掉。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          Code layers are best for the things prototype links can't do.
+          Screens that really take input or do sums: a form that flags a
+          mistake, a cart whose subtotal changes with the quantity. Or
+          interactions that are hard to fake even with a pile of links,
+          like sliders, drag to reorder and live search. And since the
+          layer sits right next to your designs, you can line up a few
+          versions on the same canvas and let teammates comment on them
+          there.
+        zh: code layers 最適合用在「原型線做不到」的地方。像是真的能輸入、能計算的畫面：表單打錯會跳出提示、購物車改了數量，小計跟著變；或是滑桿、拖曳排序、即時搜尋這些互動，連一大堆原型線也很難做像。再者，它就放在設計稿旁邊，同一張畫布上可以並排好幾種做法，隊友直接在上面留言討論。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: a form showing a message when an input is wrong; a slider and a list you can drag to reorder; a code layer next to a design frame, with comments on it. The code layers are outlined with a green dashed line
+        zh: >-
+          三個灰色線框：輸入欄打錯時跳出提示的表單；一個滑桿和一份可以拖曳排序的清單；設計稿旁邊並排一個 code layer，上面有留言。code layer 用綠色虛線框起來
+      caption:
+        en: >-
+          The first two are interactions that prototype links struggle with; in the third, a code layer sits next to the design and the discussion happens on the canvas.
+        zh: >-
+          前兩個是原型線很難做像的互動；第三個是 code layer 擺在設計稿旁邊，討論直接在畫布上進行。
 playground:
   kind: codeLayers
   heading:
