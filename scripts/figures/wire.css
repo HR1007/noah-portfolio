@@ -1,0 +1,30 @@
+/*
+  文章最後「適合用在哪些地方」的線框示意，共用樣式（跟 figure.css 一起引用）。
+  畫面、字行、方塊都畫成灰的，只有文章教的那一塊用彩色虛線標出來：顏色是 --hl，每張圖在 body 上自己設。
+  版面固定三欄：欄的左邊是 110、560、1010；標籤在 top 118，畫面從 top 176 開始，圖例在 top 816。
+*/
+:root { --hl: #0d99ff; --w2: #e4e2ec; --w3: #c7c4d6; --w4: #9a97ad; }
+
+.label { position: absolute; top: 118px; font-size: 28px; font-weight: 800; white-space: nowrap; }
+.wire { position: absolute; top: 176px; overflow: hidden; background: #fff; border-radius: 28px; box-shadow: 0 12px 28px rgba(42, 37, 64, 0.12), 0 0 0 2px var(--w3); }
+.wire.flat { border-radius: 14px; }
+
+/* 照片：灰底加山和太陽 */
+.photo { position: relative; overflow: hidden; background: #dedbe8; }
+.photo::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: 0; height: 46%; background: var(--w3); clip-path: polygon(0 100%, 22% 30%, 40% 70%, 62% 10%, 84% 60%, 100% 35%, 100% 100%); }
+.photo::after { content: ''; position: absolute; width: 18%; aspect-ratio: 1; border-radius: 50%; background: var(--w3); top: 16%; right: 16%; }
+
+/* 字行、方塊、圓點、膠囊 */
+.ln { flex: none; height: 14px; border-radius: 7px; background: var(--w2); }
+.ln.dk { background: var(--w4); }
+.bk { flex: none; border-radius: 12px; background: #ebe9f1; }
+.dt { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--w4); }
+.pl { flex: none; border-radius: 999px; background: var(--w4); }
+
+.col { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+
+/* 文章教的那一塊 */
+.hl { outline: 3px dashed var(--hl); outline-offset: -3px; }
+.key { position: absolute; left: 110px; top: 816px; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; color: #4d4a62; }
+.key i { width: 44px; height: 26px; border-radius: 6px; outline: 3px dashed var(--hl); outline-offset: -3px; }

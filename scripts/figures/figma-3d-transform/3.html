@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- 3D transform §3「適合用在哪些地方」：斜放的主視覺、前後錯開的卡片、轉個角度的 mockup（線框示意） -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="../wire.css" />
+    <style>
+      .hero { position: relative; flex: none; height: 300px; border-radius: 12px; overflow: hidden; background: #f1f0f5; }
+      .tilt { position: absolute; left: 50%; top: 50%; display: grid; grid-template-columns: repeat(6, 64px); grid-auto-rows: 80px; gap: 10px; transform: translate(-50%, -50%) rotateX(48deg) rotateZ(-30deg); }
+      .tilt i { border-radius: 8px; background: #dedbe8; box-shadow: 0 6px 12px rgba(42, 37, 64, 0.12); }
+      .tilt i:nth-child(3n) { background: var(--w3); }
+      .tilt i:nth-child(4n + 1) { background: #fff; }
+      .stage { position: absolute; left: 0; right: 0; top: 130px; bottom: 0; perspective: 800px; transform-style: preserve-3d; }
+      .card { position: absolute; left: 95px; top: 90px; width: 140px; height: 210px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: #fff; box-shadow: 0 14px 28px rgba(42, 37, 64, 0.16), 0 0 0 2px var(--w2); }
+      .scene { position: absolute; inset: 0; perspective: 900px; }
+      .phone { position: absolute; left: 75px; top: 70px; width: 180px; height: 370px; display: flex; flex-direction: column; gap: 12px; padding: 22px 16px; border-radius: 30px; background: #fff; box-shadow: inset 0 0 0 8px #4d4a62, 0 24px 40px rgba(42, 37, 64, 0.18); transform: rotateY(-26deg) rotateX(12deg) rotateZ(6deg); }
+      .shadow { position: absolute; left: 70px; top: 500px; width: 190px; height: 30px; border-radius: 50%; background: rgba(42, 37, 64, 0.18); filter: blur(10px); }
+    </style>
+  </head>
+  <body style="--hl: #9747ff">
+    <!-- 1 斜放的主視覺 -->
+    <div class="label" style="left: 110px" data-t="a"></div>
+    <div class="wire flat col" style="left: 110px; width: 330px; height: 600px; padding: 22px; gap: 18px">
+      <div class="row" style="gap: 12px"><div class="dt"></div><div class="ln dk" style="width: 90px"></div><div class="ln" style="width: 40px; margin-left: auto"></div><div class="ln" style="width: 40px"></div></div>
+      <div class="hero hl"><div class="tilt" id="tilt"></div></div>
+      <div class="ln dk" style="width: 220px; height: 18px"></div>
+      <div class="ln" style="width: 260px"></div>
+      <div class="ln" style="width: 200px"></div>
+      <div class="pl" style="width: 140px; height: 44px; margin-top: 8px"></div>
+    </div>
+
+    <!-- 2 前後錯開的卡片 -->
+    <div class="label" style="left: 560px" data-t="b"></div>
+    <div class="wire flat" style="left: 560px; width: 330px; height: 600px">
+      <div class="col" style="position: absolute; left: 24px; top: 30px; gap: 12px"><div class="ln dk" style="width: 170px; height: 18px"></div><div class="ln" style="width: 230px"></div></div>
+      <div class="stage">
+        <div class="card hl" style="transform: translate3d(-72px, 34px, -170px) rotateY(-28deg)"><div class="bk" style="height: 60px"></div><div class="ln dk" style="width: 80px"></div><div class="ln" style="width: 100px"></div><div class="pl" style="height: 26px; width: 90px; margin-top: auto"></div></div>
+        <div class="card hl" style="transform: translate3d(0, 0, -60px) rotateY(-28deg)"><div class="bk" style="height: 60px"></div><div class="ln dk" style="width: 80px"></div><div class="ln" style="width: 100px"></div><div class="pl" style="height: 26px; width: 90px; margin-top: auto"></div></div>
+        <div class="card hl" style="transform: translate3d(72px, -34px, 50px) rotateY(-28deg)"><div class="bk" style="height: 60px"></div><div class="ln dk" style="width: 80px"></div><div class="ln" style="width: 100px"></div><div class="pl" style="height: 26px; width: 90px; margin-top: auto"></div></div>
+      </div>
+    </div>
+
+    <!-- 3 轉個角度的 mockup -->
+    <div class="label" style="left: 1010px" data-t="c"></div>
+    <div class="wire flat" style="left: 1010px; width: 330px; height: 600px; background: #f1f0f5">
+      <div class="shadow"></div>
+      <div class="scene">
+        <div class="phone hl"><div class="photo" style="flex: none; height: 130px; border-radius: 12px"></div><div class="ln dk" style="width: 110px"></div><div class="ln" style="width: 140px"></div><div class="ln" style="width: 120px"></div><div class="pl" style="height: 36px; width: 110px; margin-top: auto"></div></div>
+      </div>
+    </div>
+
+    <div class="key"><i></i><span data-t="key"></span></div>
+
+    <script>
+      window.L = {
+        zh: { a: '斜放的主視覺', b: '前後錯開的卡片', c: '轉個角度的 mockup', key: '紫色虛線是套了 3D transform 的地方' },
+        en: { a: 'Tilted heroes', b: 'Cards in layers', c: 'Angled mockups', key: 'Purple dashed: where the 3D transform goes' },
+      };
+      window.draw = () => { document.getElementById('tilt').innerHTML = '<i></i>'.repeat(36); };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>

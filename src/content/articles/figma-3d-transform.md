@@ -112,6 +112,30 @@ sections:
           rotateX, rotateY, rotateZ, so write the CSS in that same order and the
           result matches the design file.
         zh: 但順序不能亂。Figma 的 Plugin API 把套用順序固定為 translateZ、rotateX、rotateY、rotateZ，CSS 照同樣的順序寫，做出來才會跟設計稿一樣。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          3D transform works best where you want people to stop and
+          look: the hero of a website or portfolio, a slide cover, the
+          top of a product page. Three uses come up most: tilting lots
+          of screens into one big surface, so the amount of work shows
+          at a glance; staggering a few cards front to back for depth,
+          like pricing or product cards; and turning a mockup, such as a
+          phone or a package, so it reads as a real object.
+        zh: 3D transform 最適合用在「要讓人停下來看」的地方：網站或作品集的主視覺、簡報的封面、產品頁最上面那一塊。常見的有三種：把很多張畫面斜放成一整面，一眼就看得出量有多大；把幾張卡片前後錯開，排出層次，像價目表或商品卡；還有把手機、包裝這類 mockup 轉個角度，看起來就立體了。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: a web page hero made of many cards tilted into one surface; three cards staggered front to back; a phone mockup turned at an angle. The parts with a 3D transform are outlined with a purple dashed line
+        zh: >-
+          三個灰色線框：一整面卡片斜放成的網頁主視覺；三張前後錯開的卡片；轉了角度的手機 mockup。套了 3D transform 的地方用紫色虛線框起來
+      caption:
+        en: >-
+          All three sit where people look first. They're there to catch the eye, not to be tapped.
+        zh: >-
+          三個都放在畫面最顯眼的地方，是用來吸引目光的，不是拿來操作的。
 playground:
   kind: transform3d
   heading:
