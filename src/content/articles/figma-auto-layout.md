@@ -121,6 +121,31 @@ sections:
           vertical wrap as flex-direction: column with flex-wrap: wrap.
         zh: >-
           自動版面跟 CSS 的 flexbox 很接近，名詞幾乎都對得上：方向是 flex-direction，間距是 gap，內距是 padding，Wrap 就是 flex-wrap: wrap。連 Figma 說明中心在講直向換行時，也是直接拿 flex-direction: column 加上 flex-wrap: wrap 來解釋。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          Auto layout earns its place almost anywhere in an interface:
+          if the content can change, it should be in auto layout. Three
+          cases come up all the time: buttons that get wider as the
+          label gets longer; lists and comments, where one item gaining
+          a line pushes everything below it down; and filter tags that
+          move to the next row when they run out of room. They're all
+          over websites and apps, and after the name card you'll find
+          they use the very same settings.
+        zh: 自動版面幾乎每個介面都用得上：只要內容會變，就該用它。最常見的有三種：按鈕，字變長，按鈕就跟著變寬；清單和留言，某一則多了一行，下面的就自動往下推；還有篩選標籤，一列放不下就換到下一列。這三種在網頁和 App 裡到處都是，而做過那張名片之後，你會發現它們用的就是同一套設定。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: two buttons whose widths follow labels of different lengths; a comment list where one comment has extra lines and pushes the rest down; filter tags that wrap onto the next row. Spacing and padding are marked with pink stripes, and the parts that resize with their content are outlined with a pink dashed line
+        zh: >-
+          三個灰色線框：兩顆字數不同、寬度也不同的按鈕；其中一則多了幾行字、把下面往下推的留言清單；一列放不下、換到下一列的篩選標籤。間距和內距用粉紅色斜線標出來，會跟著內容變大小的地方用粉紅色虛線框起來
+      caption:
+        en: >-
+          All three change with their content: a longer label, an extra line, another tag, and the frame adjusts.
+        zh: >-
+          三個都是內容會變的地方：字變長、多一行、多一個標籤，外框就跟著調整。
 playground:
   kind: autoLayout
   heading:

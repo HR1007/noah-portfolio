@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- 自動版面 §4「適合用在哪些地方」：跟著字變寬的按鈕、會往下長的清單、會換行的標籤（線框示意） -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="../wire.css" />
+    <style>
+      /* Figma 標自動版面間距的粉紅斜線 */
+      .pad { flex: none; background: repeating-linear-gradient(45deg, rgba(255, 36, 189, 0.45) 0 3px, rgba(255, 36, 189, 0.1) 3px 8px); }
+      .btn { display: flex; align-items: center; height: 56px; border-radius: 28px; background: #ebe9f1; overflow: hidden; }
+      .btn .pad { width: 30px; align-self: stretch; }
+      .gap { height: 18px; margin: 0 -2px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; width: 270px; padding: 12px; }
+      .chip { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 20px; background: #ebe9f1; }
+      .key { gap: 40px; }
+      .key span { display: flex; align-items: center; gap: 12px; }
+      .key .pad { width: 44px; height: 26px; border-radius: 6px; }
+    </style>
+  </head>
+  <body style="--hl: #ff24bd">
+    <!-- 1 跟著字變寬的按鈕 -->
+    <div class="label" style="left: 110px" data-t="a"></div>
+    <div class="wire col" style="left: 110px; width: 300px; height: 600px; padding: 40px 26px; gap: 16px">
+      <div class="ln dk" style="width: 150px; height: 18px"></div>
+      <div class="ln" style="width: 230px"></div>
+      <div class="ln" style="width: 190px"></div>
+      <div class="col" style="gap: 20px; align-items: flex-start; margin-top: auto">
+        <div class="btn hl"><div class="pad"></div><div class="ln dk" style="width: 50px"></div><div class="pad"></div></div>
+        <div class="btn hl"><div class="pad"></div><div class="ln dk" style="width: 160px"></div><div class="pad"></div></div>
+      </div>
+    </div>
+
+    <!-- 2 會往下長的清單 -->
+    <div class="label" style="left: 560px" data-t="b"></div>
+    <div class="wire col" style="left: 560px; width: 300px; height: 600px; padding: 40px 24px; gap: 22px">
+      <div class="ln dk" style="width: 130px; height: 18px"></div>
+      <div class="col">
+        <div class="row" style="gap: 14px; align-items: flex-start"><div class="dt" style="width: 40px; height: 40px"></div><div class="col" style="gap: 10px; padding-top: 4px"><div class="ln dk" style="width: 90px"></div><div class="ln" style="width: 170px"></div></div></div>
+        <div class="gap pad"></div>
+        <div class="row hl" style="gap: 14px; align-items: flex-start; padding: 8px; margin: -8px"><div class="dt" style="width: 40px; height: 40px"></div><div class="col" style="gap: 10px; padding-top: 4px"><div class="ln dk" style="width: 110px"></div><div class="ln" style="width: 180px"></div><div class="ln" style="width: 170px"></div><div class="ln" style="width: 120px"></div></div></div>
+        <div class="gap pad"></div>
+        <div class="row" style="gap: 14px; align-items: flex-start"><div class="dt" style="width: 40px; height: 40px"></div><div class="col" style="gap: 10px; padding-top: 4px"><div class="ln dk" style="width: 80px"></div><div class="ln" style="width: 160px"></div></div></div>
+        <div class="gap pad"></div>
+        <div class="row" style="gap: 14px; align-items: flex-start"><div class="dt" style="width: 40px; height: 40px"></div><div class="col" style="gap: 10px; padding-top: 4px"><div class="ln dk" style="width: 100px"></div><div class="ln" style="width: 175px"></div></div></div>
+      </div>
+    </div>
+
+    <!-- 3 會換行的標籤 -->
+    <div class="label" style="left: 1010px" data-t="c"></div>
+    <div class="wire col" style="left: 1010px; width: 330px; height: 600px; padding: 40px 18px; gap: 20px">
+      <div class="ln dk" style="width: 120px; height: 18px; margin-left: 12px"></div>
+      <div class="chips hl" id="chips"></div>
+      <div class="bk" style="height: 120px; margin: 10px 12px 0"></div>
+      <div class="ln" style="width: 220px; margin-left: 12px"></div>
+      <div class="ln" style="width: 180px; margin-left: 12px"></div>
+    </div>
+
+    <div class="key"><span><i class="pad"></i><b data-t="k1" style="font-weight: 600"></b></span><span><i></i><b data-t="k2" style="font-weight: 600"></b></span></div>
+
+    <script>
+      window.L = {
+        zh: { a: '跟著字變寬的按鈕', b: '會往下長的清單', c: '會換行的標籤', k1: '自動版面的間距和內距', k2: '會跟著內容變大小' },
+        en: { a: 'Buttons that fit their label', b: 'Lists that grow', c: 'Tags that wrap', k1: 'Auto layout spacing and padding', k2: 'Resizes with its content' },
+      };
+      window.draw = () => {
+        document.getElementById('chips').innerHTML = [70, 96, 60, 110, 82, 64, 100, 74]
+          .map((w) => `<div class="chip" style="width:${w}px"><div class="ln dk" style="width:${w - 34}px;height:10px"></div></div>`)
+          .join('');
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
