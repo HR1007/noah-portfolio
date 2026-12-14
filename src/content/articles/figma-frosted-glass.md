@@ -165,6 +165,30 @@ sections:
           five layers yourself, though, lets you control each one separately,
           and each layer maps straight onto a line of CSS.
         zh: 如果你的 Figma 有這個選項，用它最快。但自己疊五層的好處是每一層都能單獨控制，而且每一層都能直接對應到一行 CSS。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          Frosted glass works best where something sits on top of other content:
+          the words on top need to stay readable, and what's underneath should
+          still show through. Three places come up again and again: nav and tab
+          bars over photos or scrolling content; sheets and dialogs that slide
+          up, where the screen behind stays faintly visible so people know they
+          haven't left the page; and info cards on photos, like a music player
+          or a weather widget.
+        zh: 毛玻璃最適合疊在「底下有東西」的地方：上面的字要讀得清楚，而底下的內容也還看得到。最常見的有三種：疊在照片或捲動內容上的導覽列和分頁列；從下面滑上來的面板或對話框，後面的畫面隱約還在，使用者就知道自己沒離開這一頁；還有放在照片上的資訊卡，像音樂播放器或天氣小工具。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: a phone with a nav bar at the top and a tab bar at the bottom over a photo; a phone with a sheet sliding up over half the screen; an info card on a photo. The frosted glass layer in each is outlined with a blue dashed line
+        zh: >-
+          三個灰色線框：手機上方的導覽列和底部的分頁列疊在照片上；手機下半部滑上來一個面板；照片上的一張資訊卡。每個線框裡的毛玻璃那一層都用藍色虛線框起來
+      caption:
+        en: >-
+          Three common places. What they share is something underneath: a photo, or the screen you were already on.
+        zh: >-
+          三個常見的位置，共通點是底下都還有東西：照片，或是原本的畫面。
 playground:
   kind: glass
   heading:

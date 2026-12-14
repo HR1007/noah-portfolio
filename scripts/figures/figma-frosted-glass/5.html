@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- 毛玻璃 §5「適合用在哪些地方」：三個常見位置的線框示意，玻璃那一層用藍色虛線標出來 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <style>
+      .wire { position: absolute; overflow: hidden; background: #fff; border-radius: 28px; box-shadow: 0 12px 28px rgba(42, 37, 64, 0.12), 0 0 0 2px #c7c4d6; }
+      .wire.flat { border-radius: 14px; }
+      /* 線框裡的「照片」：灰底加山和太陽 */
+      .photo { position: absolute; inset: 0; background: #dedbe8; }
+      .photo::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: 0; height: 46%; background: #c7c4d6; clip-path: polygon(0 100%, 22% 30%, 40% 70%, 62% 10%, 84% 60%, 100% 35%, 100% 100%); }
+      .photo::after { content: ''; position: absolute; width: 18%; aspect-ratio: 1; border-radius: 50%; background: #c7c4d6; top: 16%; right: 16%; }
+      /* 一般內容：灰色的字行和方塊 */
+      .line { position: absolute; height: 14px; border-radius: 7px; background: #dedbe8; }
+      .blk { position: absolute; border-radius: 12px; background: #ebe9f1; }
+      /* 玻璃層：半透明白＋真的背景模糊，藍色虛線標出來 */
+      .glass { position: absolute; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); outline: 3px dashed #0d99ff; outline-offset: -3px; }
+      .dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #9a97ad; }
+      .label { position: absolute; font-size: 28px; font-weight: 800; white-space: nowrap; }
+      .key { position: absolute; display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; color: #4d4a62; }
+      .key i { width: 44px; height: 26px; border-radius: 6px; background: rgba(255, 255, 255, 0.7); outline: 3px dashed #0d99ff; outline-offset: -3px; }
+    </style>
+  </head>
+  <body>
+    <!-- 1 導覽列、分頁列 -->
+    <div class="label" style="left: 110px; top: 118px" data-t="a"></div>
+    <div class="wire" style="left: 110px; top: 176px; width: 300px; height: 600px">
+      <div class="photo"></div>
+      <div class="glass" style="left: 0; top: 0; width: 100%; height: 96px"></div>
+      <div class="line" style="left: 26px; top: 50px; width: 120px; background: #9a97ad"></div>
+      <div class="glass" style="left: 16px; bottom: 16px; width: 268px; height: 84px; border-radius: 42px"></div>
+      <div class="dot" style="left: 52px; bottom: 47px"></div><div class="dot" style="left: 116px; bottom: 47px"></div>
+      <div class="dot" style="left: 180px; bottom: 47px"></div><div class="dot" style="left: 244px; bottom: 47px"></div>
+    </div>
+
+    <!-- 2 跳出來的面板 -->
+    <div class="label" style="left: 560px; top: 118px" data-t="b"></div>
+    <div class="wire" style="left: 560px; top: 176px; width: 300px; height: 600px">
+      <div class="blk" style="left: 24px; top: 40px; width: 252px; height: 130px"></div>
+      <div class="line" style="left: 24px; top: 196px; width: 200px"></div><div class="line" style="left: 24px; top: 226px; width: 236px"></div>
+      <div class="blk" style="left: 24px; top: 262px; width: 252px; height: 130px"></div>
+      <div class="line" style="left: 24px; top: 418px; width: 180px"></div><div class="line" style="left: 24px; top: 448px; width: 230px"></div>
+      <div class="glass" style="left: 0; top: 300px; width: 100%; height: 300px; border-radius: 26px 26px 0 0"></div>
+      <div class="line" style="left: 120px; top: 316px; width: 60px; height: 8px; background: #9a97ad"></div>
+      <div class="line" style="left: 32px; top: 356px; width: 170px; background: #9a97ad"></div>
+      <div class="line" style="left: 32px; top: 390px; width: 230px"></div><div class="line" style="left: 32px; top: 420px; width: 200px"></div>
+      <div class="blk" style="left: 32px; top: 500px; width: 236px; height: 56px; border-radius: 28px; background: #9a97ad"></div>
+    </div>
+
+    <!-- 3 照片上的資訊卡 -->
+    <div class="label" style="left: 1010px; top: 118px" data-t="c"></div>
+    <div class="wire flat" style="left: 1010px; top: 176px; width: 330px; height: 600px">
+      <div class="photo"></div>
+      <div class="glass" style="left: 24px; top: 340px; width: 282px; height: 236px; border-radius: 22px"></div>
+      <div class="blk" style="left: 48px; top: 366px; width: 76px; height: 76px; background: rgba(154, 151, 173, 0.6)"></div>
+      <div class="line" style="left: 142px; top: 380px; width: 130px; background: #9a97ad"></div>
+      <div class="line" style="left: 142px; top: 410px; width: 90px"></div>
+      <div class="line" style="left: 48px; top: 476px; width: 234px; height: 8px"></div>
+      <div class="line" style="left: 48px; top: 476px; width: 100px; height: 8px; background: #9a97ad"></div>
+      <div class="dot" style="left: 108px; top: 518px"></div><div class="dot" style="left: 154px; top: 512px; width: 34px; height: 34px"></div><div class="dot" style="left: 206px; top: 518px"></div>
+    </div>
+
+    <div class="key" style="left: 110px; top: 816px"><i></i><span data-t="key"></span></div>
+
+    <script>
+      window.L = {
+        zh: { a: '導覽列、分頁列', b: '跳出來的面板', c: '照片上的資訊卡', key: '虛線框起來的就是毛玻璃那一層' },
+        en: { a: 'Nav and tab bars', b: 'Sheets and dialogs', c: 'Cards on photos', key: 'The dashed boxes are the frosted glass' },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
