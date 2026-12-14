@@ -86,6 +86,29 @@ sections:
           and you can make precise changes to text, shapes and layouts and
           review feedback together.
         zh: 12 月 3 日的更新最跳 tone：在 ChatGPT 裡安裝 Figma 外掛之後，可以直接在對話裡開一張即時的 Figma 畫布，隊友的修改會即時出現，也能精確調整文字、形狀和版面，一起看回饋。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          These new features are best at sorting things out. After a
+          workshop, with the board covered in sticky notes, let the
+          agent group them and turn them into a spec; if you have a talk
+          or a script, let it split the text into slides; and at
+          handoff, engineers can ask the agent in Dev Mode what changed
+          between versions, or for a snippet of code.
+        zh: 這幾個新功能，最適合拿來做「整理」的工作。開完工作坊、白板上貼滿便利貼之後，讓 agent 分群、整理成 Spec；手上有一份講稿或腳本，讓它拆成一張張投影片；到了交付的時候，工程師可以先問 Dev Mode 裡的 agent，看兩個版本差在哪、要一段程式碼。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: sticky notes sorted into three groups above a document; a script split into three slides; two versions of a screen side by side above a code snippet. The parts the agent puts together are outlined with a purple dashed line
+        zh: >-
+          三個灰色線框：便利貼分成三群，下面整理成一份文件；一段腳本拆成三張投影片；兩個版本的畫面並排，下面是一段程式碼。agent 整理出來的部分用紫色虛線框起來
+      caption:
+        en: >-
+          All three start with a pile of material and tidy it up: sticky notes into a spec, a script into slides, designs into code.
+        zh: >-
+          三個都是「先有一堆東西，再整理」：便利貼變成 Spec、腳本變成投影片、設計稿變成程式碼。
 sources:
   - label:
       en: 'Figma Blog: The Figma agent is now available in FigJam and Slides'
