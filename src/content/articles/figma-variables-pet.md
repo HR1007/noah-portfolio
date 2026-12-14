@@ -104,6 +104,30 @@ sections:
           Education, Organization, Government or Enterprise plan, plus edit
           access to the file.
         zh: 變數本身所有方案都能用，但要在原型裡用變數、運算式和條件判斷，就得是 Professional、Education、Organization、Government 或 Enterprise 方案，而且要有檔案的編輯權限。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          Whenever a prototype has to remember what someone did,
+          variables and conditions come in. Three cases come up most: a
+          cart, where tapping plus or minus updates the subtotal and the
+          number on the cart icon; a form, where the submit button only
+          works once every field is filled in; and settings switches
+          like dark mode or notifications, where flipping one changes
+          the other screens too.
+        zh: 只要原型得「記住」使用者做了什麼，就用得上變數和條件。最常見的有三種：購物車，按加減改數量，小計和購物車上的數字跟著變；表單，每一欄都填好了，送出按鈕才能按；還有深色模式、通知這類設定開關，切換之後，其他畫面也跟著換。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: a cart where the quantity goes up and down and the subtotal follows; a form whose submit button lights up once every field is filled; a settings page with a dark mode switch and its lower half already dark. The parts bound to variables are outlined with a teal dashed line
+        zh: >-
+          三個灰色線框：可以加減數量、小計跟著變的購物車；每一欄都填好、送出按鈕亮起來的表單；有深色模式開關、下半部已經變暗的設定頁。綁了變數的地方用藍綠色虛線框起來
+      caption:
+        en: >-
+          Each one has something to remember: a quantity, whether the form is complete, whether a switch is on.
+        zh: >-
+          三個都有要記住的東西：數量、填完了沒有、開關是開還是關。
 playground:
   kind: variables
   heading:

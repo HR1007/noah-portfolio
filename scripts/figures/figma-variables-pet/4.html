@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- 變數與條件 §4「適合用在哪些地方」：購物車數量和小計、填完才能送出的表單、深色模式這類開關（線框示意） -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="../wire.css" />
+    <style>
+      .num { display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #2a2540; }
+      .qty { display: flex; align-items: center; gap: 6px; }
+      .qty .b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--w4); font-size: 24px; font-weight: 700; color: #4d4a62; line-height: 1; }
+      .qty .num { width: 34px; height: 34px; border-radius: 8px; }
+      .cart { position: absolute; right: 26px; top: 34px; width: 44px; height: 44px; border-radius: 12px; background: var(--w2); }
+      .badge { position: absolute; right: -12px; top: -12px; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+      .input { flex: none; height: 52px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px var(--w3); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+      .tick { width: 22px; height: 12px; border-left: 4px solid var(--w4); border-bottom: 4px solid var(--w4); transform: rotate(-45deg) translate(2px, -3px); }
+      .sw { flex: none; position: relative; width: 60px; height: 34px; border-radius: 17px; background: var(--w2); }
+      .sw::after { content: ''; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(42, 37, 64, 0.2); }
+      .sw.on { background: #4d4a62; }
+      .sw.on::after { left: 30px; }
+    </style>
+  </head>
+  <body style="--hl: #13a89e">
+    <!-- 1 購物車數量和小計 -->
+    <div class="label" style="left: 110px" data-t="a"></div>
+    <div class="wire" style="left: 110px; width: 300px; height: 600px">
+      <div class="ln dk" style="position: absolute; left: 26px; top: 48px; width: 110px; height: 18px"></div>
+      <div class="cart"><div class="badge num hl">2</div></div>
+      <div class="col" style="position: absolute; left: 22px; right: 22px; top: 120px; gap: 22px">
+        <div class="row" style="gap: 12px"><div class="bk" style="width: 52px; height: 52px"></div><div class="col" style="gap: 10px"><div class="ln dk" style="width: 56px"></div><div class="ln" style="width: 40px"></div></div><div class="qty" style="margin-left: auto"><div class="b">−</div><div class="num hl">1</div><div class="b">+</div></div></div>
+        <div class="row" style="gap: 12px"><div class="bk" style="width: 52px; height: 52px"></div><div class="col" style="gap: 10px"><div class="ln dk" style="width: 60px"></div><div class="ln" style="width: 34px"></div></div><div class="qty" style="margin-left: auto"><div class="b">−</div><div class="num hl">1</div><div class="b">+</div></div></div>
+      </div>
+      <div style="position: absolute; left: 22px; right: 22px; top: 330px; height: 2px; background: var(--w2)"></div>
+      <div class="row" style="position: absolute; left: 22px; right: 22px; top: 360px"><div class="ln" style="width: 60px"></div><div class="hl" style="margin-left: auto; padding: 10px 12px; border-radius: 8px"><div class="ln dk" style="width: 90px; height: 18px"></div></div></div>
+      <div class="pl" style="position: absolute; left: 22px; right: 22px; bottom: 36px; height: 54px"></div>
+    </div>
+
+    <!-- 2 填完才能送出的表單 -->
+    <div class="label" style="left: 560px" data-t="b"></div>
+    <div class="wire col" style="left: 560px; width: 300px; height: 600px; padding: 40px 24px; gap: 12px">
+      <div class="ln dk" style="width: 150px; height: 18px; margin-bottom: 14px"></div>
+      <div class="ln" style="width: 70px"></div>
+      <div class="input"><div class="ln dk" style="width: 110px"></div><div class="tick"></div></div>
+      <div class="ln" style="width: 90px; margin-top: 6px"></div>
+      <div class="input"><div class="ln dk" style="width: 140px"></div><div class="tick"></div></div>
+      <div class="ln" style="width: 60px; margin-top: 6px"></div>
+      <div class="input"><div class="ln dk" style="width: 90px"></div><div class="tick"></div></div>
+      <div class="pl hl" style="height: 54px; margin-top: auto; background: #4d4a62"></div>
+    </div>
+
+    <!-- 3 深色模式這類開關 -->
+    <div class="label" style="left: 1010px" data-t="c"></div>
+    <div class="wire" style="left: 1010px; width: 330px; height: 600px">
+      <div class="ln dk" style="position: absolute; left: 26px; top: 48px; width: 110px; height: 18px"></div>
+      <div class="col" style="position: absolute; left: 14px; right: 14px; top: 96px; gap: 6px">
+        <div class="row hl" style="gap: 14px; padding: 14px 12px; border-radius: 12px"><div class="ln dk" style="width: 120px"></div><div class="sw on" style="margin-left: auto"></div></div>
+        <div class="row" style="gap: 14px; padding: 14px 12px"><div class="ln dk" style="width: 90px"></div><div class="sw" style="margin-left: auto"></div></div>
+        <div class="row" style="gap: 14px; padding: 14px 12px"><div class="ln dk" style="width: 140px"></div><div class="sw" style="margin-left: auto"></div></div>
+      </div>
+      <div class="col" style="position: absolute; left: 0; right: 0; bottom: 0; height: 300px; gap: 14px; padding: 30px 26px; background: #2a2540">
+        <div class="bk" style="height: 110px; background: #4d4a62"></div>
+        <div class="ln" style="width: 180px; background: #6b6880"></div>
+        <div class="ln" style="width: 240px; background: #4d4a62"></div>
+        <div class="ln" style="width: 200px; background: #4d4a62"></div>
+      </div>
+    </div>
+
+    <div class="key"><i></i><span data-t="key"></span></div>
+
+    <script>
+      window.L = {
+        zh: { a: '購物車數量和小計', b: '填完才能送出的表單', c: '深色模式這類開關', key: '藍綠色虛線是綁了變數的地方' },
+        en: { a: 'Cart quantity and subtotal', b: 'Forms that need every field', c: 'Switches like dark mode', key: 'Teal dashed: parts bound to a variable' },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
