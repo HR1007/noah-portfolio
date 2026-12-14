@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  「Figma 功能介紹」三篇文章的示範台：一個長得像 Figma 編輯器的網頁，在這裡把每篇的四個步驟
+  「Figma 功能介紹」四篇文章的示範台：一個長得像 Figma 編輯器的網頁，在這裡把每篇的步驟
   實際做一遍，用來截每一步的畫面、也給 npm run demo:record 錄示範影片。
 
   為什麼不直接在 Figma 裡做：Figma 的 3D transform 只能用官方外掛設定（我們的自動化工具設不了），
@@ -10,8 +10,8 @@
   這是示意介面，不是 Figma 截圖：不放 Figma 的商標，右上角固定標「示意介面」。
 
   網址參數：
-    ?demo=3d | components | autolayout   哪一篇
-    &step=0–4                             直接停在做完第幾步的狀態（截圖用；0 是起始畫面）
+    ?demo=3d | components | autolayout | glass   哪一篇
+    &step=0–4                             直接停在做完第幾步的狀態（截圖用；0 是起始畫面；毛玻璃有 5 步，到 5）
     &pets=0                               不要像素寵物（預設每點一下就跳出一隻，見 pets.js）
   錄影時由 scripts/demos/figma-*.mjs 一步一步點；組合鍵（⌥⌘K、⇧A）錄影工具按不了，
   改呼叫 window.sim.press()，畫面上方會浮出按鍵提示，跟真的按下去一樣。
@@ -164,6 +164,13 @@
   .chips.al > .chip { position: static; }
   .chips.fill { align-self: stretch; }
   .chips.wrap { flex-wrap: wrap; }
+
+  /* ---------- 舞台內容：毛玻璃（背景跟文章的圖解、互動示範同一組：靛藍底、白色斜紋、四個色塊） ---------- */
+  .gl-bg { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.3) 0 3px, transparent 3px 22px), #6c63ff; }
+  .gl-blob { position: absolute; border-radius: 50%; }
+  .pane { position: absolute; left: 360px; top: 224px; width: 560px; height: 352px; border: 1px solid transparent; border-radius: 24px; transition: background-color 0.3s, backdrop-filter 0.4s, border-color 0.3s, box-shadow 0.3s; }
+  .fx { margin-top: 10px; }
+  .fx + .fx { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -218,6 +225,8 @@ const ICON = {
   down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 3v10M4.5 9.5L8 13l3.5-3.5"/></svg>',
   right: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5"/></svg>',
   wrap: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h9a2.5 2.5 0 0 1 0 5h-6M7.5 7l-2 2 2 2M2.5 13h4"/></svg>',
+  bblur: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><circle cx="8" cy="8" r="2.5" stroke-dasharray="1.5 1.5"/></svg>',
+  shadow: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="2.5" width="9" height="9" rx="1.5"/><path d="M13.5 5v7a1.5 1.5 0 0 1-1.5 1.5H5" stroke-linecap="round"/></svg>',
 };
 
 // ---------- 共用：選取、按鍵提示、欄位 ----------
@@ -591,13 +600,93 @@ document.addEventListener('mousedown', (e) => {
   select(id, { add: e.shiftKey || sim.shift });
 });
 
+// ============================================================
+// 07 毛玻璃：彩色背景上一個白色的框（填色 100%），照文章五步疊成玻璃
+// ============================================================
+const GL = {
+  file: '07 毛玻璃',
+  // 數值的初始值照 Figma 新加上去時的預設（背景模糊 4、陰影 Y 4／模糊 4／黑色 25%），錄影時再改成文章的數字
+  s: { fill: 100, blur: false, blurV: 4, stroke: false, strokeOp: 100, shadow: false, sy: 4, sb: 4, sop: 25, menu: false },
+  mount() {
+    const blobs = [
+      ['#ff7a5c', 250, 130, 300, 300, '50%'],
+      ['#ff24bd', 700, 150, 180, 180, '50%'],
+      ['#ffc24b', 470, 520, 420, 160, '999px'],
+      ['#2ec4b6', 790, 380, 260, 260, '50%'],
+    ].map(([c, x, y, w, h, r]) => `<div class="gl-blob" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r};background:${c}"></div>`).join('');
+    $('#stage').innerHTML = `<div class="gl-bg" data-id="bg">${blobs}</div><div class="pane" data-id="pane"></div>`;
+  },
+  // 舞台只改樣式、不重畫，數值變化才有過場（模糊慢慢糊開，而不是一下跳過去）
+  renderStage() {
+    const s = this.s, p = $('[data-id="pane"]');
+    p.style.backgroundColor = `rgba(255, 255, 255, ${s.fill / 100})`;
+    p.style.backdropFilter = s.blur ? `blur(${s.blurV}px)` : 'none';
+    p.style.borderColor = s.stroke ? `rgba(255, 255, 255, ${s.strokeOp / 100})` : 'transparent';
+    p.style.boxShadow = s.shadow ? `0 ${s.sy}px ${s.sb}px rgba(0, 0, 0, ${s.sop / 100})` : 'none';
+  },
+  layers() {
+    return [
+      { id: 'stage', name: '示範舞台', icon: 'frame', depth: 0 },
+      { id: 'pane', name: '玻璃', icon: 'frame', depth: 1 },
+      { id: 'bg', name: '背景', icon: 'rect', depth: 1 },
+    ];
+  },
+  props() {
+    const s = this.s, id = selected[0];
+    const white = (inputId) => `<label class="fld"><span class="swatch" style="background:#fff"></span><input${inputId ? ` id="${inputId}"` : ''} value="FFFFFF" spellcheck="false"></label>`;
+    if (!id) return `<div class="sec"><p class="hint">在圖層面板選一個物件</p></div>`;
+    if (id === 'bg') return `<div class="sec"><div class="who">${ICON.rect}背景</div><div class="row">${field('f-w', 'W', 1280)}${field('f-h', 'H', 800)}</div><p class="hint">玻璃底下要有東西，背景模糊才有東西可以糊。</p></div>`;
+    if (id !== 'pane') return `<div class="sec"><div class="who">${ICON.frame}示範舞台</div><div class="row">${field('f-w', 'W', 1280)}${field('f-h', 'H', 800)}</div></div>`;
+    const menu = `<div class="menu"><div data-menu="shadow" class="${s.blur && !s.shadow ? 'hot' : ''}">Drop shadow</div><div>Inner shadow</div><div>Layer blur</div><div data-menu="bblur" class="${s.blur ? '' : 'hot'}">Background blur</div><div>Glass</div></div>`;
+    return `<div class="sec"><div class="who">${ICON.frame}玻璃</div><div class="row">${field('f-w', 'W', 560)}${field('f-h', 'H', 352)}</div><div class="row one">${field('f-r', '圓角', 24)}</div></div>
+      <div class="sec"><h3>填色</h3><div class="row">${white()}${field('f-fill', '', s.fill, '%')}</div></div>
+      <div class="sec"><h3>描邊${s.stroke ? '' : '<button class="plus" id="stroke-add" title="加入描邊">+</button>'}</h3>
+        ${s.stroke ? `<div class="row">${white()}${field('f-strokeop', '', s.strokeOp, '%')}</div><div class="row"><div class="sel-btn"><span>Inside</span><span class="muted">▾</span></div>${field('f-sw', '粗細', 1)}</div>` : ''}</div>
+      <div class="sec"><h3>效果<button class="plus" id="effects-add" title="加入效果">+</button></h3>
+        ${s.menu ? menu : ''}
+        ${s.blur ? `<div class="fx"><div class="effect">${ICON.bblur}Background blur</div><div class="row one">${field('f-bblur', '模糊', s.blurV)}</div></div>` : ''}
+        ${s.shadow ? `<div class="fx"><div class="effect">${ICON.shadow}Drop shadow</div><div class="row">${field('f-sx', 'X', 0)}${field('f-sy', 'Y', s.sy)}</div><div class="row">${field('f-sb', '模糊', s.sb)}${field('f-ss', '擴散', 0)}</div>
+          <div class="row"><label class="fld"><span class="swatch" style="background:#000"></span><input value="000000" spellcheck="false"></label>${field('f-shop', '', s.sop, '%')}</div></div>` : ''}
+      </div>`;
+  },
+  bindProps() {
+    const s = this.s;
+    const pct = (v) => Math.max(0, Math.min(100, v));
+    $('#effects-add')?.addEventListener('click', () => { s.menu = !s.menu; render(); });
+    $('[data-menu="bblur"]')?.addEventListener('click', () => { s.menu = false; s.blur = true; render(); });
+    $('[data-menu="shadow"]')?.addEventListener('click', () => { s.menu = false; s.shadow = true; render(); });
+    $('#stroke-add')?.addEventListener('click', () => { s.stroke = true; render(); });
+    bindNum('f-fill', (v) => { s.fill = pct(v); this.renderStage(); });
+    bindNum('f-bblur', (v) => { s.blurV = Math.max(0, v); this.renderStage(); });
+    bindNum('f-strokeop', (v) => { s.strokeOp = pct(v); this.renderStage(); });
+    bindNum('f-sy', (v) => { s.sy = v; this.renderStage(); });
+    bindNum('f-sb', (v) => { s.sb = Math.max(0, v); this.renderStage(); });
+    bindNum('f-shop', (v) => { s.sop = pct(v); this.renderStage(); });
+  },
+  steps: [
+    () => select([]),
+    () => select('bg'),
+    (s) => { s.fill = 15; select('pane'); },
+    (s) => { Object.assign(s, { blur: true, blurV: 32 }); select('pane'); },
+    (s) => { Object.assign(s, { stroke: true, strokeOp: 40 }); select('pane'); },
+    (s) => { Object.assign(s, { shadow: true, sy: 12, sb: 32, sop: 12 }); select('pane'); },
+  ],
+};
+document.addEventListener('mousedown', (e) => {
+  if (DEMO !== 'glass') return;
+  const el = e.target.closest('#stage [data-id]');
+  if (el) select(el.dataset.id);
+  // 點畫布空白處取消選取：特寫時選取框不會蓋住 1px 的描邊
+  else if (e.target === $('#canvas')) select([]);
+});
+
 // ---------- 啟動 ----------
-const demo = { '3d': D3, components: COMP, autolayout: AL }[DEMO];
+const demo = { '3d': D3, components: COMP, autolayout: AL, glass: GL }[DEMO];
 $('#file').innerHTML = `Figma 功能介紹 <span>/</span> ${demo.file}`;
 demo.mount();
 layout();
 addEventListener('resize', layout);
-const step = Math.max(0, Math.min(4, +(params.get('step') || 0)));
+const step = Math.max(0, Math.min(demo.steps.length - 1, +(params.get('step') || 0)));
 for (let i = 0; i <= step; i++) demo.steps[i](demo.s);
 render();
 
@@ -620,8 +709,8 @@ addEventListener('keydown', (e) => {
 });
 $('#tb-component').addEventListener('click', () => sim.press('Alt+Meta+K'));
 
-// 像素寵物：每支影片的主角跟文章對應（3D → 方方、元件 → 元元、自動版面 → 疊疊）
-if (params.get('pets') !== '0') pets.start({ main: { '3d': 'cubo', components: 'compo', autolayout: 'stacky' }[DEMO] });
+// 像素寵物：每支影片的主角跟文章對應（3D → 方方、元件 → 元元、自動版面 → 疊疊）；毛玻璃沒有專屬角色，借疊疊出場
+if (params.get('pets') !== '0') pets.start({ main: { '3d': 'cubo', components: 'compo', autolayout: 'stacky', glass: 'stacky' }[DEMO] });
 </script>
 </body>
 </html>
