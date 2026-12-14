@@ -74,6 +74,16 @@ steps:
           like a card rather than glass.
         zh: 加一個 Drop shadow：黑色 10% 到 15%，Y 位移 8 到 16，模糊 24 到 40。陰影要淡、要散，太重的話看起來會像卡片，而不像玻璃。
       code: 'box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12)'
+video:
+  heading:
+    en: Walkthrough
+    zh: 操作示意
+  caption:
+    en: From a plain white frame to frosted glass, layer by layer, then the fill goes back to 100% to show the blur being covered.
+    zh: 從一個白色的框開始，一層一層疊成毛玻璃；最後把填色改回 100%，看模糊怎麼被蓋住。
+  alt:
+    en: Screen recording of building frosted glass layer by layer in a Figma-like mock interface
+    zh: 在仿 Figma 的示意介面裡一層一層疊出毛玻璃的錄影
 sections:
   - heading:
       en: Adding the layers one by one
