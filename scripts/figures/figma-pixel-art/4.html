@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- 像素插圖 §4「適合用在哪些地方」：頭像和小角色、遊戲角色和道具、小圖示和貼圖（線框示意） -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="../wire.css" />
+    <style>
+      canvas { display: block; image-rendering: pixelated; }
+      .ava { position: absolute; left: 92px; top: 118px; padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 8px 18px rgba(42, 37, 64, 0.14); }
+      .tile { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 16px; background: #f1f0f5; }
+      .brick { position: absolute; height: 34px; background: repeating-linear-gradient(90deg, var(--w3) 0 32px, #b9b6c9 32px 34px); }
+      .cloud { position: absolute; height: 30px; border-radius: 15px; background: #fff; }
+    </style>
+  </head>
+  <body style="--hl: #e5484d">
+    <!-- 1 頭像和小角色 -->
+    <div class="label" style="left: 110px" data-t="a"></div>
+    <div class="wire" style="left: 110px; width: 300px; height: 600px">
+      <div class="bk" style="position: absolute; left: 0; right: 0; top: 0; height: 170px; border-radius: 0"></div>
+      <div class="ava hl"><canvas data-px="face" data-cell="8"></canvas></div>
+      <div class="col" style="position: absolute; left: 26px; right: 26px; top: 270px; gap: 12px; align-items: center">
+        <div class="ln dk" style="width: 140px; height: 18px"></div>
+        <div class="ln" style="width: 100px"></div>
+        <div class="row" style="gap: 12px; margin-top: 12px"><div class="pl" style="width: 110px; height: 44px"></div><div class="pl" style="width: 110px; height: 44px; background: var(--w2)"></div></div>
+        <div class="ln" style="width: 230px; margin-top: 28px"></div>
+        <div class="ln" style="width: 200px"></div>
+        <div class="ln" style="width: 220px"></div>
+      </div>
+    </div>
+
+    <!-- 2 遊戲角色和道具 -->
+    <div class="label" style="left: 560px" data-t="b"></div>
+    <div class="wire flat" style="left: 560px; width: 330px; height: 600px; background: #f1f0f5">
+      <div class="cloud" style="left: 40px; top: 70px; width: 90px"></div>
+      <div class="cloud" style="left: 200px; top: 120px; width: 70px"></div>
+      <div class="brick" style="left: 170px; top: 330px; width: 136px"></div>
+      <div class="hl" style="position: absolute; left: 180px; top: 248px; display: flex; gap: 10px; padding: 8px"><canvas data-px="coin" data-cell="6"></canvas><canvas data-px="coin" data-cell="6"></canvas></div>
+      <div class="hl" style="position: absolute; left: 56px; top: 420px; padding: 8px"><canvas data-px="hero" data-cell="8"></canvas></div>
+      <div class="brick" style="left: 0; right: 0; bottom: 0; height: 68px; background: repeating-linear-gradient(90deg, var(--w3) 0 32px, #b9b6c9 32px 34px)"></div>
+    </div>
+
+    <!-- 3 小圖示和貼圖 -->
+    <div class="label" style="left: 1010px" data-t="c"></div>
+    <div class="wire col" style="left: 1010px; width: 330px; height: 600px; padding: 40px 28px; gap: 20px">
+      <div class="ln dk" style="width: 140px; height: 18px"></div>
+      <div class="hl" style="display: grid; grid-template-columns: repeat(3, 74px); gap: 16px; padding: 14px; justify-content: center">
+        <div class="tile"><canvas data-px="heart" data-cell="5"></canvas></div>
+        <div class="tile"><canvas data-px="star" data-cell="5"></canvas></div>
+        <div class="tile"><canvas data-px="home" data-cell="5"></canvas></div>
+        <div class="tile"><canvas data-px="smile" data-cell="5"></canvas></div>
+        <div class="tile"><canvas data-px="heart" data-cell="5"></canvas></div>
+        <div class="tile"><canvas data-px="star" data-cell="5"></canvas></div>
+      </div>
+      <div class="ln" style="width: 230px"></div>
+      <div class="ln" style="width: 190px"></div>
+      <div class="hl row" style="margin-top: auto; justify-content: space-around; padding: 16px 10px; border-radius: 14px; background: #f1f0f5">
+        <canvas data-px="home" data-cell="3"></canvas><canvas data-px="heart" data-cell="3"></canvas><canvas data-px="star" data-cell="3"></canvas><canvas data-px="smile" data-cell="3"></canvas>
+      </div>
+    </div>
+
+    <div class="key"><i></i><span data-t="key"></span></div>
+
+    <script>
+      window.L = {
+        zh: { a: '頭像、小角色', b: '遊戲角色和道具', c: '小圖示、貼圖', key: '紅色虛線框起來的是像素插圖' },
+        en: { a: 'Avatars and characters', b: 'Game characters and items', c: 'Small icons and stickers', key: 'Red dashed: the pixel art' },
+      };
+      // x 深灰、o 淺灰、. 透明
+      const PX = {
+        face: ['..xxxxxxxx..', '.xxxxxxxxxx.', 'xxxxxxxxxxxx', 'xoooooooooox', 'xooxooooxoox', 'xooxooooxoox', 'xoooooooooox', 'xoxooooooxox', 'xooxxxxxxoox', 'xoooooooooox', '.xoooooooox.', '..xxxxxxxx..'],
+        hero: ['...xxxx...', '..xxxxxx..', '..xoxxox..', '..xxxxxx..', '...xxxx...', '.xxxxxxxx.', 'x.xxxxxx.x', '..xxxxxx..', '..xx..xx..', '..xx..xx..', '.xxx..xxx.'],
+        coin: ['.xxxx.', 'xxooxx', 'xxooxx', 'xxooxx', 'xxooxx', '.xxxx.'],
+        heart: ['.xx..xx.', 'xxxxxxxx', 'xxxxxxxx', 'xxxxxxxx', '.xxxxxx.', '..xxxx..', '...xx...', '........'],
+        star: ['...xx...', '...xx...', 'xxxxxxxx', '.xxxxxx.', '..xxxx..', '.xx..xx.', 'xx....xx', '........'],
+        home: ['...xx...', '..xxxx..', '.xxxxxx.', 'xxxxxxxx', '.xx..xx.', '.xx..xx.', '.xxxxxx.', '........'],
+        smile: ['.xxxxxx.', 'xoooooox', 'xoxooxox', 'xoooooox', 'xoxooxox', 'xooxxoox', 'xoooooox', '.xxxxxx.'],
+      };
+      const C = { x: '#6b6880', o: '#dedbe8' };
+      window.draw = () => {
+        for (const cv of document.querySelectorAll('canvas[data-px]')) {
+          const map = PX[cv.dataset.px], s = +cv.dataset.cell;
+          cv.width = map[0].length * s; cv.height = map.length * s;
+          const x = cv.getContext('2d');
+          map.forEach((row, j) => [...row].forEach((ch, i) => { if (C[ch]) { x.fillStyle = C[ch]; x.fillRect(i * s, j * s, s, s); } }));
+        }
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>

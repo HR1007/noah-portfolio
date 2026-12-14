@@ -109,6 +109,28 @@ sections:
           pixel character gets you comfortable with guides, alignment and big
           nudge, and those are things you use every day in interface design.
         zh: Layout guide 除了均分的格線，還有 column 和 row 兩種，排網頁和 App 的欄位用的就是它。畫一隻像素角色，會讓人對格線、對齊和 big nudge 熟很多，而回到介面設計時，這些都是每天在用的東西。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          Pixel art suits small things: with only a few squares to work
+          with, it's recognisable at a glance. Three uses come up most:
+          avatars and little characters, like the pixel pets on this
+          blog; characters and items in games; and icons and stickers,
+          whose shapes stay clear even when they're shown tiny.
+        zh: 像素插圖適合用在「小」的地方：格子少，反而一眼就認得出來。最常見的有三種：頭像和小角色，像這個部落格裡的像素寵物；遊戲裡的角色和道具；還有圖示和貼圖，就算顯示得很小，形狀也還是清楚。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: a pixel avatar on a profile; a pixel character and coins in a game screen; a set of small pixel icons with an even smaller row at the bottom. The pixel art is outlined with a red dashed line
+        zh: >-
+          三個灰色線框：個人檔案上的像素頭像；遊戲畫面裡的像素角色和金幣；一組小小的像素圖示，最下面還有縮得更小的一排。像素插圖用紅色虛線框起來
+      caption:
+        en: >-
+          All three are small: an avatar, a game character, a set of icons. Fewer squares make them easier to recognise.
+        zh: >-
+          三個都很小：頭像、遊戲角色、圖示，格子少反而好認。
 playground:
   kind: pixelArt
   heading:
