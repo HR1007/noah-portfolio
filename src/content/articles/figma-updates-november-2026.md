@@ -71,6 +71,31 @@ sections:
           frame preview slider, a page dropdown, share links, exporting
           individual sections and images, and resuming where you left off.
         zh: 10 月 23 日起，iPhone Duo 和 iPhone 18 的 frame 預設尺寸已經可以直接選。11 月 20 日，手機 App 裡的 FigJam 也補上了設計檔已有的功能：留言標示、frame 預覽滑桿、頁面下拉選單、分享連結、單獨匯出區塊和圖片，以及從上次離開的地方繼續。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          The three features in this update suit quite different jobs.
+          3D transform is for heroes and product cards that need some
+          depth; Motion's physics-based springs suit small animations
+          like a button press or a panel sliding up, where a little
+          momentum makes the movement feel more natural; and getting
+          several images from one prompt helps most at the start, when
+          you're still looking for a direction and want to compare a few
+          before picking one to refine.
+        zh: 這次更新的三個功能，用的地方都不太一樣。3D transform 適合主視覺和產品卡片，讓畫面有前後層次；Motion 的物理彈簧適合按鈕按下去、面板拉上來這類小動畫，動作帶一點慣性，手感會自然一些；一次生好幾張圖，則適合剛開始找方向的時候，同一個提示詞多看幾種，再挑一張繼續改。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: a few cards tilted and staggered front to back; a panel sliding up, with a spring curve above it that overshoots a little before settling; four images from one prompt with one of them picked. The features from this update are outlined with a pink dashed line
+        zh: >-
+          三個灰色線框：幾張斜放、前後錯開的卡片；從下面滑上來的面板，上方畫著衝過頭一點再停下的彈簧曲線；同一個提示詞生出的四張圖，其中一張被選起來。這次更新的功能用粉紅色虛線框起來
+      caption:
+        en: >-
+          From left to right: 3D transform, physics-based springs, several images from one prompt.
+        zh: >-
+          由左到右：3D transform、物理彈簧、一次生好幾張圖。
 sources:
   - label:
       en: 'Figma release notes: Design in 3D, natively in Figma, and ship directly to code'
