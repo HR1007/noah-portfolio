@@ -99,6 +99,30 @@ sections:
           The main component is the definition, an instance is a use, and an override is a prop.
         zh: >-
           主元件是定義，實例是使用的地方，覆寫就是傳進去的 props。
+  - heading:
+      en: Where to use it
+      zh: 適合用在哪些地方
+    paragraphs:
+      - en: >-
+          Anything that shows up more than once is worth making into a
+          component. Three kinds come up most: small parts used
+          everywhere, like buttons and inputs; the nav bar and footer on
+          every page, so one change updates them all; and cards that
+          share a layout but not their content, like product or article
+          cards, where the main component handles the layout and each
+          instance only swaps the text and image.
+        zh: 只要同一個東西會出現兩次以上，就值得做成元件。最常見的有三種：按鈕、輸入框這類到處都用的小元件；每一頁都有的導覽列和頁尾，改一次，所有頁面一起換；還有商品卡、文章卡這種版面一樣、只換內容的卡片，主元件管版面，實例上只改文字和圖片。
+    figure:
+      alt:
+        en: >-
+          Three grey wireframes: inputs and buttons on a screen; three pages sharing one nav bar and footer; three cards with the same layout and different content. The component instances are outlined with a purple dashed line
+        zh: >-
+          三個灰色線框：畫面上的輸入框和按鈕；三個頁面共用同一個導覽列和頁尾；三張版面一樣、內容不同的卡片。元件的實例都用紫色虛線框起來
+      caption:
+        en: >-
+          Small parts used everywhere on the left, blocks shared by every page in the middle, and one card with different content on the right.
+        zh: >-
+          左邊是到處都用的小元件，中間是每一頁共用的區塊，右邊是同一張卡片換上不同內容。
 playground:
   kind: components
   heading:
