@@ -753,6 +753,130 @@ sections:
         alt:
           en: Mockup of a phone showing a black wallpaper with the white NF logo
           zh: 手機桌布 mockup，黑底白色 NF 標誌
+  - type: textSection
+    eyebrow:
+      en: CAMPAIGNS
+      zh: 社群活動
+    heading:
+      en: One campaign, more than one post
+      zh: 一檔活動，不只一張圖
+    paragraphs:
+      - en: >-
+          Once the templates made everyday posting easy, I put my effort into
+          planning campaigns. A campaign is planned as a set: a post, a few
+          stories, and mockup posts that put the key visual into a real-world
+          scene.
+        zh: 模板讓每天發文變簡單之後，我把力氣放在活動的企劃上。一檔活動是成套規劃的：一張貼文、幾則限時動態，再加上把主視覺放進實物場景的樣機貼文。
+      - en: >-
+          From a human factors angle I cared about two things. The first is
+          curiosity: a story asks "Guess the Christmas gift?" and holds the
+          answer back for the next one, which gives people a reason to tap on.
+          That's the information gap at work. The second is rhythm: every
+          campaign comes in a red and a white version, so they can alternate
+          in the grid instead of turning it into one block of colour.
+        zh: 從人因的角度，我在意兩件事。第一是好奇心：限動先丟出一題「猜猜聖誕禮物是什麼？」，答案留到下一則，讓人有理由點下去，這就是資訊缺口的作用。第二是節奏：每檔活動都做紅、白兩個版本，排進九宮格時可以交錯，版面才不會一整片都是同一個顏色。
+  - type: researchFramework
+    layout: stacked
+    eyebrow:
+      en: HEAD CHRISTMAS SALE
+      zh: HEAD 聖誕特惠
+    heading:
+      en: One storyline, guess first and then reveal
+      zh: 一條故事線：先猜，再揭曉
+    paragraphs:
+      - en: >-
+          The Christmas sale on HEAD shoes became five frames. The post
+          announces the offer; the first story shows only a gift with a
+          question mark and asks people to guess in the comments; the second
+          reveals it's HEAD shoes; and finally the same key visual goes into
+          mockups of a card and envelope and an outdoor sign, posted again so
+          the same campaign has something new to look at. Prices in this
+          portfolio are shown as xxx.
+        zh: HEAD 球鞋的聖誕特惠拆成五個畫面：貼文先公布優惠；限動第一則只放一個打了問號的禮物，請大家留言猜；第二則揭曉是 HEAD 球鞋；最後把同一張主視覺放進卡片信封和戶外立牌的樣機裡再發一次，讓同一檔活動有新的看點。作品集裡的價格都改成 xxx。
+    ratio: 8/3
+    alt:
+      en: >-
+        HEAD Christmas sale in five frames: the offer post, a story asking
+        people to guess the gift, a story revealing HEAD shoes, and mockups of
+        a card with envelope and an outdoor sign; prices shown as xxx
+      zh: HEAD 聖誕特惠的五個畫面：公布優惠的貼文、猜猜禮物的限動、揭曉是 HEAD 球鞋的限動，以及卡片信封和戶外立牌的樣機貼文；價格以 xxx 表示
+  - type: featureSplit
+    eyebrow:
+      en: NF BACKPACK RESTOCK
+      zh: NF 背包補貨
+    heading:
+      en: One selling point per slide
+      zh: 一張圖只講一個賣點
+    body:
+      en: >-
+        When the shop's own sports backpack came back in stock, I split its
+        selling points across a five-slide carousel. The first is the key
+        visual, The favourite is back; the other four each make one point: all
+        black and understated, a large divided main compartment, a separate
+        shoe pocket, and comfortable to carry. With one point per slide,
+        people swiping through don't have to hunt for what matters, and the
+        same set also went out as stories.
+      zh: 自家設計的運動後背包補貨時，我把賣點拆成五張輪播：第一張是「人氣王回來了」的主視覺，後面四張各講一件事：全黑低調、大容量分層主艙、獨立鞋艙、背起來穩。一張只說一件事，滑過去的人不用在一張圖裡找重點；同一組圖也另外出了限時動態的版本。
+    imagePosition: left
+    ratio: 9/11
+    alt:
+      en: >-
+        Five carousel slides for the NF sports backpack: a large key visual
+        saying the favourite is back, then slides on the all-black design, the
+        divided main compartment, the shoe pocket and the adjustable straps
+      zh: NF 運動後背包的五張輪播：放大的「人氣王回來了」主視覺，以及全黑低調、大容量分層、獨立鞋艙、可調肩帶四張賣點圖
+  - type: researchFramework
+    layout: split
+    eyebrow:
+      en: MASCOTS & LINE STICKERS
+      zh: 吉祥物與 LINE 貼圖
+    heading:
+      en: Two bears, two tones of voice
+      zh: 兩隻熊，兩種語氣
+    paragraphs:
+      - en: >-
+          New Formosa Sport's original mascot is a black bear, and this time it
+          was planned into two LINE sticker sets with different tones. The
+          cute bear (8 stickers) covers everyday chat: likes, cheers, thanks,
+          good morning and "Let's play?". SMASH BEAR (16 stickers) is the
+          competitive one, with a sticker for each pickleball shot: smash,
+          dink, volley, lob, slice and more.
+        zh: 新寶島的原創吉祥物是一隻黑熊，這次企劃成兩組語氣不同的 LINE 貼圖。Q 版熊（8 款）負責日常聊天：讚、加油、謝謝、早安、約打球；重砲熊 SMASH BEAR（16 款）走競技風，殺球、丁克、截擊、高吊、切球這些匹克球術語，每一招都有一張。
+      - en: >-
+          Both sets are live in the LINE sticker shop, and a Facebook post
+          asked people to drop their favourite bear in the comments. For
+          players, stickers are something they actually use in their group
+          chats, so they stay on the phone far longer than an ad does.
+        zh: 兩組貼圖都已經在 LINE 貼圖小舖上架，FB 也發了推廣貼文，請大家在留言區丟一張最愛的熊熊。對球友來說，貼圖是聊天時真的會用到的東西，比一張廣告圖更容易留在手機裡。
+    ratio: 25/29
+    alt:
+      en: >-
+        The cute bear and SMASH BEAR mascots with their sticker counts, above
+        an overview of all 24 LINE stickers, from greetings to pickleball shots
+      zh: Q 版熊和重砲熊兩隻吉祥物與各自的貼圖數量，下面是全部 24 張 LINE 貼圖，從日常問候到匹克球招式
+  - type: researchFramework
+    layout: stacked
+    eyebrow:
+      en: INTRO & OUTRO
+      zh: 片頭片尾
+    heading:
+      en: A racing-style intro and outro
+      zh: 競速感的片頭片尾
+    paragraphs:
+      - en: >-
+          Videos get a racing-style intro and outro. The intro is on white, with
+          N and F rushing in from either side to form the logo; the outro
+          switches to red and ends on FOLLOW @newformosa1. Each lasts about
+          three seconds and comes in 16:9 and 9:16, so it can go on the front
+          and back of any video.
+        zh: 影片前後加上一組競速感的片頭片尾：片頭是白底，N 和 F 從兩側衝進來組成標誌；片尾換成紅底，最後停在「FOLLOW @newformosa1」。每支大約三秒，16:9 和 9:16 各一套，剪任何影片都能直接接上。
+    ratio: 30/7
+    alt:
+      en: >-
+        Four frames from the intro and outro: N and F racing in on white, the
+        logo forming, a dash across red, and the end card with FOLLOW
+        @newformosa1
+      zh: 片頭片尾的四個畫面：白底上 N 和 F 衝進來、標誌組成、紅底上再衝一次，以及停在 FOLLOW @newformosa1 的結尾
   - type: researchFramework
     layout: stacked
     eyebrow:
