@@ -1,0 +1,63 @@
+{
+  "dims": {
+    "faceW": 0.19,
+    "faceH": 0.28,
+    "neckW": 0.034,
+    "shoulderZ": 0.085,
+    "topRadius": 0.04,
+    "thickness": 0.016,
+    "guardR": 0.0088,
+    "guardStartZ": 0.008,
+    "handleLen": 0.14,
+    "handleW": 0.034,
+    "handleD": 0.027,
+    "texW": 1358,
+    "texH": 2000
+  },
+  "variants": {
+    "red": {
+      "label": "紅 RED",
+      "face": "#c8141c",
+      "stripes": ["#ffffff", "#ffffff", "#ffffff"],
+      "mark": "white",
+      "text": "#ffffff",
+      "guard": "#161616",
+      "grip": "#161616",
+      "collar": "#c8141c",
+      "cap": "#161616"
+    },
+    "black": {
+      "label": "黑 BLACK",
+      "face": "#1b1b1f",
+      "stripes": ["#c8141c", "#ffffff", "#c8141c"],
+      "mark": "red",
+      "text": "#ffffff",
+      "guard": "#c8141c",
+      "grip": "#c8141c",
+      "collar": "#1b1b1f",
+      "cap": "#c8141c"
+    },
+    "white": {
+      "label": "白 WHITE",
+      "face": "#f2f2ee",
+      "stripes": ["#c8141c", "#1b1b1f", "#c8141c"],
+      "mark": "red",
+      "text": "#1b1b1f",
+      "guard": "#c8141c",
+      "grip": "#c8141c",
+      "collar": "#f2f2ee",
+      "cap": "#c8141c"
+    },
+    "blue": {
+      "label": "藍 BLUE",
+      "face": "#2f6fb5",
+      "stripes": ["#ffffff", "#c8141c", "#ffffff"],
+      "mark": "white",
+      "text": "#ffffff",
+      "guard": "#f2f2ee",
+      "grip": "#f2f2ee",
+      "collar": "#2f6fb5",
+      "cap": "#f2f2ee"
+    }
+  }
+}
