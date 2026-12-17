@@ -47,6 +47,102 @@ sections:
           should only need new words and a new photo instead of a design from
           scratch.
         zh: 現在店裡主打匹克球，現場也提供試打，但線上完全看不到這些。於是我開了新帳號 newformosa1，這也是我目前工作的一部分。目標有兩個：九宮格一眼就看得出是 NF；之後每次發文只要換字、換照片，不必每張都從頭設計。
+  - type: researchFramework
+    layout: stacked
+    eyebrow:
+      en: BRAND EVOLUTION
+      zh: 品牌演進
+    heading:
+      en: A new logo the online presence hadn't caught up with
+      zh: 標誌換了，線上還沒跟上
+    paragraphs:
+      - en: >-
+          New Formosa Sport used to have an orange New Formosa wordmark. The
+          shop later switched to the current red NF logo, paired with the
+          slogan 運動讓我超越自己.
+        zh: 新寶島原本用的是橘色的「New Formosa」字標，後來店家換成現在的紅色 NF 標誌，搭配「運動讓我超越自己」這句標語。
+      - en: >-
+          But the new logo barely showed up online; the old account was mostly
+          product shots from brand websites. My part was the second half.
+          Rather than redesigning the logo, I turned the current NF mark into a
+          set of rules for applying it, so the Instagram covers, stories, the
+          avatar and the follow-us QR signs at the shop door all follow the
+          same red-and-white system.
+        zh: 但標誌換了，線上卻幾乎看不到它，舊帳號放的多半是品牌官網的商品圖。我接手的是後半段：不重新設計標誌，而是把現行的 NF 整理成一套應用規則，從 IG 封面、限時動態、頭像，到店門口掃碼追蹤的告示牌，都照同一套紅白規則走。
+    ratio: 2/1
+    alt:
+      en: >-
+        Brand evolution: the old orange wordmark, the red NF logo the shop
+        switched to, and the story, door sign and avatar I applied it to
+      zh: 品牌演進：橘色舊字標、店家換上的紅色 NF 標誌，以及我套用的限時動態、店門告示牌和頭像
+  - type: researchFramework
+    layout: stacked
+    eyebrow:
+      en: RESEARCH FRAMEWORK
+      zh: 研究架構
+    heading:
+      en: >-
+        Branding through human factors: people who look, people who make
+      zh: 用人因工程看品牌：看的人和做的人
+    paragraphs:
+      - en: >-
+          Brand design usually thinks only about the people who look: customers
+          scrolling past a post. But this account will be run by the shop's
+          staff every day, and if the people who make the posts find the system
+          hard to use, it won't last however good it looks. So I brought both
+          sides in through human factors. Viewers should recognise New Formosa
+          mid-scroll and read it easily on a phone; makers should be able to
+          publish a post with fewer decisions and less room for getting details
+          wrong.
+        zh: 品牌設計通常只想到看的人，也就是滑到貼文的客人。但這個帳號之後是店裡的人每天在發，做的人如果覺得難用，再好看的系統也撐不久。所以我用人因工程把兩邊都算進來：看的人要在滑動中一眼認出 NF、在手機上讀得清楚；做的人要少想幾步就能發出一篇，也不容易填錯資訊。
+      - en: >-
+          The process runs as a loop of five stages: context analysis, brand
+          strategy, visuals and copy, measurement after launch, and adjustment
+          based on the results, which leads into the next round.
+        zh: 流程分成五個階段並且循環：先做情境分析，再定品牌策略，接著做視覺與文案，上線後量測，依結果調整，再進入下一輪。
+    ratio: 8/5
+    alt:
+      en: >-
+        Branding loop of five stages (context analysis, strategy, execution,
+        measurement, adjustment) around viewers and makers, each stage tagged
+        with the human factors method it uses
+      zh: 五階段循環圖：情境分析、品牌策略、視覺與文案、量測、調整，圍繞著看的人與做的人，每個階段標出用到的人因方法
+  - type: researchFramework
+    layout: split
+    eyebrow:
+      en: INTERVIEWS & SURVEY
+      zh: 訪談與問卷
+    heading:
+      en: Listening to the owner, the marketing team and customers first
+      zh: 先聽老闆、行銷部門和客人怎麼說
+    paragraphs:
+      - en: >-
+          The interview guide has four parts and nine questions, one part for
+          each level of human factors: brand perception, visual recognition and
+          ease of use, physical touchpoints and workflow, and change management.
+          The interviews were mainly with the marketing team, and five staff
+          members and five anonymous customers also filled in a survey.
+        zh: 訪綱分成四段、九題，對應人因工程的四個層次：品牌認知、視覺辨識與工具易用性、實體環境與工作流程，以及變革管理。訪談對象主要是行銷部門，另外請五位員工和五位匿名客人填了問卷。
+      - en: >-
+          The owner's direction was clear: lead with pickleball, come across as
+          the local experts, and have brand materials that make partners' eyes
+          light up in business meetings. A long-serving staff member saw the
+          refresh as good for long-term planning, more appealing to new
+          customers and a fresh look for regulars.
+        zh: 老闆的方向很明確：主打匹克球、做出在地的專業感，業務開發時拿出來的品牌資料要讓合作廠商兩眼放光。元老級員工則認為品牌翻新有助於長期規劃，對新客人更有吸引力，老客人也會有煥然一新的感覺。
+      - en: >-
+          Scores on each survey question were generally close to the maximum,
+          with room to improve. With only ten responses and little time since
+          launch, I treat this as a starting point rather than a conclusion.
+        zh: 問卷各題依定義的分數普遍接近滿分，但仍有進步空間。樣本只有十份，時間也還短，所以我把它當成起點，而不是結論。
+    ratio: 8/9
+    alt:
+      en: >-
+        Interview guide of four parts and nine questions, mapped to cognitive,
+        visual, physical and organisational human factors and change
+        management; interviews with the marketing team, a survey of five staff
+        and five anonymous customers
+      zh: 訪綱架構：四段九題分別對應認知、視覺、實體與組織人因，以及變革管理；訪談行銷部門，問卷為員工 5 份、匿名顧客 5 份
   - type: textSection
     eyebrow:
       en: OVERVIEW
@@ -657,4 +753,33 @@ sections:
         alt:
           en: Mockup of a phone showing a black wallpaper with the white NF logo
           zh: 手機桌布 mockup，黑底白色 NF 標誌
+  - type: researchFramework
+    layout: stacked
+    eyebrow:
+      en: MEASUREMENT & NEXT STEPS
+      zh: 量測與下一步
+    heading:
+      en: Observe first, then adjust
+      zh: 先觀察，再調整
+    paragraphs:
+      - en: >-
+          The new account hasn't been live for long. Next I'll keep tracking
+          the Instagram and Facebook insights, then come back to adjust the
+          templates and the copy.
+        zh: 新帳號上線還不久，接下來會持續追蹤 IG 和 FB 的洞察數據，再回頭調整版型和文案。
+      - en: >-
+          The brand system will also reach the sales side. The owner and I have
+          discussed a pickleball website of our own to present the products,
+          and its product images will start with the 3D paddle and product base
+          image made for this project: swap the product in the base image's
+          slot and you have a new product shot. The NF paddle shown here is a
+          concept design rendered in 3D.
+        zh: 品牌系統也會從社群延伸到業務端：我和老闆討論過做一個匹克球的自家網站來介紹商品，商品圖先用這次做的 3D 球拍和商品底圖。同一張底圖換掉插槽裡的商品，就是一張新的商品圖。圖中的 NF 自家拍是概念設計的 3D 算圖。
+    ratio: 16/9
+    alt:
+      en: >-
+        Four product images of a concept NF pickleball paddle in red, black,
+        white and blue, all built on the same product base image and laid out
+        at slight angles
+      zh: 四張 NF 自家拍概念設計的商品圖：紅、黑、白、藍，都用同一張商品底圖，斜放排列
 ---
