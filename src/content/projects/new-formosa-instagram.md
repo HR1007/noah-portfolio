@@ -208,6 +208,7 @@ sections:
           en: Four product posts shot in store on black
           zh: 四則黑底實拍的商品貼文
   - type: featureGrid
+    direction: swipe
     eyebrow:
       en: BEFORE & AFTER
       zh: 改版前後
@@ -245,6 +246,7 @@ sections:
           en: Profile header of the new account newformosa1
           zh: 新帳號 newformosa1 的主頁
   - type: featureGrid
+    direction: swipe
     heading:
       en: 'Grid: tell which shop it is at a glance'
       zh: 九宮格：一眼看出是哪家店
@@ -277,6 +279,7 @@ sections:
           en: Post grid of the new account, with red brand posts and black product photos
           zh: 新帳號的九宮格，紅底品牌貼文和黑底商品實拍
   - type: featureGrid
+    direction: swipe
     heading:
       en: 'Posts: captions follow five fixed parts'
       zh: 單篇貼文：文案有固定的五段
