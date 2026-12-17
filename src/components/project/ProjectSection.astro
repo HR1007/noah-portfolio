@@ -164,6 +164,7 @@ const trThemes = (
       layout={section.layout}
       ctaLabel={tr(section.ctaLabel)}
       ctaHref={section.ctaHref}
+      links={section.links?.map((link) => ({ label: trReq(link.label), href: link.href }))}
     />
   ) : section.type === 'persona' ? (
     <Persona

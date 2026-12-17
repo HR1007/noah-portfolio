@@ -175,6 +175,12 @@ const researchFrameworkBlock = z.object({
   // 每種段落都支援，後台的「進階設定」可以逐段開關。
   ctaLabel: localized().optional(),
   ctaHref: z.string().optional(),
+  /*
+    選填的外部連結（例如 LINE 貼圖的購買頁）：排在段落文字下面，用外框按鈕呈現。
+    跟上面的 CTA 分開，是因為一段可能要並列好幾個同等的去處（兩組貼圖各一個），
+    CTA 只有一顆、而且是「試試看」那種主要動作。
+  */
+  links: z.array(z.object({ label: localized(), href: z.url() })).optional(),
 });
 
 // Persona 圖本身就是完整的人物看板（姓名、角色、Goals、Needs… 都印在圖上），

@@ -14,9 +14,11 @@ interface Props {
   layout?: 'stacked' | 'split' | 'split-reverse';
   ctaLabel?: string;
   ctaHref?: string;
+  links?: { label: string; href: string }[];
 }
 
-const { eyebrow, heading, paragraphs, image, ratio, alt, layout = 'stacked', ctaLabel, ctaHref } = Astro.props;
+const { eyebrow, heading, paragraphs, image, ratio, alt, layout = 'stacked', ctaLabel, ctaHref, links } =
+  Astro.props;
 ---
 
 <section class="research-framework" data-layout={layout}>
@@ -27,8 +29,13 @@ const { eyebrow, heading, paragraphs, image, ratio, alt, layout = 'stacked', cta
     <ReadMore>
       {paragraphs.map((paragraph) => <p class="research-framework__body">{paragraph}</p>)}
     </ReadMore>
+    {/*
+      按鈕放在文字欄裡、不放在段落這一層：split 版型的段落本身是兩欄 grid，
+      按鈕若是段落的直接子元素，會自己佔掉右欄，把圖片擠到下一列。
+      放在文字欄裡，stacked 跟 split 都是接在文字後面。
+    */}
+    <SectionCta label={ctaLabel} href={ctaHref} links={links} />
   </div>
-  <SectionCta label={ctaLabel} href={ctaHref} />
   <div class="research-framework__media">
     <Media fit="natural" image={image} ratio={ratio} alt={alt} />
   </div>

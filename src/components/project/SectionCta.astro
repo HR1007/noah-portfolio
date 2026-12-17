@@ -4,9 +4,12 @@ import Button from '../Button.astro';
 interface Props {
   label?: string;
   href?: string;
+  /** 選填的外部連結，排在 CTA 後面、用外框按鈕（例如兩組 LINE 貼圖各自的購買頁） */
+  links?: { label: string; href: string }[];
 }
 
-const { label, href } = Astro.props;
+const { label, href, links = [] } = Astro.props;
+const hasCta = Boolean(label && href);
 ---
 
 {
@@ -14,10 +17,14 @@ const { label, href } = Astro.props;
     段落選填的 CTA 按鈕。每種段落型別都可以在後台的「進階設定」開啟，
     所以對齊方式集中在這裡，不要 9 個元件各自寫一份。
     兩個欄位都有值才渲染——只填按鈕文字卻沒有連結，等於一顆按不動的按鈕。
+    外部連結跟 CTA 排在同一列，窄螢幕放不下時換行。
   */
-  label && href && (
+  (hasCta || links.length > 0) && (
     <div class="section-cta">
-      <Button label={label} href={href} variant="primary" />
+      {hasCta && <Button label={label!} href={href!} variant="primary" />}
+      {links.map((link) => (
+        <Button label={link.label} href={link.href} variant="secondary" />
+      ))}
     </div>
   )
 }
@@ -26,6 +33,8 @@ const { label, href } = Astro.props;
   /* 段落容器多半是 flex column，不設 align-self 的話按鈕會被拉滿整行 */
   .section-cta {
     display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
     align-self: flex-start;
   }
 </style>
