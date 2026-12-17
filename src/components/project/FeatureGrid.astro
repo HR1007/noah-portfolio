@@ -1,6 +1,8 @@
 ---
 import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
 import Media from '../Media.astro';
+import Carousel from '../Carousel.astro';
 import SectionCta from './SectionCta.astro';
 
 interface Column {
@@ -13,7 +15,7 @@ interface Column {
 interface Props {
   eyebrow?: string;
   heading?: string;
-  direction?: 'horizontal' | 'vertical';
+  direction?: 'horizontal' | 'vertical' | 'swipe';
   /** true：三欄圖片原生比例不一、並排高度對不齊時，改用 fit="cover" 裁成統一比例 */
   uniform?: boolean;
   columns: Column[];
@@ -30,6 +32,15 @@ const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = f
   放成 3 欄的話第四個會單獨掉到下一列。
 */
 const columnCount = Math.min(Math.max(columns.length, 1), 4);
+
+/*
+  swipe：一次一欄，左右滑切換（Carousel 的 swipe 模式）。用在改版前後這種
+  「同一個畫面的兩個狀態」：並排的話眼睛要左右來回比，滑動的話截圖停在同一個位置換內容。
+  箭頭文案沿用全螢幕圖片檢視的「上一張／下一張」，跟 DesignThemes 的輪播一樣。
+*/
+const swipe = direction === 'swipe';
+const site = swipe ? await getEntry('site', `main-${Astro.currentLocale ?? 'en'}`) : undefined;
+const viewer = site?.data.viewer;
 ---
 
 <section
@@ -46,21 +57,37 @@ const columnCount = Math.min(Math.max(columns.length, 1), 4);
     )
   }
   <SectionCta label={ctaLabel} href={ctaHref} />
-  <div
-    class="feature-grid__columns"
-    data-columns={columnCount}
-    style={`--feature-grid-columns: ${columnCount}`}
-  >
-    {
-      columns.map((column, index) => (
-        <div class="feature-grid__column">
-          <Media fit={uniform ? 'cover' : 'natural'} image={images[index]} ratio={column.ratio} alt={column.alt} />
-          <h3 class="feature-grid__column-heading">{column.heading}</h3>
-          <p class="feature-grid__column-body">{column.body}</p>
-        </div>
-      ))
-    }
-  </div>
+  {
+    swipe && viewer ? (
+      <Carousel prevLabel={viewer.prev} nextLabel={viewer.next} swipe>
+        {columns.map((column, index) => (
+          <div class="feature-grid__slide" data-carousel-slide>
+            <div class="feature-grid__slide-media">
+              <Media fit={uniform ? 'cover' : 'natural'} image={images[index]} ratio={column.ratio} alt={column.alt} />
+            </div>
+            <div class="feature-grid__slide-text">
+              <h3 class="feature-grid__column-heading">{column.heading}</h3>
+              <p class="feature-grid__column-body">{column.body}</p>
+            </div>
+          </div>
+        ))}
+      </Carousel>
+    ) : (
+      <div
+        class="feature-grid__columns"
+        data-columns={columnCount}
+        style={`--feature-grid-columns: ${columnCount}`}
+      >
+        {columns.map((column, index) => (
+          <div class="feature-grid__column">
+            <Media fit={uniform ? 'cover' : 'natural'} image={images[index]} ratio={column.ratio} alt={column.alt} />
+            <h3 class="feature-grid__column-heading">{column.heading}</h3>
+            <p class="feature-grid__column-body">{column.body}</p>
+          </div>
+        ))}
+      </div>
+    )
+  }
 </section>
 
 <style>
@@ -116,6 +143,33 @@ const columnCount = Math.min(Math.max(columns.length, 1), 4);
     line-height: 1.7;
     color: var(--color-muted);
     text-wrap: pretty;
+  }
+
+  /*
+    swipe 的每一張：桌機寬度截圖在左、說明在右，左右滑的時候截圖停在同一個位置，
+    眼睛不用移動就能比前後差別。1200 以下內容欄太窄（768 時只剩 448px），
+    並排的話截圖會縮到看不清楚，改成截圖在上、說明在下。
+    [需確認] 左右比例 5:7 是暫定值。
+  */
+  .feature-grid__slide {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .feature-grid__slide-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  @media (min-width: 1200px) {
+    .feature-grid__slide {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: var(--sp-6);
+    }
   }
 
   /* 四欄只在桌機寬度並排；平板寬度每欄只剩一百多 px，圖說會擠成一字一行，改成 2×2 */

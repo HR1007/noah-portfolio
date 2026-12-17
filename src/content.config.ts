@@ -110,8 +110,9 @@ const featureGridBlock = z.object({
   type: z.literal('featureGrid'),
   eyebrow: localized().optional(),
   heading: localized().optional(),
-  // horizontal：欄位並排（預設）；vertical：一欄一列往下排，圖片可以放大
-  direction: z.enum(['horizontal', 'vertical']).default('horizontal'),
+  // horizontal：欄位並排（預設）；vertical：一欄一列往下排，圖片可以放大；
+  // swipe：一次一欄，左右滑切換（例如改版前後：先看改版前，往左滑看改版後）
+  direction: z.enum(['horizontal', 'vertical', 'swipe']).default('horizontal'),
   /*
     預設 false：圖片維持原始比例（fit="natural"），不裁切。只有在三欄圖片
     原始比例彼此差太多、並排時高度對不齊的案例才開 true——開了之後這個段落

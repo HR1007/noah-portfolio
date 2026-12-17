@@ -5,26 +5,33 @@
   切換邏輯與箭頭樣式只維護一處。
 
   用法：每一張用 data-carousel-slide 標起來，放進這個元件的 slot。
-  箭頭會對齊「--carousel-anchor」高度的中線（由使用的段落設定，例如圖表卡片或圖片區的高度），
+  箭頭會對齊「--carousel-anchor」高度的中線（由使用的段落設定，例如圖片區的高度），
   不是整張（含下方說明文字）的中線。
 
+  swipe 模式（功能格線的 direction: swipe 在用）：slide 不藏起來，排成一列橫向捲動，
+  手機用手指滑、觸控板橫向滑都是瀏覽器原生的手感（跟首頁 Showreel 同一套做法）。
+  箭頭和頁碼收到下方排成一列，把整個寬度留給 slide；到頭不循環，箭頭變灰——
+  用手指滑到底就是停住，箭頭也不該突然倒捲回第一張。
+
   為什麼需要 JS：一次只顯示一張、切換與頁碼都得在瀏覽器端做。
-  沒有 JS 時所有內容依序往下排，沒有箭頭，內容一樣讀得到（漸進增強）。
+  沒有 JS 時所有內容依序往下排，沒有箭頭，內容一樣讀得到（漸進增強）；
+  swipe 模式沒有 JS 時一樣可以滑，只是沒有箭頭和頁碼。
 */
 interface Props {
   prevLabel: string;
   nextLabel: string;
+  swipe?: boolean;
 }
 
-const { prevLabel, nextLabel } = Astro.props;
+const { prevLabel, nextLabel, swipe = false } = Astro.props;
 ---
 
-<div class="carousel" data-carousel>
+<div class="carousel" data-carousel data-swipe={swipe ? '' : undefined}>
   <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev aria-label={prevLabel} hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>
   </button>
 
-  <div class="carousel__slides">
+  <div class="carousel__slides" data-carousel-track>
     <slot />
   </div>
 
@@ -44,8 +51,66 @@ const { prevLabel, nextLabel } = Astro.props;
     const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
     const count = root.querySelector<HTMLElement>('[data-carousel-count]');
-    if (slides.length < 2 || !prev || !next || !count) return;
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    if (slides.length < 2 || !prev || !next || !count || !track) return;
 
+    root.classList.add('is-carousel');
+    prev.hidden = false;
+    next.hidden = false;
+    count.hidden = false;
+
+    // ---- swipe：橫向捲動，JS 只管箭頭、方向鍵和頁碼 ----
+    if (root.hasAttribute('data-swipe')) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let current = -1;
+
+      // 現在停在哪一張：左緣離捲動位置最近的那張（track 是 position: relative，offsetLeft 以它為準）
+      const nearest = () => {
+        let best = 0;
+        slides.forEach((slide, i) => {
+          if (Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft)) {
+            best = i;
+          }
+        });
+        return best;
+      };
+
+      const update = () => {
+        const index = nearest();
+        if (index === current) return;
+        current = index;
+        count.textContent = `${index + 1} / ${slides.length}`;
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+      };
+
+      const goTo = (index: number) => {
+        const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+        track.scrollTo({ left: slide.offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      };
+
+      let frame = 0;
+      track.addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(update);
+        },
+        { passive: true }
+      );
+      prev.addEventListener('click', () => goTo(current - 1));
+      next.addEventListener('click', () => goTo(current + 1));
+      root.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        // 焦點在捲動區上時，瀏覽器自己也會用方向鍵捲一段；攔下來改成整張整張切
+        event.preventDefault();
+        goTo(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      });
+      update();
+      return;
+    }
+
+    // ---- 一般模式：一次只留一張，其他藏起來，到頭循環 ----
     let current = 0;
     const show = (index: number) => {
       current = (index + slides.length) % slides.length;
@@ -55,10 +120,6 @@ const { prevLabel, nextLabel } = Astro.props;
       count.textContent = `${current + 1} / ${slides.length}`;
     };
 
-    root.classList.add('is-carousel');
-    prev.hidden = false;
-    next.hidden = false;
-    count.hidden = false;
     prev.addEventListener('click', () => show(current - 1));
     next.addEventListener('click', () => show(current + 1));
     root.addEventListener('keydown', (event) => {
@@ -94,7 +155,7 @@ const { prevLabel, nextLabel } = Astro.props;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .carousel.is-carousel :global([data-carousel-slide]:not([hidden])) {
+    .carousel.is-carousel:not([data-swipe]) :global([data-carousel-slide]:not([hidden])) {
       animation: carousel-in var(--reveal-duration) var(--reveal-easing);
     }
   }
@@ -116,12 +177,21 @@ const { prevLabel, nextLabel } = Astro.props;
     background: transparent;
     color: var(--color-ink);
     cursor: pointer;
-    transition: border-color var(--motion-fast) var(--motion-ease);
+    transition:
+      border-color var(--motion-fast) var(--motion-ease),
+      opacity var(--motion-fast) var(--motion-ease);
   }
 
   .carousel__nav:hover,
   .carousel__nav:focus-visible {
     border-color: var(--color-ink);
+  }
+
+  /* swipe 模式到頭時的箭頭：還看得到位置，但看得出按不動 */
+  .carousel__nav:disabled {
+    border-color: var(--color-border);
+    opacity: 0.35;
+    cursor: default;
   }
 
   .carousel__nav svg {
@@ -156,9 +226,55 @@ const { prevLabel, nextLabel } = Astro.props;
     font-variant-numeric: tabular-nums;
   }
 
+  /*
+    swipe：slide 排成一列、一張佔滿寬度，吸附在每一張的左緣。
+    寫在 [data-swipe] 上而不是 .is-carousel 上——沒有 JS 時也要能滑。
+    scroll-snap-stop: always：用力一甩也只換一張，不會一口氣滑過頭。
+    overscroll-behavior-x: contain：滑到底時不要把手勢傳給瀏覽器（iOS／Android 會當成上一頁）。
+  */
+  .carousel[data-swipe] .carousel__slides {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: var(--sp-4);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .carousel[data-swipe] .carousel__slides::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel[data-swipe] :global([data-carousel-slide]) {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* 箭頭和頁碼在 slide 下方排成一組、置中 */
+  .carousel.is-carousel[data-swipe] {
+    grid-template-columns: 1fr auto auto auto 1fr;
+    grid-template-areas: 'slides slides slides slides slides' '. prev count next .';
+    column-gap: var(--sp-3);
+    row-gap: var(--sp-4);
+  }
+
+  .carousel.is-carousel[data-swipe] .carousel__nav--prev,
+  .carousel.is-carousel[data-swipe] .carousel__nav--next {
+    margin-top: 0;
+  }
+
+  .carousel.is-carousel[data-swipe] .carousel__count {
+    align-self: center;
+  }
+
   /* 小螢幕：把寬度讓給內容，箭頭和頁碼移到下方排成一列 */
   @media (max-width: 767px) {
-    .carousel.is-carousel {
+    .carousel.is-carousel:not([data-swipe]) {
       grid-template-areas: 'slides slides slides' 'prev count next';
       row-gap: var(--sp-3);
     }

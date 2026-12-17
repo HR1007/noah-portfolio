@@ -65,7 +65,7 @@ export const SECTION_OPTIONS = {
   researchFramework: { layout: ['stacked', 'split', 'split-reverse'] },
   featureSplit: { imagePosition: ['right', 'left'] },
   flow: { direction: ['horizontal', 'vertical'] },
-  featureGrid: { direction: ['horizontal', 'vertical'] },
+  featureGrid: { direction: ['horizontal', 'vertical', 'swipe'] },
   imageRow: { direction: ['horizontal', 'vertical'] },
   designThemes: { direction: ['vertical', 'horizontal'], layout: ['stacked', 'split', 'carousel'] },
 };
