@@ -492,6 +492,90 @@ sections:
         alt:
           en: The web cover generator with its options on the left and a red cover preview on the right
           zh: 網頁封面產生器，左邊是選項，右邊是紅底封面預覽
+  - type: storyFans
+    eyebrow:
+      en: STORIES
+      zh: 限時動態
+    heading:
+      en: 'Stories: one stack each for events, products and offers'
+      zh: 限動：活動、商品、優惠各一疊
+    body:
+      en: >-
+        The 15 stories made so far, sorted into three stacks by theme. Hover
+        over a stack to fan it out (tap it on a phone), then click any story to
+        see it full size.
+      zh: 做過的 15 則限時動態，照主題分成三疊。滑過一疊就會攤開，手機上點一下；點任一張可以看大圖。
+    stacks:
+      - label:
+          en: Events
+          zh: 活動
+      - label:
+          en: Products
+          zh: 商品
+      - label:
+          en: Offers
+          zh: 優惠
+    cards:
+      - stack: 0
+        alt:
+          en: 'Red story "Bear stickers are out!": 8 cute bear and 16 SMASH BEAR stickers, with a note to search 新寶島 in the LINE sticker shop'
+          zh: '紅底限動「熊熊貼圖上架囉！」：Q 版熊 8 款、重砲熊 16 款，下方寫著到 LINE 貼圖小舖搜尋「新寶島」'
+      - stack: 0
+        alt:
+          en: 'Red story "Let''s play pickleball!" with all 8 cute bear stickers'
+          zh: '紅底限動「一起打匹克球吧！」：Q 版熊全 8 款貼圖'
+      - stack: 0
+        alt:
+          en: 'Red story "Pickleball power shots!" with all 16 SMASH BEAR stickers'
+          zh: '紅底限動「匹克球重砲出擊！」：重砲熊全 16 款貼圖'
+      - stack: 0
+        alt:
+          en: 'Story inviting people to the shop: a photo of the paddle wall, with the address, opening hours and phone number below'
+          zh: '限動「歡迎大家前往門市選購」：門市球拍牆的實拍，下面是地址、營業時間和電話'
+      - stack: 1
+        alt:
+          en: 'Black story "The bestseller is back": NF''s own sports backpack restocked, next to a pair of shoes and a volleyball'
+          zh: '黑底限動「人氣王回來了」：NF 自家設計的運動後背包熱銷補貨，旁邊是球鞋和排球'
+      - stack: 1
+        alt:
+          en: 'Black story "All black, low-key, with sharp details"'
+          zh: '黑底限動「全黑低調 細節有型」'
+      - stack: 1
+        alt:
+          en: 'Black story "Large, divided main compartment", showing the open backpack'
+          zh: '黑底限動「大容量 分層主艙」：打開的背包主艙'
+      - stack: 1
+        alt:
+          en: 'Black story "Separate shoe compartment", with a pair of shoes inside'
+          zh: '黑底限動「獨立鞋艙」：鞋艙裡放著一雙球鞋'
+      - stack: 1
+        alt:
+          en: 'Black story "Adjustable straps for a steady carry", showing the back of the backpack'
+          zh: '黑底限動「可調肩帶 背起來穩」：背包背面的肩帶'
+      - stack: 2
+        alt:
+          en: 'Red story "Guess the Christmas gift": a shoe silhouette tied with a bow'
+          zh: '紅底限動「猜猜聖誕禮物是什麼？」：綁著蝴蝶結的球鞋剪影'
+      - stack: 2
+        alt:
+          en: 'Red story "It''s HEAD shoes!": HEAD shoes in a gift box, on offer for NT$xxx'
+          zh: '紅底限動「就是 HEAD 球鞋！」：禮盒裡的 HEAD 球鞋，限時優惠 NT$xxx'
+      - stack: 2
+        alt:
+          en: 'Mockup story: a hand holding a Christmas card and envelope, under the HEAD shoe Christmas offer priced at NT$xxx'
+          zh: '樣機限動：手拿聖誕卡片和信封，上方是「HEAD 球鞋聖誕特惠」和 NT$xxx 的價格'
+      - stack: 2
+        alt:
+          en: 'Mockup story: an outdoor arch sign with the NF logo, under the HEAD shoe Christmas offer priced at NT$xxx'
+          zh: '樣機限動：戶外拱型立牌放上 NF 標誌，上方是「HEAD 球鞋聖誕特惠」和 NT$xxx 的價格'
+      - stack: 2
+        alt:
+          en: 'Red story "Guess the Christmas gift": a paddle charm silhouette tied with a bow'
+          zh: '紅底限動「猜猜聖誕禮物是什麼？」：綁著蝴蝶結的球拍吊飾剪影'
+      - stack: 2
+        alt:
+          en: 'Red story "Mizuno paddle charms!", on offer for NT$xxx'
+          zh: '紅底限動「美津濃球拍吊飾！」：限時優惠 NT$xxx'
   - type: textSection
     eyebrow:
       en: SEASONAL AVATARS
