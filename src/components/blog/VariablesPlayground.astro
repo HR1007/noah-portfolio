@@ -384,7 +384,12 @@ const lines = [
     color: var(--color-ink);
   }
 
-  @media (max-width: 767px) {
+  /*
+    左邊的原型畫面固定 208px，右邊的變數表和動作清單是等寬字、縮不太下去，
+    平板上的文章欄（448–880px）窄的那一端放不下，面板會被外框切掉。
+    斷點只有 375／768／1200，所以平板也跟手機一樣改成上下排，桌機才左右並排。
+  */
+  @media (max-width: 1199px) {
     .pet__board {
       grid-template-columns: 1fr;
       justify-items: center;

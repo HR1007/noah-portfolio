@@ -432,7 +432,12 @@ const sticker = pixelPaths(cubo.normal);
     gap: var(--sp-1);
   }
 
-  @media (max-width: 767px) {
+  /*
+    兩張卡片左右並排要將近 480px（216 × 2 加間距），平板上的文章欄只有 448–880px，
+    窄的那一端放不下，右邊的 code layer 會被外框切掉、Play 按鈕按不到。
+    斷點只有 375／768／1200，所以平板也跟手機一樣改成上下排，桌機才左右並排。
+  */
+  @media (max-width: 1199px) {
     .cl__board {
       grid-template-columns: 1fr;
       justify-items: center;
