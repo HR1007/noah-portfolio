@@ -640,8 +640,25 @@ sections:
           of this page follows that layout.
         zh: >-
           IG 封面的配色和標誌規則直接沿用到實體物件，不另外做一套：紅底配白色標誌；白、灰、銀這類淺色底配紅色標誌；黑底配白色標誌。版面夠大時，標語「運動讓我超越自己」放大當主角，標誌縮到旁邊。頁首的燈箱招牌就是這樣排的。
-      - en: The images below are mockups.
-        zh: 下面的圖都是 mockup 模擬。
+      - en: Apart from the Facebook key visual, the images below are mockups.
+        zh: 臉書主視覺之外，下面的圖都是 mockup 模擬。
+  - type: featureGrid
+    columns:
+      - heading:
+          en: Facebook key visual
+          zh: 臉書主視覺
+        body:
+          en: >-
+            A photo of the shop front on the right, with a gradient on the left
+            carrying the shop name, the slogan and what the shop offers.
+          zh: 門市實拍放在右邊，左側壓一層漸層，放店名、標語和服務項目。
+        ratio: 1640/924
+        alt:
+          en: >-
+            Facebook key visual: a photo of the New Formosa Sport shop front,
+            with the shop name, the slogan and the sports it covers written over
+            a gradient on the left
+          zh: 臉書主視覺：新寶島門市實拍，左側漸層上寫著「台南新寶島運動廣場」、標語「運動讓我 超越自己」和服務項目
   - type: featureGrid
     columns:
       - heading:
