@@ -1,0 +1,286 @@
+---
+/*
+  限動開屏：9:16 的限時動態依主題分成幾疊。平常一疊只露出前三張（最前面一張、
+  後面左右各斜出一張），滑過就以卡片下方的同一點為軸心攤成扇形，像孔雀開屏；
+  手機沒有 hover，點一下攤開。攤開後點任一張，用全站的全螢幕檢視看大圖，
+  左右切換只在同一疊裡（data-viewer-group）。
+
+  扇形的位置在 build 時就算好，寫成每張卡片的 CSS 變數，開合本身全靠 CSS transition：
+    --k      第幾圈、往哪邊：0 是最前面那張，之後照 左1、右1、左2、右2… 往外排
+    --o      攤開時的角度倍數。張數是偶數時左邊會多一張，整把扇子往右挪半格，左右才對稱
+    --depth  離中間幾圈，決定出發的先後（由內往外一圈一圈開）
+
+  為什麼要 JS（約 30 行）：觸控裝置要「點一下攤開、點外面收起」，而且第一下點擊
+  不能直接被全螢幕檢視接走；名稱按鈕的開合也要同步 aria-expanded。
+  有滑鼠的裝置 hover 就會攤開，不靠 JS。
+*/
+import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
+import Media from '../Media.astro';
+
+interface Stack {
+  label: string;
+  cards: { image: ImageMetadata | undefined; alt: string }[];
+}
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body?: string;
+  stacks: Stack[];
+}
+
+const { eyebrow, heading, body, stacks } = Astro.props;
+const site = await getEntry('site', `main-${Astro.currentLocale ?? 'en'}`);
+const countText = (n: number) => site!.data.storyFans.count.replace('{n}', String(n));
+
+const layout = (count: number) => {
+  const ks = Array.from({ length: count }, (_, i) => Math.ceil(i / 2) * (i % 2 ? -1 : 1));
+  const mean = ks.reduce((sum, k) => sum + k, 0) / count;
+  return ks.map((k, i) => ({
+    rest: i === 0 ? 'front' : i <= 2 ? 'peek' : 'hidden',
+    // 越外圈越底下；同一圈左邊那張再低一層，攤開時才會一張壓一張地排過去
+    style: `--k: ${k}; --o: ${k - mean}; --depth: ${Math.abs(k)}; z-index: ${100 - Math.abs(k) * 2 - (k < 0 ? 1 : 0)}`,
+  }));
+};
+---
+
+<section class="story-fans" data-story-fans>
+  <div class="story-fans__intro">
+    {eyebrow && <p class="story-fans__eyebrow">{eyebrow}</p>}
+    <h2 class="story-fans__heading">{heading}</h2>
+    {body && <p class="story-fans__body">{body}</p>}
+  </div>
+
+  <div class="story-fans__row">
+    {
+      stacks
+        .filter((stack) => stack.cards.length > 0)
+        .map((stack, s) => {
+          const cards = layout(stack.cards.length);
+          return (
+            <div
+              class="fan"
+              data-fan
+              data-viewer-group={`stories-${s}`}
+              style={`--gaps: ${Math.max(stack.cards.length - 1, 1)}`}
+            >
+              <div class="fan__deck">
+                {stack.cards.map((card, i) => (
+                  <div class="fan__card" data-rest={cards[i].rest} style={cards[i].style}>
+                    <Media image={card.image} ratio="9/16" alt={card.alt} />
+                  </div>
+                ))}
+              </div>
+              <button class="fan__label" type="button" aria-expanded="false" data-fan-toggle>
+                {stack.label}
+                <span>{countText(stack.cards.length)}</span>
+              </button>
+            </div>
+          );
+        })
+    }
+  </div>
+</section>
+
+<script>
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  document.querySelectorAll<HTMLElement>('[data-story-fans]').forEach((root) => {
+    const fans = Array.from(root.querySelectorAll<HTMLElement>('[data-fan]'));
+
+    // 一次只開一疊；傳 null 就全部收起
+    const open = (target: HTMLElement | null) => {
+      fans.forEach((fan) => {
+        fan.classList.toggle('is-open', fan === target);
+        fan.querySelector('[data-fan-toggle]')?.setAttribute('aria-expanded', String(fan === target));
+      });
+    };
+
+    fans.forEach((fan) => {
+      fan.querySelector('[data-fan-toggle]')?.addEventListener('click', () => {
+        open(fan.classList.contains('is-open') ? null : fan);
+      });
+      // 觸控裝置上還沒攤開時，第一下只攤開；stopPropagation 讓全螢幕檢視接不到這次點擊
+      fan.querySelector('.fan__deck')?.addEventListener('click', (event) => {
+        if (hoverable.matches || fan.classList.contains('is-open')) return;
+        event.stopPropagation();
+        open(fan);
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target as Element | null)?.closest?.('[data-fan]')) open(null);
+    });
+  });
+</script>
+
+<style>
+  .story-fans {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--sp-6) var(--content-gutter);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    /* 攤開的扇子在最窄的手機上可能超出畫面幾 px：裁掉，不要讓整頁可以左右捲 */
+    overflow-x: clip;
+  }
+
+  .story-fans__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .story-fans__eyebrow {
+    font-size: var(--font-size-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .story-fans__body {
+    max-width: var(--prose-width);
+    font-size: var(--font-size-body);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .story-fans__row {
+    display: flex;
+    justify-content: center;
+    gap: var(--sp-8);
+    padding-top: var(--sp-5);
+  }
+
+  /* 每一疊：卡片在上、名稱按鈕在下。打開的那一疊要壓在旁邊兩疊上面 */
+  .fan {
+    /* 每張間隔：預設值，但張數多時縮小，讓整把扇子不超過 --story-fan-max */
+    --step: min(var(--story-fan-step), calc(var(--story-fan-max) / var(--gaps)));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    transition: opacity var(--motion-fast) var(--motion-ease);
+  }
+
+  .fan.is-open,
+  .fan:has(.fan__label:focus-visible) {
+    z-index: 2;
+  }
+
+  .fan__deck {
+    position: relative;
+    width: var(--story-card-width);
+    aspect-ratio: 9 / 16;
+    cursor: pointer;
+  }
+
+  /* 每張卡都繞著卡片下方的同一點轉（高度的 140% 處），攤開時就成一把扇子 */
+  .fan__card {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    box-shadow: 0 var(--sp-1) var(--sp-3) color-mix(in srgb, var(--story-shadow) 18%, transparent);
+    transform-origin: 50% 140%;
+    transition: transform var(--story-fan-duration) var(--motion-ease) calc(var(--depth) * var(--story-fan-stagger));
+  }
+
+  .fan__card :global(.media),
+  .fan__card :global(.placeholder) {
+    height: 100%;
+  }
+
+  /* 收起：最前面那張不動，後面兩張往左右斜出一點，其他的藏在後面 */
+  .fan__card[data-rest='peek'] {
+    transform: translateX(calc(var(--k) * var(--story-fan-peek))) rotate(calc(var(--k) * var(--story-fan-tilt)))
+      scale(0.95);
+  }
+
+  .fan__card[data-rest='hidden'] {
+    transform: scale(0.9);
+  }
+
+  /*
+    攤開：.is-open（點名稱按鈕或觸控點一下）、鍵盤聚焦在名稱按鈕上、滑鼠滑過。
+    hover 只在真的有滑鼠的裝置上算——觸控裝置點一下會留下假的 hover。
+    最前面那張再往上浮一點、放大一點，看得出哪張是主角。
+  */
+  .fan.is-open .fan__card,
+  .fan:has(.fan__label:focus-visible) .fan__card {
+    transform: rotate(calc(var(--o) * var(--step))) scale(0.96);
+  }
+
+  .fan.is-open .fan__card[data-rest='front'],
+  .fan:has(.fan__label:focus-visible) .fan__card[data-rest='front'] {
+    transform: translateY(calc(var(--story-fan-lift) * -1)) rotate(calc(var(--o) * var(--step))) scale(1.04);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fan:hover {
+      z-index: 2;
+    }
+
+    .fan:hover .fan__card {
+      transform: rotate(calc(var(--o) * var(--step))) scale(0.96);
+    }
+
+    .fan:hover .fan__card[data-rest='front'] {
+      transform: translateY(calc(var(--story-fan-lift) * -1)) rotate(calc(var(--o) * var(--step))) scale(1.04);
+    }
+
+    /* 一疊打開時，其他疊淡下去 */
+    .story-fans__row:has(.fan:hover) .fan:not(:hover) {
+      opacity: 0.35;
+    }
+  }
+
+  .story-fans__row:has(.fan.is-open) .fan:not(.is-open) {
+    opacity: 0.35;
+  }
+
+  .fan__label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--sp-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+  }
+
+  .fan__label span {
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-muted);
+  }
+
+  /* 平板：三疊並排，內容欄窄，疊與疊之間縮小 */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .story-fans__row {
+      gap: var(--sp-5);
+    }
+  }
+
+  /* 手機：一疊一列 */
+  @media (max-width: 767px) {
+    .story-fans__row {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-7);
+    }
+  }
+
+  /* 減少動態效果：直接攤開或收起，不播轉動的過程；淡出淡入保留 */
+  @media (prefers-reduced-motion: reduce) {
+    .fan__card {
+      transition: none;
+    }
+  }
+</style>

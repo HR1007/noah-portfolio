@@ -337,7 +337,24 @@ const dataVizBlock = z.object({
   ctaHref: z.string().optional(),
 });
 
+/*
+  限動開屏（StoryFans.astro）：9:16 的限時動態依主題分成幾疊，平常一疊只露出前三張，
+  滑過（手機點一下）就攤開成扇形。
+  每張限動各佔一個圖片版位，照 cards 由上到下取圖；stack 是這張屬於 stacks 的第幾疊
+  （從 0 開始）。同一疊裡排在最前面的那張，就是收起來時擺在最前面的那張；
+  看大圖時左右切換也照這個順序。
+*/
+const storyFansBlock = z.object({
+  type: z.literal('storyFans'),
+  eyebrow: localized().optional(),
+  heading: localized(),
+  body: localized().optional(),
+  stacks: z.array(z.object({ label: localized() })).min(1),
+  cards: z.array(z.object({ stack: z.number().int().min(0), alt: localized() })).min(1),
+});
+
 const projectSection = z.discriminatedUnion('type', [
+  storyFansBlock,
   textSectionBlock,
   deviceShowcaseBlock,
   experienceDemoBlock,
@@ -519,6 +536,8 @@ const site = defineCollection({
       next: z.string(),
       hint: z.string(),
     }),
+    /* 限動開屏每一疊名稱旁的張數，{n} 換成數字（見 StoryFans.astro） */
+    storyFans: z.object({ count: z.string() }),
     /* 案例頁段落下方的「出處」：前面的標籤，以及多個出處之間的分隔（見 SourceList.astro） */
     sources: z.object({ label: z.string(), separator: z.string() }),
     /* 案例頁資料視覺化輪播的操作文案 */

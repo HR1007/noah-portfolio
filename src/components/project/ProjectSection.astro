@@ -17,6 +17,7 @@ import Persona from './Persona.astro';
 import DesignThemes from './DesignThemes.astro';
 import Flow from './Flow.astro';
 import DataViz from './DataViz.astro';
+import StoryFans from './StoryFans.astro';
 import { t, type Locale, type LocalizedText } from '../../lib/i18n';
 
 type Section = CollectionEntry<'projects'>['data']['sections'][number];
@@ -201,5 +202,18 @@ const trThemes = (
   ) : section.type === 'dataViz' ? (
     // 圖表內的文字層層巢狀（每張圖、每一列），交給元件自己依 locale 取值
     <DataViz section={section} locale={locale} />
+  ) : section.type === 'storyFans' ? (
+    // 版位照 cards 的順序排；依每張的 stack 分到各疊，疊裡的順序不變
+    <StoryFans
+      eyebrow={tr(section.eyebrow)}
+      heading={trReq(section.heading)}
+      body={tr(section.body)}
+      stacks={section.stacks.map((stack, s) => ({
+        label: trReq(stack.label),
+        cards: section.cards.flatMap((card, i) =>
+          card.stack === s ? [{ image: images[i], alt: trReq(card.alt) }] : []
+        ),
+      }))}
+    />
   ) : null
 }

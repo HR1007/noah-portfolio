@@ -322,6 +322,23 @@
   /* 設計主軸輪播的圖片區高度：規格板比例有橫有直，全部收進同一個高度，切換時版面不跳 */
   --theme-carousel-height: 560px;
 
+  /*
+    限動開屏（StoryFans.astro）：9:16 限時動態一疊一個主題，平常只露出前三張，
+    滑過（手機點一下）就以卡片下方為軸心攤成扇形。數值沿用使用者確認過的原型。
+    卡片寬度與攤開角度是手機的值，768／1200 以上在下面的 @media 換掉：
+    手機一疊一列、扇形要收在畫面寬度裡，所以每張間隔小一點。
+    張數多時每張間隔自動縮小，整把扇子的總角度不超過 --story-fan-max。
+  */
+  --story-card-width: 132px;
+  --story-fan-step: 11deg; /* 攤開時相鄰兩張差幾度 */
+  --story-fan-max: 44deg; /* 攤開時最左到最右的總角度上限 */
+  --story-fan-tilt: 5deg; /* 收起時後面兩張往左右斜的角度 */
+  --story-fan-peek: 10px; /* 收起時後面兩張往左右露出的距離 */
+  --story-fan-lift: 12px; /* 攤開時最前面那張往上浮的距離 */
+  --story-fan-duration: 460ms;
+  --story-fan-stagger: 40ms; /* 由內往外，每一圈晚一點出發 */
+  --story-shadow: #000000; /* 卡片陰影的顏色，實際用 color-mix 調成半透明 */
+
   /* 斷點（僅供 JS 或註解參考，CSS 仍用 @media 明寫數值） */
   --breakpoint-sm: 375px;
   --breakpoint-md: 768px;
@@ -335,6 +352,19 @@
 @media (min-width: 768px) {
   :root {
     --content-gutter: calc(var(--sp-7) * 2);
+    /*
+      平板三疊並排，768 時內容欄只剩 448px，卡片縮到 120px 才放得下三疊。
+      [需確認] 120px 是暫定值，原型只確認過桌機和手機。
+    */
+    --story-card-width: 120px;
+    --story-fan-step: 15deg;
+    --story-fan-max: 60deg;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --story-card-width: 168px;
   }
 }
 

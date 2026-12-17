@@ -90,6 +90,27 @@ export const SECTION_META = {
     }),
   },
 
+  // 限動開屏：每張限動各佔一個版位；新增的那張先放第一疊（stack 0），要換疊改 md 的 stack
+  storyFans: {
+    label: '限動開屏',
+    images: 0,
+    list: {
+      key: 'cards',
+      kind: 'image',
+      label: '限動',
+      min: 1,
+      max: null,
+      create: () => ({ stack: 0, alt: `${TBD} 限動內容` }),
+    },
+    create: () => ({
+      type: 'storyFans',
+      eyebrow: `${TBD} EYEBROW`,
+      heading: `${TBD} 標題`,
+      stacks: [{ label: `${TBD} 這一疊的名稱` }],
+      cards: [{ stack: 0, alt: `${TBD} 限動內容` }],
+    }),
+  },
+
   deviceShowcase: {
     label: '裝置展示圖',
     images: 1,
