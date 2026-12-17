@@ -19,9 +19,9 @@ hero:
     en: An Instagram account that looks like New Formosa Sport at a glance
     zh: 一眼就看得出是新寶島的 IG 帳號
   ctaLabel:
-    en: See it on Instagram
-    zh: 到 IG 看看
-  ctaHref: 'https://www.instagram.com/newformosa1/'
+    en: See Instagram preview (mock-up)
+    zh: 看 IG 模擬預覽
+  ctaHref: '/previews/newformosa1-ig-mockup.jpg'
 sections:
   - type: textSection
     eyebrow:
