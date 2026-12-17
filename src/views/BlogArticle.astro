@@ -168,16 +168,22 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 </BaseLayout>
 
 <style>
+  /*
+    文章欄：寬度就是內文寬度（--prose-width），螢幕窄的時候左右至少留 --content-gutter，
+    在畫面中間置中。.post 本身就是這一欄，不另外帶左右內距——
+    標題區、封面、各段落的邊界因此都跟 .post 貼齊，在 DevTools 裡看也是同一條線。
+    返回連結用同一個寬度，左緣跟文章欄對齊，寬螢幕上不會比標題多突出一截。
+  */
   .post-back {
-    max-width: var(--content-width);
+    width: min(var(--prose-width), 100% - var(--content-gutter) * 2);
     margin: 0 auto;
-    padding: var(--sp-3) var(--content-gutter);
+    padding: var(--sp-3) 0;
   }
 
   .post {
-    max-width: calc(var(--prose-width) + var(--content-gutter) * 2);
+    width: min(var(--prose-width), 100% - var(--content-gutter) * 2);
     margin: 0 auto;
-    padding: var(--sp-4) var(--content-gutter) var(--sp-7);
+    padding: var(--sp-4) 0 var(--sp-7);
     display: flex;
     flex-direction: column;
     gap: var(--sp-6);
