@@ -854,6 +854,15 @@ sections:
         The cute bear and SMASH BEAR mascots with their sticker counts, above
         an overview of all 24 LINE stickers, from greetings to pickleball shots
       zh: Q 版熊和重砲熊兩隻吉祥物與各自的貼圖數量，下面是全部 24 張 LINE 貼圖，從日常問候到匹克球招式
+    links:
+      - label:
+          en: Cute bear stickers
+          zh: Q 版熊貼圖
+        href: 'https://line.me/S/sticker/38779997'
+      - label:
+          en: SMASH BEAR stickers
+          zh: 重砲熊貼圖
+        href: 'https://line.me/S/sticker/38779959'
   - type: researchFramework
     layout: stacked
     eyebrow:
