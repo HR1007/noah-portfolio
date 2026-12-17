@@ -204,6 +204,77 @@ sections:
           Three common places. What they share is a fixed frame with content that changes in the middle.
         zh: >-
           三個常見的位置，共通點是外框固定、中間的內容會變。
+playground:
+  kind: slots
+  heading:
+    en: Try it yourself
+    zh: 自己動手試試
+  intro:
+    en: >-
+      Swap the paddle in the product slot, empty it, and add or remove tags in
+      the tag slot. The base stays the same; only what's in the slots changes.
+    zh: 換掉商品插槽裡的球拍、把它清空，或在標籤插槽裡加減標籤。底圖都不變，變的只有插槽裡的東西。
+  labels:
+    stage:
+      en: An NF product base with a product slot and a tag slot
+      zh: 有商品插槽和標籤插槽的 NF 商品底圖
+    productSlot:
+      en: Product slot
+      zh: 商品插槽
+    tagSlot:
+      en: Tag slot
+      zh: 標籤插槽
+    red:
+      en: Red
+      zh: 紅
+    black:
+      en: Black
+      zh: 黑
+    white:
+      en: White
+      zh: 白
+    blue:
+      en: Blue
+      zh: 藍
+    emptyOption:
+      en: Empty
+      zh: 清空
+    emptyHint:
+      en: Drop a product here
+      zh: 把商品放進來
+    tagNew:
+      en: New
+      zh: 新品
+    tagNewSub:
+      en: NEW ARRIVAL
+      zh: NEW ARRIVAL
+    tagLimited:
+      en: Limited
+      zh: 限定款
+    tagLimitedSub:
+      en: LIMITED EDITION
+      zh: LIMITED EDITION
+    tagBest:
+      en: Best seller
+      zh: 熱銷
+    tagBestSub:
+      en: BEST SELLER
+      zh: BEST SELLER
+    name:
+      en: NF PICKLEBALL PADDLE
+      zh: NF PICKLEBALL PADDLE
+    spec:
+      en: ELONGATED 16MM
+      zh: ELONGATED 16MM
+    brand:
+      en: NEW FORMOSA SPORT
+      zh: NEW FORMOSA SPORT
+    outline:
+      en: Show slot areas
+      zh: 顯示插槽範圍
+    reset:
+      en: Reset
+      zh: 重設
 sources:
   - label:
       en: 'Figma Help Center: Use slots to build flexible components in Figma'

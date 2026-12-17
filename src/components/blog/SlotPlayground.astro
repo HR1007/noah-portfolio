@@ -1,0 +1,343 @@
+---
+/*
+  Slot 的互動示範：仿文章裡的 NF 商品底圖，兩個插槽對應文章的步驟。
+
+    商品插槽 → 四色球拍選一支放進去，或清空，看空插槽的粉紅色提示
+    標籤插槽 → 新品、限定款、熱銷可以同時放好幾個，由插槽的 auto layout 排在右上角
+    顯示插槽範圍 → Figma 裡滑到插槽上才會出現的粉紅色虛線框
+
+  球拍和 NF 標誌是文章資料夾的 10–14 號圖（10 紅、11 黑、12 白、13 藍、14 標誌），
+  照網站規則由 lib/media 依編號取得；缺圖時顯示佔位框，不讓頁面壞掉。
+
+  為什麼要寫 JS：切換插槽內容、同步規格文字，並寫出對應的元件寫法給讀者對照；
+  沒有 JS 時照預設顯示（紅色球拍＋限定款），只是不能操作。
+*/
+import { Image } from 'astro:assets';
+import PlaygroundFrame from './PlaygroundFrame.astro';
+import { getArticleImage } from '../../lib/media';
+
+interface Props {
+  labels: Record<string, string>;
+  id: string;
+}
+
+const { labels, id } = Astro.props;
+const paddles = ['red', 'black', 'white', 'blue'].map((key, i) => ({
+  key,
+  label: labels[key],
+  image: getArticleImage(id, 10 + i),
+}));
+const mark = getArticleImage(id, 14);
+const tags = [
+  { key: 'new', label: labels.tagNew, sub: labels.tagNewSub, on: false },
+  { key: 'limited', label: labels.tagLimited, sub: labels.tagLimitedSub, on: true },
+  { key: 'best', label: labels.tagBest, sub: labels.tagBestSub, on: false },
+];
+---
+
+<div class="pg-sl" data-pg-sl data-outline>
+  <PlaygroundFrame label={labels.stage}>
+    <div class="pg-sl__card" slot="stage">
+      {mark && <Image class="pg-sl__watermark" src={mark} alt="" width={480} />}
+      {mark && <Image class="pg-sl__logo" src={mark} alt="" width={120} />}
+
+      <div class="pg-sl__tags pg-sl__slot">
+        <span class="pg-sl__slot-name">{labels.tagSlot}</span>
+        {
+          tags.map((t) => (
+            <span class="pg-sl__tag" data-tag={t.key} hidden={!t.on}>
+              <b>{t.label}</b>
+              <small>{t.sub}</small>
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="pg-sl__product pg-sl__slot">
+        <span class="pg-sl__slot-name">{labels.productSlot}</span>
+        {
+          paddles.map((p) =>
+            p.image ? (
+              <Image class="pg-sl__paddle" src={p.image} alt={p.label} width={300} data-paddle={p.key} hidden={p.key !== 'red'} />
+            ) : (
+              <span class="pg-sl__paddle pg-sl__placeholder" data-paddle={p.key} hidden={p.key !== 'red'} />
+            )
+          )
+        }
+        <span class="pg-sl__empty" data-empty hidden>{labels.emptyHint}</span>
+      </div>
+      <span class="pg-sl__shadow" aria-hidden="true"></span>
+
+      <div class="pg-sl__info">
+        <span class="pg-sl__name">{labels.name}</span>
+        <span class="pg-sl__spec" data-spec>{labels.spec} ｜ {labels.red}</span>
+      </div>
+      <span class="pg-sl__brand">{labels.brand}</span>
+    </div>
+
+    <Fragment slot="controls">
+      <fieldset class="pg__group">
+        <legend>{labels.productSlot}</legend>
+        {
+          paddles.map((p) => (
+            <label class="pg__toggle">
+              <input type="radio" name={`product-${id}`} value={p.key} checked={p.key === 'red'} data-product data-label={p.label} />
+              {p.label}
+            </label>
+          ))
+        }
+        <label class="pg__toggle"><input type="radio" name={`product-${id}`} value="empty" data-product />{labels.emptyOption}</label>
+      </fieldset>
+      <fieldset class="pg__group">
+        <legend>{labels.tagSlot}</legend>
+        {
+          tags.map((t) => (
+            <label class="pg__toggle">
+              <input type="checkbox" checked={t.on} data-tag-input={t.key} />
+              {t.label}
+            </label>
+          ))
+        }
+      </fieldset>
+      <label class="pg__toggle"><input type="checkbox" checked data-outline-input />{labels.outline}</label>
+      <button type="button" class="pg__reset" data-reset>{labels.reset}</button>
+    </Fragment>
+  </PlaygroundFrame>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pg-sl]')) {
+    const products = [...root.querySelectorAll<HTMLInputElement>('[data-product]')];
+    const tagInputs = [...root.querySelectorAll<HTMLInputElement>('[data-tag-input]')];
+    const outline = root.querySelector<HTMLInputElement>('[data-outline-input]')!;
+    const spec = root.querySelector<HTMLElement>('[data-spec]')!;
+    const specPrefix = spec.textContent?.split(' ｜ ')[0] ?? '';
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const code = root.querySelector<HTMLElement>('[data-code]');
+    const tagDefaults = tagInputs.map((input) => input.checked);
+    const tagNames: Record<string, string> = { new: 'new', limited: 'limited', best: 'bestSeller' };
+
+    const render = () => {
+      const picked = products.find((input) => input.checked) ?? products[0];
+      const product = picked.value;
+      for (const el of root.querySelectorAll<HTMLElement>('[data-paddle]')) el.hidden = el.dataset.paddle !== product;
+      empty.hidden = product !== 'empty';
+      root.toggleAttribute('data-empty-slot', product === 'empty');
+      if (product !== 'empty') spec.textContent = `${specPrefix} ｜ ${picked.dataset.label}`;
+
+      const on = tagInputs.filter((input) => input.checked).map((input) => input.dataset.tagInput!);
+      for (const el of root.querySelectorAll<HTMLElement>('[data-tag]')) el.hidden = !on.includes(el.dataset.tag!);
+      root.toggleAttribute('data-outline', outline.checked);
+
+      if (code) {
+        const lines = ['<ProductBase'];
+        if (product !== 'empty') lines.push(`  product={<Paddle color="${product}" />}`);
+        if (on.length) {
+          lines.push('  tags={<>', ...on.map((key) => `    <Tag type="${tagNames[key]}" />`), '  </>}');
+        }
+        lines.push('/>');
+        code.textContent = lines.join('\n');
+      }
+    };
+
+    root.addEventListener('change', render);
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      products[0].checked = true;
+      tagInputs.forEach((input, i) => (input.checked = tagDefaults[i]));
+      outline.checked = true;
+      render();
+    });
+    render();
+  }
+</script>
+
+<style>
+  /*
+    商品底圖：正方形白底，版位比例照 Figma 的 2000 × 2000 底圖
+    （商品插槽 x 30–70%、y 10–84.5%；標籤插槽在右上角；品名在左下角）。
+  */
+  .pg-sl__card {
+    position: relative;
+    width: min(100%, calc(var(--sp-9) * 2));
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: calc(var(--radius) / 2);
+    background: var(--demo-slot-paper);
+    container-type: inline-size;
+  }
+
+  .pg-sl__watermark {
+    position: absolute;
+    left: 10%;
+    top: 8%;
+    width: 68%;
+    height: auto;
+    opacity: 0.08;
+  }
+
+  .pg-sl__logo {
+    position: absolute;
+    left: 5%;
+    top: 5%;
+    width: 11%;
+    height: auto;
+  }
+
+  /* 插槽：滑過去才看得到的粉紅色虛線框，用「顯示插槽範圍」開關 */
+  .pg-sl__slot {
+    position: absolute;
+    border-radius: calc(var(--radius) / 4);
+  }
+
+  .pg-sl[data-outline] .pg-sl__slot {
+    outline: calc(var(--sp-1) / 4) dashed var(--demo-pink);
+    outline-offset: calc(var(--sp-1) / 4);
+  }
+
+  .pg-sl__slot-name {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + var(--sp-1) / 2);
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-pink);
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .pg-sl[data-outline] .pg-sl__slot-name {
+    opacity: 1;
+  }
+
+  /* 標籤插槽：橫向 auto layout、靠右，放幾個都會自己排好 */
+  .pg-sl__tags {
+    right: 5%;
+    top: 5%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5cqi;
+    min-width: 17%;
+    min-height: 9.4%;
+  }
+
+  .pg-sl__tags .pg-sl__slot-name {
+    left: auto;
+    right: 0;
+  }
+
+  .pg-sl__tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2cqi 2cqi;
+    border-radius: 1.6cqi;
+    background: var(--demo-slot-brand);
+    color: var(--demo-on-color);
+    line-height: 1.1;
+  }
+
+  .pg-sl__tag[hidden] {
+    display: none;
+  }
+
+  .pg-sl__tag b {
+    font-size: 4.6cqi;
+    font-weight: var(--font-weight-black);
+  }
+
+  .pg-sl__tag small {
+    font-size: 1.6cqi;
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* 商品插槽：垂直 auto layout、靠下置中，球拍放進去會站在陰影上 */
+  .pg-sl__product {
+    left: 30%;
+    top: 10%;
+    width: 40%;
+    height: 74.5%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .pg-sl__paddle {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .pg-sl__paddle[hidden] {
+    display: none;
+  }
+
+  .pg-sl__placeholder {
+    border-radius: calc(var(--radius) / 2);
+    background: color-mix(in srgb, var(--demo-slot-muted) 12%, transparent);
+  }
+
+  .pg-sl__empty {
+    align-self: center;
+    padding: 0 var(--sp-1);
+    font-size: var(--font-size-meta);
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-pink);
+    text-align: center;
+  }
+
+  .pg-sl[data-empty-slot] .pg-sl__product {
+    outline: calc(var(--sp-1) / 4) dashed var(--demo-pink);
+    outline-offset: calc(var(--sp-1) / 4);
+    background: color-mix(in srgb, var(--demo-pink) 6%, transparent);
+  }
+
+  .pg-sl__shadow {
+    position: absolute;
+    left: 41.5%;
+    top: 82.5%;
+    width: 17%;
+    height: 3%;
+    border-radius: 50%;
+    background: var(--demo-glass-shadow);
+    opacity: 0.12;
+    filter: blur(1.2cqi);
+  }
+
+  .pg-sl[data-empty-slot] .pg-sl__shadow {
+    opacity: 0;
+  }
+
+  .pg-sl__info {
+    position: absolute;
+    left: 5%;
+    bottom: 5.5%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6cqi;
+    padding-left: 2.4cqi;
+    border-left: 0.6cqi solid var(--demo-slot-brand);
+  }
+
+  .pg-sl__name {
+    font-size: 3.7cqi;
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-slot-ink);
+    letter-spacing: -0.02em;
+  }
+
+  .pg-sl__spec {
+    font-size: 2cqi;
+    color: var(--demo-slot-muted);
+  }
+
+  .pg-sl__brand {
+    position: absolute;
+    right: 5%;
+    bottom: 6%;
+    font-size: 1.7cqi;
+    font-weight: var(--font-weight-bold);
+    color: var(--demo-slot-brand);
+  }
+</style>

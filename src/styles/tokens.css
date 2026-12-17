@@ -62,6 +62,14 @@
   */
   --demo-glass: #ffffff;
   --demo-glass-shadow: #000000;
+  /*
+    Slot 示範：仿 NF 商品底圖。底圖白底、NF 品牌紅（標籤與左下紅線）、品名的深色字、
+    規格的灰字。插槽的虛線框用上面的 --demo-pink——Figma 裡空的插槽也是粉紅色的框。
+  */
+  --demo-slot-paper: #ffffff;
+  --demo-slot-brand: #c8141c;
+  --demo-slot-ink: #111111;
+  --demo-slot-muted: #666666;
 
   /*
     像素插圖示範（像素畫布、電子寵物）的點陣色：跟示範影片裡的像素寵物同一組。

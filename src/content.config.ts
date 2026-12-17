@@ -458,7 +458,7 @@ const articles = defineCollection({
     */
     playground: z
       .object({
-        kind: z.enum(['transform3d', 'components', 'autoLayout', 'pixelArt', 'variables', 'codeLayers', 'glass']),
+        kind: z.enum(['transform3d', 'components', 'autoLayout', 'pixelArt', 'variables', 'codeLayers', 'glass', 'slots']),
         heading: localized(),
         intro: localized(),
         labels: z.record(z.string(), localized()),
