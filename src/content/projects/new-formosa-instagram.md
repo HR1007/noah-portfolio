@@ -866,29 +866,28 @@ sections:
           en: SMASH BEAR stickers
           zh: 重砲熊貼圖
         href: 'https://line.me/S/sticker/38779959'
-  - type: researchFramework
-    layout: stacked
+  - type: experienceDemo
+    layout: split
     eyebrow:
       en: INTRO & OUTRO
       zh: 片頭片尾
     heading:
       en: A racing-style intro and outro
       zh: 競速感的片頭片尾
-    paragraphs:
-      - en: >-
-          Videos get a racing-style intro and outro. The intro is on white, with
-          N and F rushing in from either side to form the logo; the outro
-          switches to red and ends on FOLLOW @newformosa1. Each lasts about
-          three seconds and comes in 16:9 and 9:16, so it can go on the front
-          and back of any video.
-        zh: 影片前後加上一組競速感的片頭片尾：片頭是白底，N 和 F 從兩側衝進來組成標誌；片尾換成紅底，最後停在「FOLLOW @newformosa1」。每支大約三秒，16:9 和 9:16 各一套，剪任何影片都能直接接上。
-    ratio: 30/7
+    body:
+      en: >-
+        Videos get a racing-style intro and outro. The intro is on white, with
+        N and F rushing in from either side to form the logo; the outro
+        switches to red and ends on FOLLOW @newformosa1. Each lasts about three
+        seconds and comes in 16:9 and 9:16, so it can go on the front and back
+        of any video.
+      zh: 影片前後加上一組競速感的片頭片尾：片頭是白底，N 和 F 從兩側衝進來組成標誌；片尾換成紅底，最後停在「FOLLOW @newformosa1」。每支大約三秒，16:9 和 9:16 各一套，剪任何影片都能直接接上。
+    ratio: 9/16
     alt:
       en: >-
-        Four frames from the intro and outro: N and F racing in on white, the
-        logo forming, a dash across red, and the end card with FOLLOW
-        @newformosa1
-      zh: 片頭片尾的四個畫面：白底上 N 和 F 衝進來、標誌組成、紅底上再衝一次，以及停在 FOLLOW @newformosa1 的結尾
+        The 9:16 intro and outro: N and F race in on white to form the logo,
+        then the red outro forms it again and ends on FOLLOW @newformosa1
+      zh: 9:16 的片頭和片尾：白底上 N 和 F 衝進來組成標誌，接著紅底片尾再組一次，停在 FOLLOW @newformosa1
   - type: researchFramework
     layout: stacked
     eyebrow:
