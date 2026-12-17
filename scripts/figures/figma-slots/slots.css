@@ -1,0 +1,9 @@
+/*
+  Slot 文章圖解共用：元件用 Figma 的紫色，插槽用粉紅色虛線。
+  Figma 裡空的插槽滑過去會出現粉紅色的框，所以插槽一律用粉紅色標示。
+*/
+:root { --comp: #9747ff; --slot: #e8368f; --slot-bg: rgba(232, 54, 143, 0.06); --nf: #c8141c; }
+
+.slot { outline: 3px dashed var(--slot); outline-offset: -3px; background: var(--slot-bg); }
+.slot-name { position: absolute; font-size: 22px; font-weight: 700; color: var(--slot); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 12px; background: var(--nf); color: #fff; font-size: 22px; font-weight: 800; white-space: nowrap; }

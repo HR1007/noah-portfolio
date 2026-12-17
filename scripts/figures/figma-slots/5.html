@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Slot §5「適合用在哪些地方」：三個常見位置的線框示意，插槽用粉紅色虛線標出來 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="../wire.css" />
+    <style>
+      body { --hl: #e8368f; }
+      .in { position: absolute; display: flex; flex-direction: column; gap: 14px; }
+      .hl { border-radius: 14px; background: rgba(232, 54, 143, 0.05); }
+    </style>
+  </head>
+  <body>
+    <!-- 1 商品卡：外框和品牌資訊固定，中間換商品 -->
+    <div class="label" style="left: 110px" data-t="a"></div>
+    <div class="wire" style="left: 110px; width: 330px; height: 600px">
+      <div class="row" style="position: absolute; left: 24px; right: 24px; top: 24px; justify-content: space-between">
+        <div class="dt" style="width: 40px; height: 40px"></div>
+        <div class="pl" style="width: 84px; height: 34px"></div>
+      </div>
+      <div class="hl" style="position: absolute; left: 24px; right: 24px; top: 86px; height: 330px; display: grid; place-items: center">
+        <div class="bk" style="width: 120px; height: 230px; border-radius: 40px 40px 14px 14px; background: #dedbe8"></div>
+      </div>
+      <div class="in" style="left: 24px; top: 444px">
+        <div class="ln dk" style="width: 220px; height: 18px"></div>
+        <div class="ln" style="width: 160px"></div>
+        <div class="ln" style="width: 120px"></div>
+      </div>
+    </div>
+
+    <!-- 2 對話框：標題和按鈕固定，中間的內容會變 -->
+    <div class="label" style="left: 560px" data-t="b"></div>
+    <div class="wire" style="left: 560px; width: 330px; height: 600px; background: #e4e2ec">
+      <div style="position: absolute; left: 22px; right: 22px; top: 120px; height: 360px; border-radius: 20px; background: #fff; box-shadow: 0 8px 20px rgba(42, 37, 64, 0.12)">
+        <div class="ln dk" style="position: absolute; left: 24px; top: 26px; width: 170px; height: 18px"></div>
+        <div class="hl" style="position: absolute; left: 18px; right: 18px; top: 66px; height: 196px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div class="ln" style="width: 210px"></div>
+          <div class="bk" style="width: 100%; height: 44px"></div>
+          <div class="bk" style="width: 100%; height: 44px"></div>
+        </div>
+        <div class="row" style="position: absolute; right: 24px; bottom: 24px; gap: 12px">
+          <div class="pl" style="width: 90px; height: 42px; background: #e4e2ec"></div>
+          <div class="pl" style="width: 90px; height: 42px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 清單和分頁：項目數量不固定 -->
+    <div class="label" style="left: 1010px" data-t="c"></div>
+    <div class="wire" style="left: 1010px; width: 330px; height: 600px">
+      <div class="hl row" style="position: absolute; left: 18px; right: 18px; top: 22px; height: 64px; gap: 10px; padding: 0 12px">
+        <div class="pl" style="width: 76px; height: 34px"></div>
+        <div class="pl" style="width: 64px; height: 34px; background: #dedbe8"></div>
+        <div class="pl" style="width: 70px; height: 34px; background: #dedbe8"></div>
+      </div>
+      <div class="hl" style="position: absolute; left: 18px; right: 18px; top: 112px; height: 236px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div class="row" style="gap: 14px"><div class="dt"></div><div class="ln" style="width: 180px"></div></div>
+        <div class="row" style="gap: 14px"><div class="dt"></div><div class="ln" style="width: 150px"></div></div>
+        <div class="row" style="gap: 14px"><div class="dt"></div><div class="ln" style="width: 200px"></div></div>
+        <div class="row" style="gap: 14px"><div class="dt"></div><div class="ln" style="width: 130px"></div></div>
+        <div class="row" style="gap: 14px; opacity: 0.45"><div class="dt" style="background: transparent; outline: 3px dashed var(--w4); outline-offset: -3px"></div><div class="ln" style="width: 90px"></div></div>
+      </div>
+      <div class="col" style="position: absolute; left: 24px; top: 380px; gap: 14px">
+        <div class="ln dk" style="width: 140px; height: 18px"></div>
+        <div class="bk" style="width: 282px; height: 150px"></div>
+      </div>
+    </div>
+
+    <div class="key"><i></i><span data-t="key"></span></div>
+
+    <script>
+      window.L = {
+        zh: { a: '商品卡、商品圖', b: '對話框', c: '清單和分頁', key: '虛線框起來的就是插槽' },
+        en: { a: 'Product cards', b: 'Dialogs', c: 'Lists and tabs', key: 'The dashed boxes are the slots' },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>

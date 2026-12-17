@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Slot §2「插槽裡放什麼都可以」：同一張 NF 商品底圖的兩個實例，一個放向量元件、一個放 3D 算圖 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../figure.css" />
+    <link rel="stylesheet" href="slots.css" />
+    <style>
+      .inst { position: absolute; top: 150px; width: 560px; height: 560px; }
+      .inst img { width: 100%; height: 100%; display: block; border-radius: 6px; box-shadow: 0 10px 24px rgba(42, 37, 64, 0.14), 0 0 0 1px rgba(42, 37, 64, 0.08); }
+      .inst .frame-name { color: var(--comp); }
+      /* 商品插槽的位置：在 2000 × 2000 底圖裡是 x 600–1400、y 200–1690 */
+      .area { position: absolute; left: 30%; top: 10%; width: 40%; height: 74.5%; border-radius: 4px; outline: 3px dashed var(--slot); outline-offset: 0; }
+      .area .slot-name { left: 0; top: -34px; background: #fff; padding: 2px 8px; border-radius: 6px; font-size: 20px; }
+      .what { position: absolute; top: 740px; width: 560px; display: flex; justify-content: center; gap: 14px; }
+      .kind { display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; font-size: 26px; font-weight: 800; background: #fff; box-shadow: 0 0 0 2px var(--slot); color: var(--slot); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="inst" style="left: 120px">
+      <div class="frame-name" data-t="name"></div>
+      <img src="img/base-vector.jpg" alt="" />
+      <div class="area"><div class="slot-name" data-t="slot"></div></div>
+    </div>
+    <div class="what" style="left: 120px"><span class="kind" data-t="a"></span><span class="badge ok" data-t="ok"></span></div>
+
+    <div class="inst" style="left: 760px">
+      <div class="frame-name" data-t="name"></div>
+      <img src="img/base-render.jpg" alt="" />
+      <div class="area"><div class="slot-name" data-t="slot"></div></div>
+    </div>
+    <div class="what" style="left: 760px"><span class="kind" data-t="b"></span><span class="badge ok" data-t="ok"></span></div>
+
+    <script>
+      window.L = {
+        zh: { name: '◇ NF 商品底圖', slot: '商品插槽', a: '元件實例（向量）', b: '圖片（3D 算圖）', ok: '不用 detach' },
+        en: { name: '◇ NF product base', slot: 'Product slot', a: 'Component (vector)', b: 'Image (3D render)', ok: 'No detaching' },
+      };
+    </script>
+    <script src="../figure.js"></script>
+  </body>
+</html>
