@@ -42,11 +42,11 @@ sections:
       - en: >-
           Today the shop focuses on pickleball and lets customers try paddles in
           store, but none of that showed up online. So I started a new account,
-          newformosa1, which is also part of my current job. It had two goals:
+          newformosasport, which is also part of my current job. It had two goals:
           the grid should say New Formosa at a glance, and every future post
           should only need new words and a new photo instead of a design from
           scratch.
-        zh: 現在店裡主打匹克球，現場也提供試打，但線上完全看不到這些。於是我開了新帳號 newformosa1，這也是我目前工作的一部分。目標有兩個：九宮格一眼就看得出是 NF；之後每次發文只要換字、換照片，不必每張都從頭設計。
+        zh: 現在店裡主打匹克球，現場也提供試打，但線上完全看不到這些。於是我開了新帳號 newformosasport，這也是我目前工作的一部分。目標有兩個：九宮格一眼就看得出是 NF；之後每次發文只要換字、換照片，不必每張都從頭設計。
   - type: researchFramework
     layout: stacked
     eyebrow:
@@ -231,8 +231,8 @@ sections:
           en: Profile header of the old account nf_2600560
           zh: 舊帳號 nf_2600560 的主頁
       - heading:
-          en: After · newformosa1
-          zh: 改版後・newformosa1
+          en: After · newformosasport
+          zh: 改版後・newformosasport
         body:
           en: >-
             The bio opens with the slogan, then says pickleball shop in Tainan,
@@ -243,8 +243,8 @@ sections:
           zh: 簡介第一行是「運動讓我超越自己」，接著寫台南匹克球專賣店、品牌和服務項目，地點改成仁德民安路門市。精選動態上架了五個分類（球拍、配件與裝備、官方資訊、活動與賽事、鞋款），封面都是紅底白色圖示。
         ratio: 1080/1200
         alt:
-          en: Profile header of the new account newformosa1
-          zh: 新帳號 newformosa1 的主頁
+          en: Profile header of the new account newformosasport
+          zh: 新帳號 newformosasport 的主頁
   - type: featureGrid
     direction: swipe
     heading:
@@ -265,8 +265,8 @@ sections:
           en: Post grid of the old account, filled with product images from brand websites
           zh: 舊帳號的九宮格，都是品牌官網的商品圖
       - heading:
-          en: After · newformosa1
-          zh: 改版後・newformosa1
+          en: After · newformosasport
+          zh: 改版後・newformosasport
         body:
           en: >-
             The red brand post is pinned at the top, every product is shot in
@@ -300,8 +300,8 @@ sections:
           en: A post from the old account with a Nike product image
           zh: 舊帳號的一則貼文，Nike 官網商品圖
       - heading:
-          en: After · newformosa1
-          zh: 改版後・newformosa1
+          en: After · newformosasport
+          zh: 改版後・newformosasport
         body:
           en: >-
             Every caption has five parts: opening line, product, suggested
@@ -979,16 +979,16 @@ sections:
       en: >-
         Videos get a racing-style intro and outro. The intro is on white, with
         N and F rushing in from either side to form the logo; the outro
-        switches to red and ends on FOLLOW @newformosa1. Each lasts about three
+        switches to red and ends on FOLLOW @newformosasport. Each lasts about three
         seconds and comes in 16:9 and 9:16, so it can go on the front and back
         of any video.
-      zh: 影片前後加上一組競速感的片頭片尾：片頭是白底，N 和 F 從兩側衝進來組成標誌；片尾換成紅底，最後停在「FOLLOW @newformosa1」。每支大約三秒，16:9 和 9:16 各一套，剪任何影片都能直接接上。
+      zh: 影片前後加上一組競速感的片頭片尾：片頭是白底，N 和 F 從兩側衝進來組成標誌；片尾換成紅底，最後停在「FOLLOW @newformosasport」。每支大約三秒，16:9 和 9:16 各一套，剪任何影片都能直接接上。
     ratio: 9/16
     alt:
       en: >-
         The 9:16 intro and outro: N and F race in on white to form the logo,
-        then the red outro forms it again and ends on FOLLOW @newformosa1
-      zh: 9:16 的片頭和片尾：白底上 N 和 F 衝進來組成標誌，接著紅底片尾再組一次，停在 FOLLOW @newformosa1
+        then the red outro forms it again and ends on FOLLOW @newformosasport
+      zh: 9:16 的片頭和片尾：白底上 N 和 F 衝進來組成標誌，接著紅底片尾再組一次，停在 FOLLOW @newformosasport
   - type: researchFramework
     layout: stacked
     eyebrow:
