@@ -21,7 +21,7 @@ hero:
   ctaLabel:
     en: See it on Instagram
     zh: 到 IG 看看
-  ctaHref: 'https://www.instagram.com/newformosa1/'
+  ctaHref: 'https://www.instagram.com/newformosasport/'
 sections:
   - type: textSection
     eyebrow:
