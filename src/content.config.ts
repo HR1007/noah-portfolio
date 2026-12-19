@@ -129,11 +129,21 @@ const featureGridBlock = z.object({
       alt: localized(),
     })
   ),
+  /*
+    選填，只在 direction: swipe 時有作用：每一張 slide 的標題。有填的話整段變成一個輪播，
+    columns 依序平均分給每一張（例如 3 個標題、6 欄 → 每張 2 欄並排），
+    用在「好幾組改版前後」這種要一組一組看、又不想每組各佔一整段的內容。
+    沒填就是原本的 swipe：一欄一張。
+  */
+  slides: z.array(localized()).optional(),
   // 選填 CTA 按鈕：兩個都填才會渲染（見 SectionCta.astro）。
   // 每種段落都支援，後台的「進階設定」可以逐段開關。
   ctaLabel: localized().optional(),
   ctaHref: z.string().optional(),
-});
+}).refine(
+  (block) => !block.slides?.length || block.columns.length % block.slides.length === 0,
+  { message: 'featureGrid 的 columns 數量要能被 slides 數量整除（每張 slide 的欄數要一樣）', path: ['columns'] }
+);
 
 const imageRowBlock = z.object({
   type: z.literal('imageRow'),

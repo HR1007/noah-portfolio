@@ -128,6 +128,7 @@ const trThemes = (
       eyebrow={tr(section.eyebrow)}
       heading={tr(section.heading)}
       columns={trColumns(section.columns)}
+      slides={section.slides?.map(trReq)}
       direction={section.direction}
       uniform={section.uniform}
       images={images}

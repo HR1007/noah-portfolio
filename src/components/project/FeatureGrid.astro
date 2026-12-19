@@ -19,11 +19,13 @@ interface Props {
   /** true：三欄圖片原生比例不一、並排高度對不齊時，改用 fit="cover" 裁成統一比例 */
   uniform?: boolean;
   columns: Column[];
+  /** swipe 才用：每張 slide 的標題，columns 依序平均分給每一張（見 content.config.ts） */
+  slides?: string[];
   images: (ImageMetadata | undefined)[];  ctaLabel?: string;
   ctaHref?: string;
 }
 
-const { eyebrow, heading, columns, images, direction = 'horizontal', uniform = false, ctaLabel, ctaHref } = Astro.props;
+const { eyebrow, heading, columns, slides, images, direction = 'horizontal', uniform = false, ctaLabel, ctaHref } = Astro.props;
 
 /*
   欄數跟著內容走，最多 4 欄（超過就換行）。原本固定 repeat(3, 1fr)，
@@ -41,6 +43,17 @@ const columnCount = Math.min(Math.max(columns.length, 1), 4);
 const swipe = direction === 'swipe';
 const site = swipe ? await getEntry('site', `main-${Astro.currentLocale ?? 'en'}`) : undefined;
 const viewer = site?.data.viewer;
+
+/*
+  swipe ＋ slides：整段一個輪播，一張 slide 是一組（例如一組改版前後），組內的欄並排。
+  好幾組改版前後原本各佔一段、上下疊三次，合成一段只留一組箭頭，省掉兩段的高度。
+  段落本身沒有標題時，slide 標題就是這一段的 h2、欄標題 h3（跟原本各自一段時的層級一樣）；
+  段落有標題時各往下一層。
+*/
+const groups = swipe && slides?.length ? slides : undefined;
+const perSlide = groups ? columns.length / groups.length : 1;
+const SlideTitle = heading ? 'h3' : 'h2';
+const GroupColumnHeading = heading ? 'h4' : 'h3';
 ---
 
 <section
@@ -58,7 +71,29 @@ const viewer = site?.data.viewer;
   }
   <SectionCta label={ctaLabel} href={ctaHref} />
   {
-    swipe && viewer ? (
+    groups && viewer ? (
+      <Carousel prevLabel={viewer.prev} nextLabel={viewer.next} swipe>
+        {groups.map((title, s) => (
+          <div class="feature-grid__group" data-carousel-slide>
+            <SlideTitle class="feature-grid__heading">{title}</SlideTitle>
+            <div class="feature-grid__group-columns" style={`--feature-grid-columns: ${perSlide}`}>
+              {columns.slice(s * perSlide, (s + 1) * perSlide).map((column, k) => (
+                <div class="feature-grid__column">
+                  <Media
+                    fit={uniform ? 'cover' : 'natural'}
+                    image={images[s * perSlide + k]}
+                    ratio={column.ratio}
+                    alt={column.alt}
+                  />
+                  <GroupColumnHeading class="feature-grid__column-heading">{column.heading}</GroupColumnHeading>
+                  <p class="feature-grid__column-body">{column.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </Carousel>
+    ) : swipe && viewer ? (
       <Carousel prevLabel={viewer.prev} nextLabel={viewer.next} swipe>
         {columns.map((column, index) => (
           <div class="feature-grid__slide" data-carousel-slide>
@@ -172,6 +207,23 @@ const viewer = site?.data.viewer;
     }
   }
 
+  /*
+    swipe ＋ slides 的每一張：標題在上，這一組的欄並排（改版前在左、改版後在右）。
+    手機寬度並排的話一張截圖只剩 155px 左右，改成上下疊（見下方 767 以下）。
+  */
+  .feature-grid__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .feature-grid__group-columns {
+    display: grid;
+    grid-template-columns: repeat(var(--feature-grid-columns, 2), minmax(0, 1fr));
+    align-items: start;
+    gap: var(--sp-4);
+  }
+
   /* 四欄只在桌機寬度並排；平板寬度每欄只剩一百多 px，圖說會擠成一字一行，改成 2×2 */
   @media (min-width: 768px) and (max-width: 1199px) {
     .feature-grid__columns[data-columns='4'] {
@@ -180,8 +232,13 @@ const viewer = site?.data.viewer;
   }
 
   @media (max-width: 767px) {
-    .feature-grid__columns {
+    .feature-grid__columns,
+    .feature-grid__group-columns {
       grid-template-columns: 1fr;
+    }
+
+    .feature-grid__group-columns {
+      gap: var(--sp-5);
     }
   }
 </style>
