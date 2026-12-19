@@ -212,9 +212,13 @@ sections:
     eyebrow:
       en: BEFORE & AFTER
       zh: 改版前後
-    heading:
-      en: 'Profile: say "pickleball shop" first'
-      zh: 主頁：先講清楚是匹克球專賣店
+    slides:
+      - en: 'Profile: say "pickleball shop" first'
+        zh: 主頁：先講清楚是匹克球專賣店
+      - en: 'Grid: tell which shop it is at a glance'
+        zh: 九宮格：一眼看出是哪家店
+      - en: 'Posts: captions follow five fixed parts'
+        zh: 單篇貼文：文案有固定的五段
     columns:
       - heading:
           en: Before · nf_2600560
@@ -245,12 +249,6 @@ sections:
         alt:
           en: Profile header of the new account newformosasport
           zh: 新帳號 newformosasport 的主頁
-  - type: featureGrid
-    direction: swipe
-    heading:
-      en: 'Grid: tell which shop it is at a glance'
-      zh: 九宮格：一眼看出是哪家店
-    columns:
       - heading:
           en: Before · nf_2600560
           zh: 改版前・nf_2600560
@@ -278,12 +276,6 @@ sections:
         alt:
           en: Post grid of the new account, with red brand posts and black product photos
           zh: 新帳號的九宮格，紅底品牌貼文和黑底商品實拍
-  - type: featureGrid
-    direction: swipe
-    heading:
-      en: 'Posts: captions follow five fixed parts'
-      zh: 單篇貼文：文案有固定的五段
-    columns:
       - heading:
           en: Before · nf_2600560
           zh: 改版前・nf_2600560
